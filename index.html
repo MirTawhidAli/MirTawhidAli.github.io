@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="LjQamflBJ9A1FVdv7Tz_6y7drfYtubINoRTZOSeA81w" />
-<meta name="description" content="Mir Tawhid Ali, student developer. Projects and skills in Java, Python and HTML.">
+<meta name="description" content="Mir Tawhid Ali, student developer. Java tutorials for ICSE students, browser games and projects built with Java, Python and HTML.">
+<link rel="canonical" href="https://mirtawhidali.github.io/">
 <title>Mir Tawhid Ali</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -62,12 +63,12 @@ a.proj:hover{transform:translateY(-3px);border-color:var(--blue)}
 .learn li.done::before{content:"☑"}
 footer{font-family:var(--mono);font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.codecard{transform:none}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-
 <div class="page"><div class="inner">
-  <nav aria-label="Sections"><a href="#skills">skills</a><a href="#projects">projects</a><a href="#learning">learning</a></nav>
+  <nav aria-label="Sections"><a href="#skills">skills</a><a href="#projects">projects</a><a href="#blog">blog</a><a href="#learning">learning</a></nav>
 
   <header class="hero">
     <div>
@@ -107,31 +108,31 @@ footer{font-family:var(--mono);font-size:.8rem;color:var(--muted);border-top:1px
   <section id="projects">
     <div><div class="eyebrow">02 · Things I've made</div><h2>Projects</h2></div>
     <div class="projects">
-      <a class="proj" href="https://claude.ai/artifact/CffQn8pPtsjR6xnnrCwkDt" target="_blank" rel="noopener">
+      <a class="proj" href="projects/orchard-catch.html">
         <h3>Orchard Catch</h3>
         <p>An arcade game. Slide a basket to catch falling fruit, dodge the rotten ones, and beat your high score as the speed climbs.</p>
         <div class="stack"><span class="tag">HTML</span><span class="tag">Canvas</span><span class="tag">JavaScript</span></div>
         <span class="go">Play →</span>
       </a>
-      <a class="proj" href="https://claude.ai/artifact/JQm52Z92jvDvE9d4WHnHyS" target="_blank" rel="noopener">
+      <a class="proj" href="projects/lok-sabha-rush.html">
         <h3>Lok Sabha Rush</h3>
         <p>An election strategy game. Lead a fictional party across a tile map of India and race to 272 seats in ten campaign days.</p>
         <div class="stack"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Game logic</span></div>
         <span class="go">Play →</span>
       </a>
-      <a class="proj" href="https://claude.ai/artifact/AyQa9Q7nDcLWcY3vwk7TKn" target="_blank" rel="noopener">
+      <a class="proj" href="projects/number-lab.html">
         <h3>Number Lab</h3>
         <p>Checks any number for ten ICSE special-number types, like Armstrong, Spy and Neon, and shows the Java method behind each check.</p>
         <div class="stack"><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">Logic</span></div>
         <span class="go">Try it →</span>
       </a>
-      <a class="proj" href="https://claude.ai/artifact/5AE5BPZzGQjwWu1KrKAAno" target="_blank" rel="noopener">
+      <a class="proj" href="projects/type-sprint.html">
         <h3>Type Sprint</h3>
         <p>A 30-second typing test with live words per minute, accuracy and a saved personal best.</p>
         <div class="stack"><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
         <span class="go">Try it →</span>
       </a>
-      <a class="proj" href="https://claude.ai/artifact/QgaUmLuwKDX4BAvhosnwk5" target="_blank" rel="noopener">
+      <a class="proj" href="projects/focus-timer.html">
         <h3>Focus Timer</h3>
         <p>A Pomodoro study timer with focus sessions, breaks, a chime and a study list for exam prep.</p>
         <div class="stack"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Web Audio</span></div>
@@ -140,8 +141,39 @@ footer{font-family:var(--mono);font-size:.8rem;color:var(--muted);border-top:1px
     </div>
   </section>
 
+  <section id="blog">
+    <div><div class="eyebrow">03 · Java notes for ICSE</div><h2>Blog</h2></div>
+    <div class="projects">
+      <a class="proj" href="blog/armstrong-number-java.html">
+        <span class="eyebrow">Number programs</span>
+        <h3>Armstrong Number Program in Java</h3>
+        <p>How to check an Armstrong number in Java, with the logic explained step by step, a full BlueJ program, a dry run of 153 and common mistakes ICSE students make.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="proj" href="blog/palindrome-number-java.html">
+        <span class="eyebrow">Number programs</span>
+        <h3>Palindrome Number Program in Java</h3>
+        <p>Check whether a number is a palindrome in Java by reversing its digits. Includes a BlueJ program, a dry run of 121, a String version and common mistakes.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="proj" href="blog/bubble-sort-java.html">
+        <span class="eyebrow">Arrays</span>
+        <h3>Bubble Sort in Java, Explained Pass by Pass</h3>
+        <p>Learn bubble sort for ICSE Computer Applications with a full Java program, a pass-by-pass trace of the array {5, 1, 4, 2, 8}, a faster version and descending order.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="proj" href="blog/binary-search-java.html">
+        <span class="eyebrow">Arrays</span>
+        <h3>Binary Search in Java, With a Step-by-Step Trace</h3>
+        <p>How binary search works for ICSE Computer Applications, with a Java program, a traced search for 42, a comparison with linear search and the mistakes that cause infinite loops.</p>
+        <span class="go">Read →</span>
+      </a>
+    </div>
+    <a class="go" href="blog/index.html" style="font-family:var(--mono);color:var(--blue);font-weight:600">All posts →</a>
+  </section>
+
   <section id="learning">
-    <div><div class="eyebrow">03 · On my list</div><h2>What I'm learning</h2></div>
+    <div><div class="eyebrow">04 · On my list</div><h2>What I'm learning</h2></div>
     <ul class="learn">
       <li class="done">Java basics: classes, methods and loops</li>
       <li class="done">Building my first websites with HTML</li>
@@ -153,5 +185,6 @@ footer{font-family:var(--mono);font-size:.8rem;color:var(--muted);border-top:1px
 
   <footer>© 2026 Mir Tawhid Ali · Built with HTML and a lot of curiosity.</footer>
 </div></div>
+
 </body>
 </html>
