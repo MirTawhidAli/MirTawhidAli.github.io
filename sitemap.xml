@@ -1,1 +1,14 @@
-temp
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mirtawhidali.github.io/</loc></url>
+  <url><loc>https://mirtawhidali.github.io/blog/</loc></url>
+  <url><loc>https://mirtawhidali.github.io/blog/armstrong-number-java.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/blog/palindrome-number-java.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/blog/bubble-sort-java.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/blog/binary-search-java.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/projects/orchard-catch.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/projects/lok-sabha-rush.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/projects/number-lab.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/projects/type-sprint.html</loc></url>
+  <url><loc>https://mirtawhidali.github.io/projects/focus-timer.html</loc></url>
+</urlset>
