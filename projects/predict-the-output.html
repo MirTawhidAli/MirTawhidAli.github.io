@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Predict the Output</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* Layout: progress strip, code card, four answer buttons, explanation, then a score card */
+:root{
+  --paper:#fbfaf5; --rule:#dfe6f0; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --card:#ffffff; --line:#d9dde8; --code:#f1f3fa; --good:#1f8a5b; --goodbg:#e2f4ea; --bad:#d0443e; --badbg:#fbe3e1;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --code:#0d1124; --good:#4cc98d; --goodbg:#16352a; --bad:#ff7a72; --badbg:#3a1f2a; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --code:#0d1124; --good:#4cc98d; --goodbg:#16352a; --bad:#ff7a72; --badbg:#3a1f2a; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+[hidden]{display:none!important}
+.page{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;margin:0;line-height:1.1}
+h2{font-family:var(--display);margin:0}
+.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.prog{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.track span{display:block;height:100%;background:var(--blue);transition:width .3s}
+.code{background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.code .bar{padding:8px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.92rem;line-height:1.7}
+.kw{color:var(--blue);font-weight:600}.str{color:var(--bad)}
+.q{font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:460px){.opts{grid-template-columns:1fr}}
+.opt{font-family:var(--mono);font-size:1rem;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.exp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.exp b{font-family:var(--display)}
+.exp p{margin:0;color:var(--muted)}
+.btn{align-self:flex-start;border:0;border-radius:999px;padding:11px 24px;font-family:var(--display);font-weight:700;font-size:1rem;background:var(--blue);color:var(--card);cursor:pointer}
+.end{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.end .big{font-family:var(--display);font-size:3rem;font-weight:800;line-height:1}
+.end ul{margin:0;padding-left:1.2em;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><div class="eyebrow">ICSE Computer Applications · Output questions</div><h1>Predict the Output</h1></header>
+  <div id="quiz">
+    <div style="display:flex;flex-direction:column;gap:8px"><div class="prog"><span id="qn"></span><span id="sc"></span></div><div class="track"><span id="bar"></span></div></div>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:18px">
+      <div class="code"><div class="bar">What does this print?</div><pre id="code"></pre></div>
+      <div class="opts" id="opts"></div>
+      <div class="exp" id="exp" hidden><b id="verdict"></b><p id="why"></p></div>
+      <button class="btn" id="next" hidden>Next question →</button>
+    </div>
+  </div>
+  <div class="end" id="end" hidden><span class="eyebrow">Your score</span><div class="big" id="final"></div><p id="msg" style="margin:0;color:var(--muted)"></p><div id="topics"></div><button class="btn" id="again">Try again</button></div>
+</div>
+<script>
+const Q=[
+ {c:'int a = 7, b = 2;\nSystem.out.println(a / b + " " + a % b);',o:['3.5 1','3 1','3 1.0','4 1'],a:1,t:'Integer division',w:'Both are int, so 7 / 2 drops the decimal and gives 3. 7 % 2 is the remainder, 1.'},
+ {c:'System.out.println(5 + 3 + "Java" + 5 + 3);',o:['53Java53','8Java8','8Java53','53Java8'],a:2,t:'String concatenation',w:'Java works left to right. 5 + 3 = 8 first. Once a String joins in, every + after it joins text, so 5 and 3 are stuck on separately.'},
+ {c:'int x = 5;\nint y = x++ + ++x;\nSystem.out.println(x + " " + y);',o:['7 12','7 11','6 11','7 13'],a:0,t:'Increment operators',w:'x++ gives 5, then x becomes 6. ++x makes x 7 and gives 7. So y = 5 + 7 = 12, and x ends at 7.'},
+ {c:"char c = 'A';\nSystem.out.println(c + 2);",o:['C','67','A2','65'],a:1,t:'char arithmetic',w:"Adding an int to a char gives an int. 'A' has the Unicode value 65, so 65 + 2 = 67."},
+ {c:'String s = "COMPUTER";\nSystem.out.println(s.substring(3, 6));',o:['PUT','MPU','PUTE','MPUT'],a:0,t:'substring()',w:'substring(3, 6) takes indexes 3, 4 and 5, stopping before 6. Index 3 is P, so you get PUT.'},
+ {c:'System.out.println(Math.round(-2.5) + " " + Math.ceil(4.1));',o:['-3 5.0','-2 5.0','-2 5','-3 4.0'],a:1,t:'Math functions',w:'Math.round() adds 0.5 and takes the floor: -2.5 + 0.5 = -2.0, so -2. Math.ceil() returns a double, so 5.0.'},
+ {c:'int k = 3;\nswitch (k) {\n    case 3: System.out.print("A");\n    case 4: System.out.print("B");\n            break;\n    default: System.out.print("C");\n}',o:['A','AB','ABC','B'],a:1,t:'switch fall-through',w:'There is no break after case 3, so it falls through into case 4 and prints B. The break there stops it before default.'},
+ {c:'int i;\nfor (i = 1; i <= 10; i += 3);\nSystem.out.println(i);',o:['10','13','1 4 7 10','4'],a:1,t:'Loops',w:'The semicolon after the for makes an empty loop body. i goes 1, 4, 7, 10, 13 and stops when 13 > 10. Then 13 is printed once.'},
+ {c:'System.out.println("apple".compareTo("apricot"));',o:['-1','2','-2','0'],a:2,t:'compareTo()',w:"The first different letters are at index 2: 'p' (112) and 'r' (114). compareTo() returns 112 − 114 = −2."},
+ {c:'String s = "Java";\nSystem.out.println(s.charAt(s.length() - 1) + s.indexOf(\'a\'));',o:['a1','98','97','a2'],a:1,t:'char arithmetic',w:"charAt(3) is 'a' and indexOf('a') is 1. A char plus an int is an int: 97 + 1 = 98. No String is involved, so nothing is joined as text."},
+ {c:'double d = 7 / 2;\nSystem.out.println(d);',o:['3.5','3','3.0','4.0'],a:2,t:'Integer division',w:'7 / 2 is calculated with ints first, giving 3. Only then is it stored in a double, so it prints 3.0.'},
+ {c:'System.out.println(Math.pow(2, 3));',o:['8','8.0','6.0','9.0'],a:1,t:'Math functions',w:'Math.pow() always returns a double, so 2³ prints as 8.0.'},
+ {c:'String s = "Hello";\nSystem.out.println(s.toUpperCase().replace(\'L\', \'X\'));',o:['HEXXO','HELLO','HExxO','HEXLO'],a:0,t:'String methods',w:"toUpperCase() gives HELLO. replace() changes every 'L', not just the first, giving HEXXO."},
+ {c:'int[] a = {4, 8, 15};\nSystem.out.println(a.length + a[1]);',o:['3','11','38','12'],a:1,t:'Arrays',w:'a.length is 3 and a[1] is 8 (indexes start at 0). Both are ints, so they are added: 11.'},
+ {c:'int n = 10;\nn += n++ + --n;\nSystem.out.println(n);',o:['30','31','29','21'],a:0,t:'Increment operators',w:'n += means n = n + (...). The first n is saved as 10. n++ gives 10 (n becomes 11), then --n makes it 10 and gives 10. So 10 + 10 + 10 = 30.'}
+];
+const $=id=>document.getElementById(id);let order,cur,score,missed;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function hl(s){return esc(s).replace(/("[^"]*"|'[^']*')|\b(int|double|char|String|switch|case|break|default|for)\b/g,(m,str,kw)=>str?`<span class="str">${str}</span>`:`<span class="kw">${kw}</span>`)}
+function start(){order=[...Q.keys()].sort(()=>Math.random()-.5);cur=0;score=0;missed=[];$('end').hidden=true;$('quiz').hidden=false;show();}
+function show(){const q=Q[order[cur]];$('qn').textContent=`Question ${cur+1} of ${Q.length}`;$('sc').textContent=`Score ${score}`;$('bar').style.width=(cur/Q.length*100)+'%';
+  $('code').innerHTML=hl(q.c);$('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('');$('exp').hidden=true;$('next').hidden=true;}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const q=Q[order[cur]],i=+b.dataset.i,ok=i===q.a;
+  if(ok)score++;else missed.push(q.t);
+  [...$('opts').children].forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong');});
+  $('verdict').textContent=(ok?'Correct! ':'Not quite. ')+'Topic: '+q.t;$('why').textContent=q.w;$('exp').hidden=false;$('sc').textContent=`Score ${score}`;
+  $('next').textContent=cur===Q.length-1?'See my score →':'Next question →';$('next').hidden=false;$('next').focus();});
+$('next').onclick=()=>{cur++;if(cur<Q.length)show();else end();};
+function end(){$('quiz').hidden=true;$('end').hidden=false;$('final').textContent=`${score} / ${Q.length}`;
+  $('msg').textContent=score>=13?'Excellent! You think like the compiler.':score>=9?'Good work. A few tricky rules to revise.':'Keep practising. These rules come up in every exam.';
+  const t=[...new Set(missed)];$('topics').innerHTML=t.length?'<b>Topics to revise:</b><ul>'+t.map(x=>`<li>${x}</li>`).join('')+'</ul>':'';$('again').focus();}
+$('again').onclick=start;start();
+</script>
+
+</body>
+</html>

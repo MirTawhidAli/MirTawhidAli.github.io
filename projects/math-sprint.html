@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Sprint</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* Layout: level tabs, big question card with answer box, stats, results */
+:root{
+  --paper:#fbfaf5; --rule:#dfe6f0; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --card:#ffffff; --line:#d9dde8; --good:#1f8a5b; --hot:#e2a23b;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --good:#4cc98d; --hot:#f0b54e; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --good:#4cc98d; --hot:#f0b54e; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+[hidden]{display:none!important}
+.page{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;margin:0;line-height:1.1}
+.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;width:fit-content;max-width:100%;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--muted);font-family:var(--body);font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--blue);color:var(--card)}
+.tabs button:disabled{cursor:default}
+.stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column}
+.stats small{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stats b{font-family:var(--display);font-size:1.7rem;line-height:1.15}
+#time.low{color:var(--hot)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;transition:border-color .2s}
+.card.flash{border-color:var(--good)}
+.qq{font-family:var(--mono);font-size:clamp(2.4rem,11vw,3.4rem);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+#ans{font-family:var(--mono);font-size:2rem;text-align:center;width:min(100%,200px);padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+#ans:focus{outline:none;border-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{border:0;border-radius:999px;padding:12px 28px;font-family:var(--display);font-weight:700;font-size:1.05rem;background:var(--blue);color:var(--card);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.streak{font-family:var(--mono);font-size:.9rem;color:var(--hot);min-height:1.4em}
+.res{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.res .big{font-family:var(--display);font-size:3.2rem;font-weight:800;line-height:1}
+.res p{margin:0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><div class="eyebrow">60-second challenge</div><h1>Math Sprint</h1></header>
+  <div class="tabs" id="lv"><button data-l="easy" class="on">Easy</button><button data-l="medium">Medium</button><button data-l="hard">Hard</button></div>
+  <div class="stats"><div><small>Time</small><b id="time">60</b></div><div><small>Score</small><b id="score">0</b></div><div><small>Best streak</small><b id="bs">0</b></div><div><small>Best score</small><b id="best">0</b></div></div>
+  <div class="card" id="card">
+    <div id="pre" class="res"><p id="lvdesc"></p><button class="btn" id="go">Start</button></div>
+    <div id="play" class="res" hidden><div class="qq" id="q"></div><input id="ans" type="text" inputmode="numeric" autocomplete="off" aria-label="Your answer"><div class="streak" id="streak"></div><div class="row"><button class="btn ghost" id="skip">Skip</button></div></div>
+    <div id="done" class="res" hidden><span class="eyebrow">Time's up</span><div class="big" id="fin"></div><p id="fmsg"></p><button class="btn" id="again">Play again</button></div>
+  </div>
+  <p style="color:var(--muted);font-size:.9rem;margin:0">Answers are checked as you type. When you get one right, the next question appears straight away.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const L={easy:{d:'Addition and subtraction up to 20.',ops:'+-'},medium:{d:'Add, subtract, and times tables up to 12 × 12.',ops:'+-×'},hard:{d:'All four operations with bigger numbers. Division always comes out exact.',ops:'+-×÷'}};
+let lv='easy',ans=0,score=0,streak=0,bestStreak=0,left=60,timer=null,end=0;
+function getBest(){try{return +localStorage.getItem('sprint_'+lv)||0}catch(e){return 0}}
+function setBest(v){try{localStorage.setItem('sprint_'+lv,v)}catch(e){}}
+function q(){const op=L[lv].ops[R(0,L[lv].ops.length-1)];let a,b;
+  if(lv==='easy'){a=R(1,20);b=R(1,20);if(op==='-'&&b>a)[a,b]=[b,a];}
+  else if(lv==='medium'){if(op==='×'){a=R(2,12);b=R(2,12);}else{a=R(10,99);b=R(5,50);if(op==='-'&&b>a)[a,b]=[b,a];}}
+  else{if(op==='×'){a=R(6,25);b=R(3,15);}else if(op==='÷'){b=R(3,15);a=b*R(3,20);}else{a=R(50,500);b=R(20,300);if(op==='-'&&b>a)[a,b]=[b,a];}}
+  ans=op==='+'?a+b:op==='-'?a-b:op==='×'?a*b:a/b;$('q').textContent=`${a} ${op==='-'?'−':op} ${b}`;$('ans').value='';}
+function hud(){$('score').textContent=score;$('bs').textContent=bestStreak;$('best').textContent=getBest();$('time').textContent=left;$('time').classList.toggle('low',left<=10&&timer);
+  $('streak').textContent=streak>=3?`🔥 ${streak} in a row`:'';}
+function start(){score=0;streak=0;bestStreak=0;left=60;$('pre').hidden=true;$('done').hidden=true;$('play').hidden=false;lock(true);q();
+  end=Date.now()+60000;timer=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));hud();if(left<=0)finish();},200);hud();$('ans').focus();}
+function finish(){clearInterval(timer);timer=null;lock(false);$('play').hidden=true;$('done').hidden=false;
+  const b=getBest(),nb=score>b;if(nb)setBest(score);$('fin').textContent=score;
+  $('fmsg').textContent=(nb?'New best score! ':'')+`Longest streak: ${bestStreak}. `+(score>=25?'Lightning fast!':score>=12?'Nice work.':'Keep practising. Speed comes with repetition.');hud();$('again').focus();}
+function lock(on){document.querySelectorAll('#lv button').forEach(b=>b.disabled=on);}
+$('ans').addEventListener('input',()=>{const v=$('ans').value.trim();if(v!==''&&+v===ans){score++;streak++;bestStreak=Math.max(bestStreak,streak);
+  $('card').classList.add('flash');setTimeout(()=>$('card').classList.remove('flash'),180);q();hud();}});
+$('skip').onclick=()=>{streak=0;q();hud();$('ans').focus();};
+$('go').onclick=start;$('again').onclick=start;
+$('lv').onclick=e=>{const b=e.target.closest('button');if(!b||timer)return;lv=b.dataset.l;document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',x===b));
+  $('lvdesc').textContent=L[lv].d;$('done').hidden=true;$('pre').hidden=false;$('play').hidden=true;hud();};
+$('lvdesc').textContent=L[lv].d;hud();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICSE Percentage Calculator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* Layout: result tiles on top, the marks sheet as a table of inputs, a short note on the rule */
+:root{
+  --paper:#fbfaf5; --rule:#dfe6f0; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --card:#ffffff; --line:#d9dde8; --pick:#e6ecff; --warn:#d0443e;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --pick:#222c5a; --warn:#ff7a72; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --pick:#222c5a; --warn:#ff7a72; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+[hidden]{display:none!important}
+.page{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;margin:0;line-height:1.1;text-wrap:balance}
+.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile.main{border:2px solid var(--blue)}
+.tile small{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tile b{font-family:var(--display);font-size:2rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.tile span{font-size:.85rem;color:var(--muted)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 96px 64px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.head{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--paper)}
+.row.in{background:var(--pick)}
+.row input{font-family:var(--body);font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+.row input.mark{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.row input.bad{border-color:var(--warn)}
+.row .st{font-family:var(--mono);font-size:.75rem;color:var(--blue);font-weight:600;text-align:right}
+.row .fixed{font-weight:600;padding:8px 0}
+input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.err{color:var(--warn);font-size:.9rem;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-family:var(--body);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.note{font-size:.9rem;color:var(--muted);border-left:3px solid var(--blue);padding-left:12px;max-width:62ch}
+.note p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><div class="eyebrow">ICSE Class 10 · marks sheet</div><h1>ICSE Percentage Calculator</h1>
+  <p class="sub">Type your marks out of 100. Your overall and best-five percentages update as you type. The marks below are an example, so replace them with your own.</p></header>
+
+  <div class="res">
+    <div class="tile main"><small>Best five</small><b id="best5">–</b><span id="b5t"></span></div>
+    <div class="tile"><small>All six subjects</small><b id="all">–</b><span id="allt"></span></div>
+    <div class="tile"><small>Highest subject</small><b id="top">–</b><span id="topn"></span></div>
+  </div>
+
+  <div class="sheet" id="sheet"></div>
+  <p class="err" id="err" hidden></p>
+  <div class="btns"><button class="btn" id="clear">Clear all marks</button><button class="btn" id="sample">Show example again</button></div>
+
+  <div class="note">
+    <p><b>How best five works:</b> English is always counted. Then the four highest marks from your other subjects are added, and the total is divided by 5. Rows highlighted in the sheet are the ones being counted.</p>
+    <p>Many schools and colleges use best five for admissions, but rules differ. Check the exact rule with the place you're applying to.</p>
+  </div>
+</div>
+<script>
+const SUBJ=[['English',true],['Second Language',false],['History, Civics & Geography',false],['Mathematics',false],['Science',false],['Computer Applications',false]];
+const SAMPLE=[84,88,79,92,86,95];
+const $=id=>document.getElementById(id);
+$('sheet').innerHTML='<div class="row head"><span>Subject</span><span style="text-align:right">Marks / 100</span><span style="text-align:right">Counted</span></div>'+
+  SUBJ.map(([n,fix],i)=>`<div class="row" id="r${i}">${fix?`<span class="fixed">${n} <small style="color:var(--muted);font-weight:400">(compulsory)</small></span>`:`<input id="n${i}" value="${n}" aria-label="Subject ${i+1} name">`}<input class="mark" id="m${i}" type="number" inputmode="numeric" min="0" max="100" aria-label="Marks for ${n}"><span class="st" id="s${i}"></span></div>`).join('');
+function fill(v){v.forEach((x,i)=>$('m'+i).value=x);calc();}
+function name(i){return SUBJ[i][1]?SUBJ[i][0]:($('n'+i).value.trim()||'Subject '+(i+1));}
+function calc(){
+  const m=SUBJ.map((_,i)=>{const s=$('m'+i).value.trim();return s===''?null:+s;});
+  let bad=false;m.forEach((v,i)=>{const b=v!==null&&(isNaN(v)||v<0||v>100);$('m'+i).classList.toggle('bad',b);if(b)bad=true;});
+  $('err').hidden=!bad;$('err').textContent='Marks must be between 0 and 100. Fix the boxes outlined in red.';
+  SUBJ.forEach((_,i)=>{$('r'+i).classList.remove('in');$('s'+i).textContent='';});
+  const ok=m.map((v,i)=>({v,i})).filter(o=>o.v!==null&&!isNaN(o.v)&&o.v>=0&&o.v<=100);
+  if(bad||!ok.length){['best5','all','top'].forEach(k=>$(k).textContent='–');['b5t','allt','topn'].forEach(k=>$(k).textContent=ok.length?'':'Enter your marks below');return;}
+  const tot=ok.reduce((a,o)=>a+o.v,0);
+  $('all').textContent=(tot/ok.length).toFixed(2)+'%';$('allt').textContent=`${tot} out of ${ok.length*100}`+(ok.length<6?` (${ok.length} entered)`:'');
+  const t=ok.reduce((a,o)=>o.v>a.v?o:a);$('top').textContent=t.v;$('topn').textContent=name(t.i);
+  const eng=ok.find(o=>o.i===0),others=ok.filter(o=>o.i!==0).sort((a,b)=>b.v-a.v).slice(0,4);
+  if(eng&&others.length===4){const pick=[eng,...others],s=pick.reduce((a,o)=>a+o.v,0);
+    $('best5').textContent=(s/5).toFixed(2)+'%';$('b5t').textContent=`${s} out of 500`;
+    pick.forEach(o=>{$('r'+o.i).classList.add('in');$('s'+o.i).textContent='✓';});}
+  else{$('best5').textContent='–';$('b5t').textContent=eng?'Needs English and 4 other subjects':'Enter your English marks';}
+}
+$('sheet').addEventListener('input',calc);
+$('clear').onclick=()=>{fill(SAMPLE.map(()=>''));$('m0').focus();};
+$('sample').onclick=()=>fill(SAMPLE);
+fill(SAMPLE);
+</script>
+
+</body>
+</html>
