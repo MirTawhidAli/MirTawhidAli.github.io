@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Type Sprint</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* Layout: stats strip, the passage card, a hidden input that captures typing, then results */
+:root{
+  --paper:#fbfaf5; --rule:#dfe6f0; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --card:#ffffff; --line:#d9dde8; --good:#1f8a5b; --bad:#d0443e; --badbg:#fbe3e1;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --good:#4cc98d; --bad:#ff7a72; --badbg:#3a1f2a; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --good:#4cc98d; --bad:#ff7a72; --badbg:#3a1f2a; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+.page{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-size:clamp(2rem,5vw,2.8rem);font-weight:800;margin:0;line-height:1.1}
+.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.sub{color:var(--muted);margin:8px 0 0}
+.stats{display:flex;gap:28px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column}
+.stats small{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stats b{font-family:var(--display);font-size:2rem;line-height:1.1}
+#time{color:var(--blue)}
+.box{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px;cursor:text}
+.box.focus{border-color:var(--blue)}
+.text{font-family:var(--mono);font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:1.9;color:var(--muted);word-break:break-word}
+.text .ok{color:var(--good)} .text .err{color:var(--bad);background:var(--badbg);border-radius:3px}
+.text .cur{border-left:2px solid var(--blue);margin-left:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+#inp{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;resize:none;font-size:16px}
+.hint{position:absolute;right:14px;bottom:10px;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:999px;padding:11px 22px;font-family:var(--display);font-weight:700;font-size:1rem;background:var(--blue);color:var(--card);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.result h2{font-family:var(--display);margin:0;font-size:1.5rem}
+.result p{margin:0;color:var(--muted)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.text .cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header><div class="eyebrow">30-second test</div><h1>Type Sprint</h1><p class="sub">Click the box and start typing. The timer starts on your first key.</p></header>
+  <div class="stats"><div><small>Time</small><b id="time">30</b></div><div><small>WPM</small><b id="wpm">0</b></div><div><small>Accuracy</small><b id="acc">100%</b></div><div><small>Best</small><b id="best">0</b></div></div>
+  <div class="box" id="box"><div class="text" id="text" aria-live="off"></div><textarea id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the passage here"></textarea><span class="hint" id="hint">click to start</span></div>
+  <div class="result" id="result" hidden><h2 id="rh"></h2><p id="rp"></p></div>
+  <div class="row"><button class="btn" id="restart">New passage</button><span class="eyebrow" style="color:var(--muted)">Tip: press Tab then Enter to restart quickly</span></div>
+</div>
+<script>
+const P=["The Himalayas stretch across five countries and hold some of the highest peaks on Earth, including Mount Everest at nearly nine thousand metres.",
+"A good programmer writes code that people can read. Clear names, small methods and simple loops make a program easier to fix later.",
+"Every cricket team needs patience. A batsman who waits for the loose ball scores more runs than one who swings at everything.",
+"Java was released in 1995. Its idea was simple: write the program once and run it on any computer that has a Java virtual machine.",
+"The monsoon brings most of the year's rain to India between June and September, filling rivers, lakes and reservoirs across the country.",
+"Python is named after a comedy show, not the snake. It is popular because the code looks almost like plain English sentences.",
+"Practice a little every day. Ten focused minutes of typing each evening will make you noticeably faster within a few weeks."];
+const $=id=>document.getElementById(id);
+let text,typed='',start=0,timer=null,done=false,best=0;
+try{best=+localStorage.getItem('typeBest')||0}catch(e){}
+$('best').textContent=best;
+function newRound(){text=P[Math.floor(Math.random()*P.length)];typed='';start=0;done=false;clearInterval(timer);$('inp').value='';$('inp').disabled=false;$('time').textContent=30;$('result').hidden=true;$('hint').hidden=false;render();}
+function stats(){const el=start?Math.min((Date.now()-start)/1000,30):0;let correct=0;for(let i=0;i<typed.length;i++)if(typed[i]===text[i])correct++;
+  const wpm=el>0?Math.round((correct/5)/(el/60)):0,acc=typed.length?Math.round(correct/typed.length*100):100;return{el,wpm,acc,correct};}
+function render(){
+  let h='';for(let i=0;i<text.length;i++){const c=text[i]===' '?' ':text[i].replace('<','&lt;');let cl='';
+    if(i<typed.length)cl=typed[i]===text[i]?'ok':'err';if(i===typed.length&&!done)cl+=' cur';h+=cl?`<span class="${cl.trim()}">${c}</span>`:c;}
+  $('text').innerHTML=h;const s=stats();$('wpm').textContent=s.wpm;$('acc').textContent=s.acc+'%';}
+function finish(){done=true;clearInterval(timer);$('inp').disabled=true;const s=stats();render();
+  let msg=s.wpm>=40?'Excellent speed!':s.wpm>=25?'Solid typing.':'Good start. Keep practising!';
+  if(s.wpm>best){best=s.wpm;try{localStorage.setItem('typeBest',best)}catch(e){}$('best').textContent=best;msg='New personal best! '+msg;}
+  $('rh').textContent=`${s.wpm} words per minute`;$('rp').textContent=`${msg} Accuracy ${s.acc}%, ${s.correct} correct characters in ${Math.round(s.el)} seconds.`;$('result').hidden=false;}
+$('inp').addEventListener('input',e=>{if(done)return;if(!start){start=Date.now();$('hint').hidden=true;
+  timer=setInterval(()=>{const left=30-Math.floor((Date.now()-start)/1000);$('time').textContent=Math.max(0,left);render();if(left<=0)finish();},250);}
+  typed=$('inp').value.slice(0,text.length);render();if(typed.length>=text.length)finish();});
+$('inp').addEventListener('focus',()=>$('box').classList.add('focus'));$('inp').addEventListener('blur',()=>$('box').classList.remove('focus'));
+$('restart').addEventListener('click',()=>{newRound();$('inp').focus();});
+newRound();
+</script>
+
+</body>
+</html>

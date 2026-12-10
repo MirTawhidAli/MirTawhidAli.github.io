@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orchard Catch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* Layout: one centered play field with a score strip above and controls below */
+:root{
+  --bg:#e8f1e4; --field:#f7fbf2; --ink:#203226; --muted:#5e7564;
+  --leaf:#3f8a4a; --apple:#d9443a; --line:#c9dcc4;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121c16; --field:#1a2820; --ink:#e4efe2; --muted:#93ab98; --leaf:#6cc27a; --apple:#ff6a5c; --line:#2c4034; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121c16; --field:#1a2820; --ink:#e4efe2; --muted:#93ab98; --leaf:#6cc27a; --apple:#ff6a5c; --line:#2c4034; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;box-sizing:border-box}
+.wrap{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:1.9rem;margin:0;color:var(--leaf);letter-spacing:.01em}
+.stats{display:flex;gap:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.stats span{display:flex;flex-direction:column;align-items:flex-end;font-size:1.25rem;font-family:var(--display)}
+.stats small{font-family:var(--body);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.stage{position:relative;width:100%;aspect-ratio:3/4;max-width:100%;border-radius:18px;overflow:hidden;background:var(--field);border:2px solid var(--line);touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:color-mix(in srgb,var(--field) 82%,transparent)}
+.overlay h2{font-family:var(--display);font-size:2rem;margin:0;text-wrap:balance}
+.overlay p{margin:0;color:var(--muted);max-width:30ch;line-height:1.5}
+button{font-family:var(--display);font-size:1.15rem;font-weight:700;border:0;border-radius:999px;padding:12px 30px;background:var(--leaf);color:var(--field);cursor:pointer}
+button:focus-visible{outline:3px solid var(--apple);outline-offset:3px}
+button:hover{filter:brightness(1.08)}
+.help{font-size:.88rem;color:var(--muted);text-align:center;margin:0}
+.lives{color:var(--apple);letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Orchard Catch</h1>
+    <div class="stats">
+      <span><small>Score</small><b id="score">0</b></span>
+      <span><small>Best</small><b id="best">0</b></span>
+      <span><small>Lives</small><b id="lives" class="lives">●●●</b></span>
+    </div>
+  </header>
+  <div class="stage" id="stage">
+    <canvas id="c"></canvas>
+    <div class="overlay" id="overlay">
+      <h2 id="ovTitle">Harvest time</h2>
+      <p id="ovText">Catch the ripe fruit in your basket. Skip the brown rotten ones. Miss three good ones and the day is over.</p>
+      <button id="play">Start</button>
+    </div>
+  </div>
+  <p class="help">Move with ← → keys, the mouse, or drag with a finger. Press P to pause.</p>
+</div>
+
+<script>
+(()=>{
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+const $=id=>document.getElementById(id);
+const ov=$('overlay'),ovT=$('ovTitle'),ovX=$('ovText'),btn=$('play');
+let W=0,H=0,dpr=1;
+function resize(){dpr=window.devicePixelRatio||1;const r=stage.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+new ResizeObserver(resize).observe(stage);resize();
+
+const FRUIT=[{c:'#d9443a',pts:1,name:'apple'},{c:'#c9b53a',pts:2,name:'pear'},{c:'#7a3fa0',pts:3,name:'plum'}];
+let best=0;try{best=+localStorage.getItem('orchardBest')||0}catch(e){}
+$('best').textContent=best;
+
+let state='menu',score,lives,items,basket,spawnT,speed,keys={},last=0,pops;
+function reset(){score=0;lives=3;items=[];pops=[];basket={x:W/2,w:Math.max(70,W*.2)};spawnT=0;speed=1;hud();}
+function hud(){$('score').textContent=score;$('lives').textContent='●'.repeat(lives)+'○'.repeat(3-lives);}
+
+function spawn(){
+  const rotten=Math.random()<Math.min(.12+score*.004,.3);
+  const f=rotten?{c:'#7b5a3a',pts:0,name:'rotten'}:FRUIT[Math.random()<.6?0:Math.random()<.7?1:2];
+  const r=Math.max(12,W*.035);
+  items.push({x:r+Math.random()*(W-2*r),y:-r,r,vy:(110+Math.random()*60)*speed*(H/600),rot:Math.random()*6,...f,rotten});
+}
+
+function start(){reset();state='play';ov.hidden=true;last=performance.now();requestAnimationFrame(loop);}
+function end(){state='over';if(score>best){best=score;try{localStorage.setItem('orchardBest',best)}catch(e){}$('best').textContent=best;}
+  ovT.textContent='Day’s over';ovX.textContent=`You gathered ${score} point${score===1?'':'s'} of fruit.${score>=best&&score>0?' New best!':''}`;btn.textContent='Play again';ov.hidden=false;btn.focus();}
+function pause(){if(state==='play'){state='paused';ovT.textContent='Paused';ovX.textContent='Take a breather under the trees.';btn.textContent='Resume';ov.hidden=false;}
+  else if(state==='paused'){state='play';ov.hidden=true;last=performance.now();requestAnimationFrame(loop);}}
+btn.addEventListener('click',()=>state==='paused'?pause():start());
+
+addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='p'||e.key==='P')pause();if(['ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();});
+addEventListener('keyup',e=>keys[e.key]=false);
+function pointer(e){const r=stage.getBoundingClientRect();basket&&(basket.x=e.clientX-r.left);}
+stage.addEventListener('pointermove',pointer);stage.addEventListener('pointerdown',pointer);
+
+function loop(t){
+  if(state!=='play')return;
+  const dt=Math.min((t-last)/1000,.05);last=t;
+  speed=1+score*.025;
+  const mv=W*1.1*dt;if(keys.ArrowLeft)basket.x-=mv;if(keys.ArrowRight)basket.x+=mv;
+  basket.x=Math.max(basket.w/2,Math.min(W-basket.w/2,basket.x));
+  spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.35,1.1-score*.012);}
+  const by=H-46;
+  for(const it of items){it.y+=it.vy*dt;it.rot+=dt*2;
+    if(!it.done&&it.y+it.r>=by&&it.y-it.r<=by+20&&Math.abs(it.x-basket.x)<basket.w/2+it.r*.4){
+      it.done=true;
+      if(it.rotten){lives--;pops.push({x:it.x,y:by,t:0,txt:'yuck!',c:'#7b5a3a'});}
+      else{score+=it.pts;pops.push({x:it.x,y:by,t:0,txt:'+'+it.pts,c:it.c});}
+      hud();}
+    else if(!it.done&&it.y-it.r>H){it.done=true;if(!it.rotten){lives--;hud();}}
+  }
+  items=items.filter(i=>!i.done);
+  pops.forEach(p=>p.t+=dt);pops=pops.filter(p=>p.t<.8);
+  draw();
+  if(lives<=0){end();return;}
+  requestAnimationFrame(loop);
+}
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // ground
+  ctx.fillStyle=css('--line');ctx.fillRect(0,H-18,W,18);
+  // fruit
+  for(const it of items){ctx.save();ctx.translate(it.x,it.y);ctx.rotate(Math.sin(it.rot)*.3);
+    ctx.fillStyle=it.c;ctx.beginPath();
+    if(it.name==='pear'){ctx.ellipse(0,it.r*.25,it.r*.85,it.r,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(0,-it.r*.45,it.r*.55,0,7);}
+    else ctx.arc(0,0,it.r,0,7);
+    ctx.fill();
+    if(it.rotten){ctx.fillStyle='#4a3424';for(const[a,b]of[[-.3,-.2],[.35,.25],[-.1,.45]]){ctx.beginPath();ctx.arc(a*it.r,b*it.r,it.r*.18,0,7);ctx.fill();}}
+    else{ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(-it.r*.35,-it.r*.3,it.r*.25,0,7);ctx.fill();}
+    ctx.strokeStyle='#5b3b1e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,-it.r*.85);ctx.lineTo(it.r*.1,-it.r*1.3);ctx.stroke();
+    ctx.fillStyle='#3f8a4a';ctx.beginPath();ctx.ellipse(it.r*.38,-it.r*1.15,it.r*.32,it.r*.15,-.5,0,7);ctx.fill();
+    ctx.restore();}
+  // basket
+  const bw=basket.w,bx=basket.x-bw/2,by=H-46;
+  ctx.fillStyle='#b9823f';ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+bw,by);ctx.lineTo(bx+bw*.88,by+30);ctx.lineTo(bx+bw*.12,by+30);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#8a5c27';ctx.lineWidth=2;
+  for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(bx+bw*.04*i,by+10*i);ctx.lineTo(bx+bw-bw*.04*i,by+10*i);ctx.stroke();}
+  for(let i=1;i<6;i++){const x=bx+bw*i/6;ctx.beginPath();ctx.moveTo(x,by);ctx.lineTo(bx+bw*.12+(bw*.76)*i/6,by+30);ctx.stroke();}
+  ctx.fillStyle='#8a5c27';ctx.fillRect(bx-3,by-4,bw+6,6);
+  // pops
+  ctx.font=`700 ${Math.max(16,W*.045)}px Fredoka, sans-serif`;ctx.textAlign='center';
+  for(const p of pops){ctx.globalAlpha=1-p.t/.8;ctx.fillStyle=p.c;ctx.fillText(p.txt,p.x,p.y-20-p.t*50);}
+  ctx.globalAlpha=1;
+}
+// idle scene behind the start screen
+reset();items=[{x:W*.3,y:H*.3,r:16,vy:0,rot:0,...FRUIT[0]},{x:W*.6,y:H*.45,r:16,vy:0,rot:1,...FRUIT[2]},{x:W*.45,y:H*.18,r:16,vy:0,rot:2,...FRUIT[1]}];
+requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>
