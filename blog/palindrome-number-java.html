@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palindrome Number Program in Java | Mir Tawhid Ali</title>
+<meta name="description" content="Check whether a number is a palindrome in Java by reversing its digits. Includes a BlueJ program, a dry run of 121, a String version and common mistakes.">
+<link rel="canonical" href="https://mirtawhidali.github.io/blog/palindrome-number-java.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<header class="site"><a class="me" href="../index.html">Mir Tawhid Ali</a>
+<nav><a href="../index.html#projects">projects</a><a href="../blog/index.html">blog</a></nav></header>
+<article>
+<div class="eyebrow">Number programs · ICSE Java</div>
+<h1>Palindrome Number Program in Java</h1>
+<div class="meta">10 December 2026 · 5 min read</div>
+<p class="lead">A palindrome reads the same forwards and backwards, like the word MADAM or the number 1221. Checking palindrome numbers is a classic ICSE program, and the digit-reversing trick it teaches is used in many other questions too.</p>
+
+<h2>What is a palindrome number?</h2>
+<p>A number is a palindrome if reversing its digits gives the same number.</p>
+<ul>
+<li><strong>121</strong> reversed is 121, so it is a palindrome.</li>
+<li><strong>4554</strong> reversed is 4554, so it is a palindrome.</li>
+<li><strong>123</strong> reversed is 321, so it is not.</li>
+</ul>
+
+<h2>How to reverse a number</h2>
+<p>We build the reversed number one digit at a time. Each time through the loop:</p>
+<ol>
+<li>Take the last digit with <code>temp % 10</code>.</li>
+<li>Shift <code>rev</code> one place left by multiplying by 10, then add the digit: <code>rev = rev * 10 + d</code>.</li>
+<li>Remove the last digit with <code>temp = temp / 10</code>.</li>
+</ol>
+
+<h2>The Java program</h2>
+<pre><code>import java.util.Scanner;
+
+public class Palindrome {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int rev = 0, temp = n;
+        while (temp > 0) {
+            int d = temp % 10;
+            rev = rev * 10 + d;
+            temp = temp / 10;
+        }
+
+        if (rev == n)
+            System.out.println(n + " is a palindrome number.");
+        else
+            System.out.println(n + " is not a palindrome number.");
+    }
+}</code></pre>
+
+<h3>Sample output</h3>
+<pre class="out">Enter a number: 121
+121 is a palindrome number.</pre>
+
+<h2>Dry run for 121</h2>
+<div class="tbl"><table>
+<thead><tr><th>temp</th><th>d = temp % 10</th><th>rev = rev × 10 + d</th><th>temp / 10</th></tr></thead>
+<tbody>
+<tr><td>121</td><td>1</td><td>0 × 10 + 1 = 1</td><td>12</td></tr>
+<tr><td>12</td><td>2</td><td>1 × 10 + 2 = 12</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>12 × 10 + 1 = 121</td><td>0</td></tr>
+</tbody></table></div>
+<p><code>rev</code> ends as 121, the same as <code>n</code>, so 121 is a palindrome.</p>
+
+<h2>Bonus: checking a word</h2>
+<p>For a String, compare characters from both ends and move inwards. This version ignores capital letters:</p>
+<pre><code>String s = "Madam".toLowerCase();
+boolean isPal = true;
+int i = 0, j = s.length() - 1;
+while (i &lt; j) {
+    if (s.charAt(i) != s.charAt(j)) {
+        isPal = false;
+        break;
+    }
+    i++;
+    j--;
+}
+System.out.println(isPal ? "Palindrome" : "Not a palindrome");</code></pre>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Reversing <code>n</code> directly.</strong> After the loop, <code>n</code> becomes 0, so <code>rev == n</code> is always false. Always work on a copy like <code>temp</code>.</li>
+<li><strong>Not starting <code>rev</code> at 0.</strong> In Java, a local variable must be given a value before use, or the program won't compile.</li>
+<li><strong>Using <code>==</code> for Strings.</strong> In the String version, compare whole Strings with <code>.equals()</code>, not <code>==</code>. Comparing single characters with <code>==</code> is fine, because <code>char</code> is a primitive type.</li>
+</ul>
+
+<h2>Practice question</h2>
+<p>Write a program that prints all palindrome numbers between 100 and 200. You should get 10 numbers: 101, 111, 121, … 191.</p>
+<p class="try">You can check palindromes instantly in my <a href="../projects/number-lab.html">Number Lab</a>.</p>
+</article>
+<div class="next"><a href="armstrong-number-java.html">← Armstrong Number Program in Java</a><a href="bubble-sort-java.html">Bubble Sort in Java, Explained Pass by Pass →</a></div>
+<footer>© 2026 Mir Tawhid Ali · Java notes for ICSE students.</footer>
+</div>
+</body>
+</html>

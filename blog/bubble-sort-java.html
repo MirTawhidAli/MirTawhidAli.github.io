@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bubble Sort in Java, Explained Pass by Pass | Mir Tawhid Ali</title>
+<meta name="description" content="Learn bubble sort for ICSE Computer Applications with a full Java program, a pass-by-pass trace of the array {5, 1, 4, 2, 8}, a faster version and descending order.">
+<link rel="canonical" href="https://mirtawhidali.github.io/blog/bubble-sort-java.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page">
+<header class="site"><a class="me" href="../index.html">Mir Tawhid Ali</a>
+<nav><a href="../index.html#projects">projects</a><a href="../blog/index.html">blog</a></nav></header>
+<article>
+<div class="eyebrow">Arrays · ICSE Java</div>
+<h1>Bubble Sort in Java, Explained Pass by Pass</h1>
+<div class="meta">10 December 2026 · 7 min read</div>
+<p class="lead">Bubble sort is one of the two sorting methods in the ICSE Class 10 syllabus (the other is selection sort). It is slow for big lists, but it is easy to understand, which makes it a great way to learn how sorting works.</p>
+
+<h2>The idea</h2>
+<p>Bubble sort walks through the array and compares each <strong>pair of neighbours</strong>. If they are in the wrong order, it swaps them. After the first pass, the biggest number has "bubbled up" to the end. After the second pass, the second biggest is in place, and so on.</p>
+<p>For an array of <code>n</code> elements, you need at most <code>n − 1</code> passes.</p>
+
+<h2>Tracing {5, 1, 4, 2, 8}</h2>
+<p><strong>Pass 1</strong> compares four pairs:</p>
+<div class="tbl"><table>
+<thead><tr><th>Compare</th><th>Swap?</th><th>Array after</th></tr></thead>
+<tbody>
+<tr><td>5 and 1</td><td>Yes</td><td>1, 5, 4, 2, 8</td></tr>
+<tr><td>5 and 4</td><td>Yes</td><td>1, 4, 5, 2, 8</td></tr>
+<tr><td>5 and 2</td><td>Yes</td><td>1, 4, 2, 5, 8</td></tr>
+<tr><td>5 and 8</td><td>No</td><td>1, 4, 2, 5, <strong>8</strong></td></tr>
+</tbody></table></div>
+<p>8 is now in its final place. <strong>Pass 2</strong> only needs to check the first four elements:</p>
+<div class="tbl"><table>
+<thead><tr><th>Compare</th><th>Swap?</th><th>Array after</th></tr></thead>
+<tbody>
+<tr><td>1 and 4</td><td>No</td><td>1, 4, 2, 5, 8</td></tr>
+<tr><td>4 and 2</td><td>Yes</td><td>1, 2, 4, 5, 8</td></tr>
+<tr><td>4 and 5</td><td>No</td><td>1, 2, 4, <strong>5, 8</strong></td></tr>
+</tbody></table></div>
+<p>The array is already sorted. Passes 3 and 4 still run, but they make no swaps.</p>
+
+<h2>The Java program</h2>
+<pre><code>public class BubbleSort {
+    public static void main(String[] args) {
+        int[] a = {5, 1, 4, 2, 8};
+        int n = a.length;
+
+        for (int i = 0; i &lt; n - 1; i++) {          // passes
+            for (int j = 0; j &lt; n - 1 - i; j++) {  // compare neighbours
+                if (a[j] &gt; a[j + 1]) {
+                    int t = a[j];                  // swap
+                    a[j] = a[j + 1];
+                    a[j + 1] = t;
+                }
+            }
+        }
+
+        System.out.print("Sorted array: ");
+        for (int i = 0; i &lt; n; i++)
+            System.out.print(a[i] + " ");
+    }
+}</code></pre>
+
+<h3>Output</h3>
+<pre class="out">Sorted array: 1 2 4 5 8</pre>
+
+<h2>Why <code>n - 1 - i</code>?</h2>
+<p>After pass <code>i</code>, the last <code>i</code> elements are already in their final places. There's no need to compare them again, so the inner loop stops <code>i</code> places earlier each time. If you write <code>j &lt; n - 1</code> instead, the program still works but does extra comparisons. If you write <code>j &lt; n</code>, then <code>a[j + 1]</code> goes past the end of the array and you get an <code>ArrayIndexOutOfBoundsException</code>.</p>
+
+<h2>A faster version</h2>
+<p>In our example, passes 3 and 4 were wasted. Add a flag: if a whole pass makes no swaps, the array is sorted and you can stop early.</p>
+<pre><code>for (int i = 0; i &lt; n - 1; i++) {
+    boolean swapped = false;
+    for (int j = 0; j &lt; n - 1 - i; j++) {
+        if (a[j] &gt; a[j + 1]) {
+            int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+            swapped = true;
+        }
+    }
+    if (!swapped) break;    // no swaps means already sorted
+}</code></pre>
+
+<h2>Descending order</h2>
+<p>To sort from largest to smallest, change one symbol: <code>if (a[j] &lt; a[j + 1])</code>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Swapping without a temporary variable.</strong> Writing <code>a[j] = a[j+1]; a[j+1] = a[j];</code> copies the same value into both places. Always use <code>t</code>.</li>
+<li><strong>Confusing it with selection sort.</strong> Bubble sort swaps neighbours many times per pass. Selection sort finds the smallest element and makes one swap per pass. Examiners often ask you to tell them apart.</li>
+</ul>
+
+<h2>Practice question</h2>
+<p>Sort an array of 10 names in alphabetical order using bubble sort. Hint: compare Strings with <code>compareTo()</code>, e.g. <code>if (names[j].compareTo(names[j + 1]) &gt; 0)</code>.</p>
+</article>
+<div class="next"><a href="palindrome-number-java.html">← Palindrome Number Program in Java</a><a href="binary-search-java.html">Binary Search in Java, With a Step-by-Step Trace →</a></div>
+<footer>© 2026 Mir Tawhid Ali · Java notes for ICSE students.</footer>
+</div>
+</body>
+</html>
