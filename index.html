@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="google-site-verification" content="LjQamflBJ9A1FVdv7Tz_6y7drfYtubINoRTZOSeA81w">
+  <meta name="description" content="Mir Tawhid Ali — student developer exploring Java, Python and web development. Discover browser games, coding projects and Java notes for ICSE students.">
+  <link rel="canonical" href="https://mirtawhidali.github.io/">
+  <meta name="theme-color" content="#0b1020">
+  <title>Mir Tawhid Ali — Student Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#090e1c; --surface:#111a2d; --surface2:#17233a; --text:#f4f7ff;
+      --muted:#a8b4ca; --line:rgba(178,197,230,.15); --accent:#8b9cff;
+      --accent2:#63e6c5; --glow:rgba(108,132,255,.22); --shadow:0 22px 70px rgba(0,0,0,.28);
+      --mono:"DM Mono",monospace; --sans:"Manrope",system-ui,sans-serif;
+    }
+    html[data-theme="light"] {
+      color-scheme:light; --bg:#f4f6fb; --surface:#fff; --surface2:#edf1fa;
+      --text:#15213a; --muted:#596780; --line:rgba(37,57,94,.14);
+      --accent:#405bd6; --accent2:#087f70; --glow:rgba(64,91,214,.12);
+      --shadow:0 22px 60px rgba(31,48,85,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:
+      radial-gradient(ellipse at 80% 0%,var(--glow),transparent 36rem),
+      radial-gradient(ellipse at 0% 42%,rgba(99,230,197,.07),transparent 28rem),
+      var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.04em}
+    .brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08101d;font-size:15px;font-weight:900}
+    .navlinks{display:flex;align-items:center;gap:26px}
+    .navlinks a{font-size:.88rem;color:var(--muted);text-decoration:none;font-weight:700;transition:color .2s}
+    .navlinks a:hover{color:var(--text)}
+    .theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 12px;font:600 .82rem var(--sans);cursor:pointer}
+    .hero{padding:92px 0 82px;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;min-height:560px}
+    .eyebrow{font:500 .75rem var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent2)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(2.7rem,6.5vw,5.5rem);line-height:1.02;letter-spacing:-.075em;margin:18px 0 22px;font-weight:800}
+    h1 .gradient{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{max-width:580px;color:var(--muted);font-size:1.12rem;line-height:1.85;margin-bottom:26px}
+    .chips{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 30px}
+    .chip{border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:999px;font: .76rem var(--mono);color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:13px;text-decoration:none;font-weight:800;font-size:.9rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:linear-gradient(110deg,var(--accent),var(--accent2));color:#08101d;box-shadow:0 10px 30px var(--glow)}
+    .btn-secondary{border:1px solid var(--line);background:var(--surface);color:var(--text)}
+    .visual{position:relative}
+    .visual:before{content:"";position:absolute;inset:12% -8% -8% 12%;background:linear-gradient(135deg,var(--accent),var(--accent2));filter:blur(65px);opacity:.16;z-index:-1}
+    .code-window{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow);transform:rotate(1.2deg)}
+    .window-head{height:52px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--muted);font: .75rem var(--mono)}
+    .dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#ff7d83}.dots i:nth-child(2){background:#ffd36e}.dots i:nth-child(3){background:#65d8b4}
+    pre{margin:0;padding:25px 24px 28px;overflow:auto;font: .82rem/2 var(--mono);color:var(--muted)}
+    .kw{color:var(--accent)}.str{color:var(--accent2)}.comment{color:#8390a9;font-style:italic}
+    .code-foot{padding:13px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font: .7rem var(--mono)}
+    .float-note{position:absolute;right:-18px;bottom:-22px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;box-shadow:var(--shadow);font-size:.78rem;color:var(--muted)}
+    .float-note strong{color:var(--accent2);display:block;font: .75rem var(--mono);margin-bottom:2px}
+    .section{padding:56px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+    .section-head h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.06em;line-height:1.1;margin:8px 0 0}
+    .section-note{color:var(--muted);max-width:380px;margin:0;font-size:.92rem}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .skill{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface2) 60%,var(--surface)));transition:transform .2s,border-color .2s}
+    .skill:hover,.project:hover,.post:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 65%,var(--line))}
+    .skill-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);color:var(--accent2);font: .9rem var(--mono);margin-bottom:17px}
+    .skill h3{font-size:1.12rem;margin-bottom:7px}.skill p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+    .micro{font: .7rem var(--mono);color:var(--accent)}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .project,.post{position:relative;display:flex;flex-direction:column;min-height:220px;padding:24px;border:1px solid var(--line);border-radius:19px;background:var(--surface);text-decoration:none;transition:transform .2s,border-color .2s,background .2s;overflow:hidden}
+    .project:after{content:"";position:absolute;width:150px;height:150px;right:-80px;top:-90px;border-radius:50%;background:var(--glow);filter:blur(8px)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .number{font: .72rem var(--mono);color:var(--accent2)}
+    .arrow{font-size:1.15rem;color:var(--accent)}
+    .project h3,.post h3{font-size:1.28rem;letter-spacing:-.035em;margin:0 0 9px}
+    .project p,.post p{font-size:.9rem;color:var(--muted);margin:0 0 18px}
+    .stack{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+    .stack span{font: .68rem var(--mono);color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:7px}
+    .post .category{font: .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:13px}
+    .text-link{display:inline-flex;gap:9px;align-items:center;margin-top:24px;text-decoration:none;color:var(--accent);font-weight:800;font-size:.88rem}
+    .learning{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--surface),var(--surface2))}
+    .learning h2{font-size:2rem;letter-spacing:-.05em;margin:10px 0}
+    .learning p{color:var(--muted);font-size:.9rem;margin:0}
+    .learn-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .learn-list li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.86rem}
+    .learn-list li:before{content:"↗";color:var(--accent2);font-family:var(--mono)}
+    .learn-list li.done:before{content:"✓";color:var(--accent2)}
+    footer{padding:35px 0 42px;margin-top:45px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}
+    footer .mono{font-family:var(--mono)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:780px){
+      .wrap{width:min(100% - 32px,600px)}.nav{height:64px}.navlinks{gap:14px}.navlinks a{font-size:.78rem}
+      .hero{grid-template-columns:1fr;gap:38px;padding:66px 0 50px;min-height:auto}
+      .hero-copy{font-size:1rem}.visual{max-width:560px}.float-note{right:4px}
+      .section{padding:42px 0}.section-head{align-items:flex-start;flex-direction:column;gap:8px}
+      .skills-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}
+      .learning{grid-template-columns:1fr;gap:20px}.learn-list{grid-template-columns:1fr}
+    }
+    @media(max-width:420px){
+      .navlinks{gap:10px}.navlinks a{font-size:.72rem}.theme-btn{padding:8px}
+      .brand{font-size:.9rem}.brand-mark{width:32px;height:32px}
+      h1{font-size:2.75rem}pre{font-size:.72rem;padding:18px}
+      .project,.post{padding:20px;min-height:0}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="Mir Tawhid Ali home"><span class="brand-mark">MT</span><span>Mir Tawhid Ali</span></a>
+      <div class="navlinks" aria-label="Main navigation">
+        <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#blog">Blog</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch colour theme">☼ Light</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Student developer · Curious by nature</div>
+        <h1>Ideas into<br><span class="gradient">something real.</span></h1>
+        <p class="hero-copy">Hi, I'm <strong>Mir Tawhid Ali</strong> — a student who enjoys building things with code. From Java programs for school to small browser games and web experiments, this is where I share what I'm learning and making.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">HTML & CSS</span><span class="chip">JavaScript</span></div>
+        <div class="actions"><a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a><a class="btn btn-secondary" href="#blog">Read the blog <span>→</span></a></div>
+      </div>
+      <div class="visual">
+        <div class="code-window">
+          <div class="window-head"><span class="dots"><i></i><i></i><i></i></span><span>student.java</span><span>01 / 01</span></div>
+          <pre><span class="kw">public class</span> Student {
+  String name = <span class="str">"Mir Tawhid Ali"</span>;
+  String[] interests = {
+    <span class="str">"Technology"</span>,
+    <span class="str">"Learning"</span>,
+    <span class="str">"Building"</span>
+  };
+
+  <span class="kw">void</span> create() {
+    <span class="comment">// one idea at a time</span>
+    System.out.println(
+      <span class="str">"Hello, world!"</span>
+    );
+  }
+}</pre>
+          <div class="code-foot"><span>always learning</span><span>● ready to build</span></div>
+        </div>
+        <div class="float-note"><strong>STATUS: EXPLORING</strong>Learning by making things.</div>
+      </div>
+    </header>
+
+    <section class="section reveal" id="skills">
+      <div class="section-head"><div><div class="eyebrow">01 / The toolkit</div><h2>What I work with</h2></div><p class="section-note">A growing set of skills, built through practice, experiments and school projects.</p></div>
+      <div class="skills-grid">
+        <article class="skill"><div class="skill-icon">J</div><h3>Java</h3><p>Classes, objects, loops, arrays and string handling, learned through ICSE Computer Applications.</p><span class="micro">// school programs · logic practice</span></article>
+        <article class="skill"><div class="skill-icon">Py</div><h3>Python</h3><p>Quick scripts, small games and solving problems with clean, readable code.</p><span class="micro"># experiments · automation</span></article>
+        <article class="skill"><div class="skill-icon">&lt;/&gt;</div><h3>Web development</h3><p>Building web pages with HTML, CSS and JavaScript that work on phones and laptops.</p><span class="micro">&lt;!-- this very website --&gt;</span></article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="projects">
+      <div class="section-head"><div><div class="eyebrow">02 / Selected creations</div><h2>Things I've made</h2></div><p class="section-note">Small projects, playable experiments and useful little tools. Pick one and explore.</p></div>
+      <div class="cards">
+        <a class="project" href="projects/orchard-catch.html"><div class="card-top"><span class="number">PROJECT / 01</span><span class="arrow">↗</span></div><h3>Orchard Catch</h3><p>An arcade game. Slide a basket to catch falling fruit, dodge the rotten ones, and beat your high score as the speed climbs.</p><div class="stack"><span>HTML</span><span>Canvas</span><span>JavaScript</span></div></a>
+        <a class="project" href="projects/lok-sabha-rush.html"><div class="card-top"><span class="number">PROJECT / 02</span><span class="arrow">↗</span></div><h3>Lok Sabha Rush</h3><p>An election strategy game. Lead a fictional party across a tile map of India and race to 272 seats in ten campaign days.</p><div class="stack"><span>HTML</span><span>JavaScript</span><span>Game logic</span></div></a>
+        <a class="project" href="projects/number-lab.html"><div class="card-top"><span class="number">PROJECT / 03</span><span class="arrow">↗</span></div><h3>Number Lab</h3><p>Checks any number for ten ICSE special-number types, like Armstrong, Spy and Neon, and shows the Java method behind each check.</p><div class="stack"><span>Java</span><span>JavaScript</span><span>Logic</span></div></a>
+        <a class="project" href="projects/type-sprint.html"><div class="card-top"><span class="number">PROJECT / 04</span><span class="arrow">↗</span></div><h3>Type Sprint</h3><p>A 30-second typing test with live words per minute, accuracy and a saved personal best.</p><div class="stack"><span>HTML</span><span>JavaScript</span></div></a>
+        <a class="project" href="projects/focus-timer.html"><div class="card-top"><span class="number">PROJECT / 05</span><span class="arrow">↗</span></div><h3>Focus Timer</h3><p>A Pomodoro study timer with focus sessions, breaks, a chime and a study list for exam prep.</p><div class="stack"><span>HTML</span><span>JavaScript</span><span>Web Audio</span></div></a>
+      </div>
+      <a class="text-link" href="projects/">Explore all projects <span>→</span></a>
+    </section>
+
+    <section class="section reveal" id="blog">
+      <div class="section-head"><div><div class="eyebrow">03 / Notes & explainers</div><h2>From the blog</h2></div><p class="section-note">Java notes and step-by-step explanations, especially for ICSE Computer Applications.</p></div>
+      <div class="cards">
+        <a class="post" href="blog/armstrong-number-java.html"><span class="category">Number programs</span><h3>Armstrong Number Program in Java</h3><p>Understand the logic, follow a full BlueJ program, dry-run 153 and avoid common mistakes.</p><span class="text-link">Read article <span>→</span></span></a>
+        <a class="post" href="blog/palindrome-number-java.html"><span class="category">Number programs</span><h3>Palindrome Number Program in Java</h3><p>Check whether a number is a palindrome by reversing its digits, with a program and dry run.</p><span class="text-link">Read article <span>→</span></span></a>
+        <a class="post" href="blog/bubble-sort-java.html"><span class="category">Arrays</span><h3>Bubble Sort in Java, Explained Pass by Pass</h3><p>Learn bubble sort with a Java program, a pass-by-pass trace, a faster version and descending order.</p><span class="text-link">Read article <span>→</span></span></a>
+        <a class="post" href="blog/binary-search-java.html"><span class="category">Arrays</span><h3>Binary Search in Java, With a Step-by-Step Trace</h3><p>Explore the algorithm with a Java program, a traced search and a comparison with linear search.</p><span class="text-link">Read article <span>→</span></span></a>
+      </div>
+      <a class="text-link" href="blog/index.html">Visit the blog <span>→</span></a>
+    </section>
+
+    <section class="section reveal" id="learning">
+      <div class="learning">
+        <div><div class="eyebrow">04 / Always in progress</div><h2>Currently learning.</h2><p>There is always something new to explore. This list changes as I keep building and practising.</p></div>
+        <ul class="learn-list"><li class="done">Java basics: classes, methods and loops</li><li class="done">Building websites with HTML</li><li>CSS layouts for every screen</li><li>JavaScript and interactive pages</li><li>Python projects beyond the basics</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© <span id="year">2026</span> Mir Tawhid Ali</span><span class="mono">Built with curiosity & code.</span></footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('mir-site-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+    function updateThemeLabel() {
+      toggle.textContent = root.dataset.theme === 'dark' ? '☼ Light' : '☾ Dark';
+    }
+    updateThemeLabel();
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('mir-site-theme', root.dataset.theme);
+      updateThemeLabel();
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
