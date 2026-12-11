@@ -1,28 +1,328 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Binary Search in Java, With a Step-by-Step Trace | Mir Tawhid Ali</title>
-<meta name="description" content="How binary search works for ICSE Computer Applications, with a Java program, a traced search for 42, a comparison with linear search and the mistakes that cause infinite loops.">
+<meta name="description" content="Learn binary search in Java for ICSE Computer Applications, with a program, step-by-step trace, linear search comparison and common mistakes.">
 <link rel="canonical" href="https://mirtawhidali.github.io/blog/binary-search-java.html">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root {
+  --bg: #0b1120;
+  --panel: #151f32;
+  --panel2: #1b2940;
+  --ink: #e8eefc;
+  --muted: #94a3b8;
+  --line: #293750;
+  --blue: #6385ff;
+  --cyan: #48d8e8;
+  --green: #42d69b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover { color: var(--blue); }
+
+.page {
+  width: min(100% - 36px, 920px);
+  margin: auto;
+}
+
+.site {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+.me {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--ink);
+  letter-spacing: -.5px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+nav a:hover { color: var(--cyan); }
+
+article { padding-bottom: 42px; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cyan);
+  background: rgba(72,216,232,.08);
+  border: 1px solid rgba(72,216,232,.18);
+  border-radius: 30px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Sora', sans-serif;
+  line-height: 1.3;
+  letter-spacing: -.7px;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  max-width: 780px;
+  margin-bottom: 15px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #c5d1e6;
+  padding: 22px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 14px 14px 0;
+  margin-bottom: 42px;
+}
+
+h2 {
+  font-size: 23px;
+  margin: 42px 0 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 18px;
+  margin: 26px 0 14px;
+}
+
+p {
+  color: #b8c5da;
+  margin: 13px 0;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .88em;
+  color: var(--cyan);
+  background: #101b2e;
+  border: 1px solid #263650;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+ol, ul {
+  padding-left: 25px;
+  margin: 18px 0;
+  color: #b8c5da;
+}
+
+li {
+  padding-left: 5px;
+  margin: 10px 0;
+}
+
+li::marker {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+pre {
+  background: #080e1a;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 23px;
+  margin: 20px 0;
+  overflow-x: auto;
+  line-height: 1.8;
+  tab-size: 4;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #c9d8f0;
+  font-size: 13px;
+  white-space: pre;
+}
+
+.out {
+  color: var(--green);
+  background: #0c1920;
+  border-color: rgba(66,214,155,.2);
+}
+
+.tbl {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 22px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 13px 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--cyan);
+  background: var(--panel2);
+  font-weight: 700;
+}
+
+td {
+  color: #c5d1e6;
+  background: var(--panel);
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+
+tbody tr:hover td { background: #1c2a42; }
+
+.next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  margin: 20px 0 30px;
+}
+
+.next a {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+footer {
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+  padding: 25px 0 35px;
+}
+
+@media (max-width: 600px) {
+  .page { width: min(100% - 26px, 920px); }
+
+  .site {
+    margin-bottom: 32px;
+    min-height: 65px;
+  }
+
+  .me { font-size: 16px; }
+  nav { gap: 14px; }
+  nav a { font-size: 12px; }
+
+  .lead {
+    font-size: 15px;
+    padding: 17px;
+  }
+
+  h2 { font-size: 20px; }
+
+  pre { padding: 16px; }
+  pre code { font-size: 12px; }
+
+  .next {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
 </head>
+
 <body>
 <div class="page">
-<header class="site"><a class="me" href="../index.html">Mir Tawhid Ali</a>
-<nav><a href="../index.html#projects">projects</a><a href="../blog/index.html">blog</a></nav></header>
+
+<header class="site">
+  <a class="me" href="../index.html">Mir Tawhid Ali</a>
+  <nav>
+    <a href="../index.html#projects">Projects</a>
+    <a href="index.html">Blog</a>
+  </nav>
+</header>
+
 <article>
+
 <div class="eyebrow">Arrays · ICSE Java</div>
+
 <h1>Binary Search in Java, With a Step-by-Step Trace</h1>
+
 <div class="meta">10 December 2026 · 6 min read</div>
-<p class="lead">Imagine looking up a word in a dictionary. You don't start at page 1. You open it in the middle and decide whether to go left or right. Binary search works the same way, and it's in the ICSE Class 10 syllabus along with linear search.</p>
+
+<p class="lead">
+Imagine looking up a word in a dictionary. You don't start at page 1. You open it in the middle and decide whether to go left or right. Binary search works the same way, and it's in the ICSE Class 10 syllabus along with linear search.
+</p>
 
 <h2>The one rule: the array must be sorted</h2>
-<p>Binary search only works on a <strong>sorted</strong> array. If the array isn't sorted, sort it first (for example with <a href="bubble-sort-java.html">bubble sort</a>) or use linear search instead.</p>
+
+<p>
+Binary search only works on a <strong>sorted</strong> array. If the array isn't sorted, sort it first (for example with <a href="bubble-sort-java.html">bubble sort</a>) or use linear search instead.
+</p>
 
 <h2>How it works</h2>
+
 <ol>
 <li>Keep two markers: <code>low</code> at the start and <code>high</code> at the end.</li>
 <li>Look at the middle element: <code>mid = (low + high) / 2</code>.</li>
@@ -33,6 +333,7 @@
 </ol>
 
 <h2>The Java program</h2>
+
 <pre><code>import java.util.Scanner;
 
 public class BinarySearch {
@@ -63,43 +364,112 @@ public class BinarySearch {
 }</code></pre>
 
 <h3>Sample output</h3>
+
 <pre class="out">Number to search: 42
 42 found at index 4</pre>
 
 <h2>Trace: searching for 42</h2>
+
 <p>The array is <code>{3, 8, 15, 23, 42, 56, 71}</code>, with indexes 0 to 6.</p>
-<div class="tbl"><table>
-<thead><tr><th>low</th><th>high</th><th>mid</th><th>a[mid]</th><th>Decision</th></tr></thead>
+
+<div class="tbl">
+<table>
+<thead>
+<tr>
+<th>low</th>
+<th>high</th>
+<th>mid</th>
+<th>a[mid]</th>
+<th>Decision</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>0</td><td>6</td><td>3</td><td>23</td><td>23 &lt; 42, so go right: low = 4</td></tr>
-<tr><td>4</td><td>6</td><td>5</td><td>56</td><td>56 &gt; 42, so go left: high = 4</td></tr>
-<tr><td>4</td><td>4</td><td>4</td><td>42</td><td>Found at index 4</td></tr>
-</tbody></table></div>
-<p>It took only <strong>3 comparisons</strong>. Linear search would have checked 3, 8, 15, 23 and then 42, which is 5 comparisons.</p>
+<tr>
+<td>0</td><td>6</td><td>3</td><td>23</td>
+<td>23 &lt; 42, so go right: low = 4</td>
+</tr>
+<tr>
+<td>4</td><td>6</td><td>5</td><td>56</td>
+<td>56 &gt; 42, so go left: high = 4</td>
+</tr>
+<tr>
+<td>4</td><td>4</td><td>4</td><td>42</td>
+<td>Found at index 4</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+It took only <strong>3 comparisons</strong>. Linear search would have checked 3, 8, 15, 23 and then 42, which is 5 comparisons.
+</p>
 
 <h2>Binary search vs linear search</h2>
-<div class="tbl"><table>
-<thead><tr><th></th><th>Linear search</th><th>Binary search</th></tr></thead>
+
+<div class="tbl">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Linear search</th>
+<th>Binary search</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>Needs a sorted array?</td><td>No</td><td>Yes</td></tr>
-<tr><td>How it looks</td><td>One element at a time, from the start</td><td>Halves the search area each step</td></tr>
-<tr><td>Worst case for 1,000 elements</td><td>1,000 comparisons</td><td>About 10 comparisons</td></tr>
-<tr><td>Best for</td><td>Small or unsorted lists</td><td>Large sorted lists</td></tr>
-</tbody></table></div>
-<p>Each step of binary search halves the search area, so 1,000 elements need about 10 steps (2¹⁰ = 1,024). A million elements need only about 20.</p>
+<tr>
+<td>Needs a sorted array?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>How it looks</td>
+<td>One element at a time, from the start</td>
+<td>Halves the search area each step</td>
+</tr>
+<tr>
+<td>Worst case for 1,000 elements</td>
+<td>1,000 comparisons</td>
+<td>About 10 comparisons</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Small or unsorted lists</td>
+<td>Large sorted lists</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+Each step of binary search halves the search area, so 1,000 elements need about 10 steps (2¹⁰ = 1,024). A million elements need only about 20.
+</p>
 
 <h2>Common mistakes</h2>
+
 <ul>
 <li><strong>Using <code>low &lt; high</code>.</strong> When only one element is left (<code>low == high</code>), the loop stops before checking it. Searching for 71 in our array would wrongly print "not found".</li>
+
 <li><strong>Writing <code>low = mid</code> instead of <code>low = mid + 1</code>.</strong> When <code>low</code> and <code>high</code> are next to each other, <code>mid</code> stays the same forever and the program never ends.</li>
+
 <li><strong>Searching an unsorted array.</strong> The program won't crash, but it may say a number is missing when it is actually there.</li>
 </ul>
 
 <h2>Practice question</h2>
-<p>Change the program to count how many comparisons it makes, and print the count at the end. Then search for 3, 71 and 50 and compare the counts.</p>
+
+<p>
+Change the program to count how many comparisons it makes, and print the count at the end. Then search for 3, 71 and 50 and compare the counts.
+</p>
+
 </article>
-<div class="next"><a href="bubble-sort-java.html">← Bubble Sort in Java, Explained Pass by Pass</a><a href="index.html">All posts →</a></div>
+
+<div class="next">
+<a href="bubble-sort-java.html">← Bubble Sort in Java, Explained Pass by Pass</a>
+<a href="index.html">All posts →</a>
+</div>
+
 <footer>© 2026 Mir Tawhid Ali · Java notes for ICSE students.</footer>
+
 </div>
 </body>
 </html>
+
