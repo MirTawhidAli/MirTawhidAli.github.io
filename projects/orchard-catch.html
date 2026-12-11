@@ -1,156 +1,909 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Orchard Catch</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap">
+<meta name="theme-color" content="#0b1120">
+<title>Orchard Catch | Mir's Coding Workspace</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-body{margin:0}[hidden]{display:none!important}
-/* Layout: one centered play field with a score strip above and controls below */
-:root{
-  --bg:#e8f1e4; --field:#f7fbf2; --ink:#203226; --muted:#5e7564;
-  --leaf:#3f8a4a; --apple:#d9443a; --line:#c9dcc4;
-  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
-  --body:"Nunito",system-ui,-apple-system,sans-serif;
+:root {
+  --bg: #0b1120;
+  --panel: #151f32;
+  --panel2: #1b2940;
+  --ink: #e8eefc;
+  --muted: #94a3b8;
+  --line: #293750;
+  --blue: #6385ff;
+  --cyan: #48d8e8;
+  --green: #42d69b;
+  --red: #ff7b83;
+  --gold: #ffc96b;
+  --display: "Fredoka", sans-serif;
+  --body: "Inter", sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121c16; --field:#1a2820; --ink:#e4efe2; --muted:#93ab98; --leaf:#6cc27a; --apple:#ff6a5c; --line:#2c4034; color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121c16; --field:#1a2820; --ink:#e4efe2; --muted:#93ab98; --leaf:#6cc27a; --apple:#ff6a5c; --line:#2c4034; color-scheme:dark}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;box-sizing:border-box}
-.wrap{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-family:var(--display);font-weight:700;font-size:1.9rem;margin:0;color:var(--leaf);letter-spacing:.01em}
-.stats{display:flex;gap:16px;font-variant-numeric:tabular-nums;font-weight:700}
-.stats span{display:flex;flex-direction:column;align-items:flex-end;font-size:1.25rem;font-family:var(--display)}
-.stats small{font-family:var(--body);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
-.stage{position:relative;width:100%;aspect-ratio:3/4;max-width:100%;border-radius:18px;overflow:hidden;background:var(--field);border:2px solid var(--line);touch-action:none}
-canvas{display:block;width:100%;height:100%}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:color-mix(in srgb,var(--field) 82%,transparent)}
-.overlay h2{font-family:var(--display);font-size:2rem;margin:0;text-wrap:balance}
-.overlay p{margin:0;color:var(--muted);max-width:30ch;line-height:1.5}
-button{font-family:var(--display);font-size:1.15rem;font-weight:700;border:0;border-radius:999px;padding:12px 30px;background:var(--leaf);color:var(--field);cursor:pointer}
-button:focus-visible{outline:3px solid var(--apple);outline-offset:3px}
-button:hover{filter:brightness(1.08)}
-.help{font-size:.88rem;color:var(--muted);text-align:center;margin:0}
-.lives{color:var(--apple);letter-spacing:2px}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 18px 28px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(99,133,255,.12), transparent 48%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+}
+
+.topbar {
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 68px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(99,133,255,.15);
+  color: var(--cyan);
+  font-size: 19px;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.back:hover {
+  color: var(--cyan);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 530px;
+  margin: 30px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.heading h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+
+.heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.game-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(72,216,232,.1);
+  border: 1px solid rgba(72,216,232,.2);
+  font-size: 27px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 15px;
+  min-width: 0;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.stat b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#score {
+  color: var(--cyan);
+}
+
+#best {
+  color: var(--blue);
+}
+
+#lives {
+  color: var(--red);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  padding-top: 5px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 690px;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(72,216,232,.06), transparent 60%),
+    #111c30;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 55px rgba(0,0,0,.24);
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 25px;
+  text-align: center;
+  background: rgba(11,17,32,.86);
+  backdrop-filter: blur(8px);
+}
+
+.overlay-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: rgba(72,216,232,.1);
+  border: 1px solid rgba(72,216,232,.2);
+  font-size: 34px;
+}
+
+.overlay h2 {
+  font-family: var(--display);
+  font-size: 2.1rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.overlay p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 31ch;
+  line-height: 1.65;
+  font-size: .92rem;
+}
+
+button {
+  font-family: var(--body);
+  font-size: .95rem;
+  font-weight: 800;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 28px;
+  background: linear-gradient(135deg, var(--blue), #4967db);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 7px 22px rgba(99,133,255,.22);
+  transition: transform .2s, filter .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.help-card {
+  padding: 15px 17px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.help-title {
+  font-size: .78rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+
+.help {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.help strong {
+  color: var(--cyan);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 12px;
+  font-size: .76rem;
+  color: var(--muted);
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.footer {
+  text-align: center;
+  color: #64748b;
+  font-size: .72rem;
+  padding: 8px 0;
+}
+
+@media(max-width:480px) {
+  body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .topbar {
+    min-height: 60px;
+  }
+
+  .brand {
+    font-size: .7rem;
+  }
+
+  .wrap {
+    margin-top: 22px;
+  }
+
+  .heading h1 {
+    font-size: 1.8rem;
+  }
+
+  .stat {
+    padding: 11px;
+  }
+
+  .stat b {
+    font-size: 1.3rem;
+  }
+
+  .stage {
+    border-radius: 15px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-  <header>
-    <h1>Orchard Catch</h1>
-    <div class="stats">
-      <span><small>Score</small><b id="score">0</b></span>
-      <span><small>Best</small><b id="best">0</b></span>
-      <span><small>Lives</small><b id="lives" class="lives">●●●</b></span>
+
+<nav class="topbar">
+  <div class="brand">
+    <span class="brand-icon">✦</span>
+    MIR'S CODING WORKSPACE
+  </div>
+  <a class="back" href="../index.html">← Back to Home</a>
+</nav>
+
+<main class="wrap">
+
+  <section class="heading">
+    <div>
+      <h1>Orchard Catch</h1>
+      <p>Catch the fruit. Avoid the rotten ones.</p>
     </div>
-  </header>
+    <div class="game-icon">🍎</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <small>Score</small>
+      <b id="score">0</b>
+    </div>
+
+    <div class="stat">
+      <small>Best</small>
+      <b id="best">0</b>
+    </div>
+
+    <div class="stat">
+      <small>Lives</small>
+      <b id="lives">●●●</b>
+    </div>
+  </section>
+
   <div class="stage" id="stage">
     <canvas id="c"></canvas>
+
     <div class="overlay" id="overlay">
-      <h2 id="ovTitle">Harvest time</h2>
-      <p id="ovText">Catch the ripe fruit in your basket. Skip the brown rotten ones. Miss three good ones and the day is over.</p>
-      <button id="play">Start</button>
+      <div class="overlay-icon" id="ovIcon">🍎</div>
+      <h2 id="ovTitle">Harvest Time!</h2>
+      <p id="ovText">
+        Catch the ripe fruit in your basket. Avoid the rotten ones.
+        Miss three good fruits and the day is over.
+      </p>
+      <button id="play">Start Game</button>
     </div>
   </div>
-  <p class="help">Move with ← → keys, the mouse, or drag with a finger. Press P to pause.</p>
-</div>
+
+  <section class="help-card">
+    <div class="help-title">HOW TO PLAY</div>
+    <p class="help">
+      Move your basket using <strong>← → arrow keys</strong>,
+      your mouse, or by dragging your finger across the game area.
+      Press <strong>P</strong> to pause or resume.
+    </p>
+
+    <div class="legend">
+      <span><i class="dot" style="background:#ff6b73"></i> Apple: +1</span>
+      <span><i class="dot" style="background:#e4cf57"></i> Pear: +2</span>
+      <span><i class="dot" style="background:#a77be5"></i> Plum: +3</span>
+      <span><i class="dot" style="background:#7b5a3a"></i> Rotten: Avoid</span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Built for Mir's Coding Workspace · Keep collecting!
+  </footer>
+
+</main>
 
 <script>
-(()=>{
-const cv=document.getElementById('c'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
-const $=id=>document.getElementById(id);
-const ov=$('overlay'),ovT=$('ovTitle'),ovX=$('ovText'),btn=$('play');
-let W=0,H=0,dpr=1;
-function resize(){dpr=window.devicePixelRatio||1;const r=stage.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
-new ResizeObserver(resize).observe(stage);resize();
+(() => {
+  "use strict";
 
-const FRUIT=[{c:'#d9443a',pts:1,name:'apple'},{c:'#c9b53a',pts:2,name:'pear'},{c:'#7a3fa0',pts:3,name:'plum'}];
-let best=0;try{best=+localStorage.getItem('orchardBest')||0}catch(e){}
-$('best').textContent=best;
+  const cv = document.getElementById("c");
+  const ctx = cv.getContext("2d");
+  const stage = document.getElementById("stage");
 
-let state='menu',score,lives,items,basket,spawnT,speed,keys={},last=0,pops;
-function reset(){score=0;lives=3;items=[];pops=[];basket={x:W/2,w:Math.max(70,W*.2)};spawnT=0;speed=1;hud();}
-function hud(){$('score').textContent=score;$('lives').textContent='●'.repeat(lives)+'○'.repeat(3-lives);}
+  const $ = id => document.getElementById(id);
 
-function spawn(){
-  const rotten=Math.random()<Math.min(.12+score*.004,.3);
-  const f=rotten?{c:'#7b5a3a',pts:0,name:'rotten'}:FRUIT[Math.random()<.6?0:Math.random()<.7?1:2];
-  const r=Math.max(12,W*.035);
-  items.push({x:r+Math.random()*(W-2*r),y:-r,r,vy:(110+Math.random()*60)*speed*(H/600),rot:Math.random()*6,...f,rotten});
-}
+  const overlay = $("overlay");
+  const overlayTitle = $("ovTitle");
+  const overlayText = $("ovText");
+  const overlayIcon = $("ovIcon");
+  const playButton = $("play");
 
-function start(){reset();state='play';ov.hidden=true;last=performance.now();requestAnimationFrame(loop);}
-function end(){state='over';if(score>best){best=score;try{localStorage.setItem('orchardBest',best)}catch(e){}$('best').textContent=best;}
-  ovT.textContent='Day’s over';ovX.textContent=`You gathered ${score} point${score===1?'':'s'} of fruit.${score>=best&&score>0?' New best!':''}`;btn.textContent='Play again';ov.hidden=false;btn.focus();}
-function pause(){if(state==='play'){state='paused';ovT.textContent='Paused';ovX.textContent='Take a breather under the trees.';btn.textContent='Resume';ov.hidden=false;}
-  else if(state==='paused'){state='play';ov.hidden=true;last=performance.now();requestAnimationFrame(loop);}}
-btn.addEventListener('click',()=>state==='paused'?pause():start());
+  let W = 0;
+  let H = 0;
+  let dpr = 1;
 
-addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='p'||e.key==='P')pause();if(['ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();});
-addEventListener('keyup',e=>keys[e.key]=false);
-function pointer(e){const r=stage.getBoundingClientRect();basket&&(basket.x=e.clientX-r.left);}
-stage.addEventListener('pointermove',pointer);stage.addEventListener('pointerdown',pointer);
+  let state = "menu";
+  let score = 0;
+  let lives = 3;
+  let best = 0;
 
-function loop(t){
-  if(state!=='play')return;
-  const dt=Math.min((t-last)/1000,.05);last=t;
-  speed=1+score*.025;
-  const mv=W*1.1*dt;if(keys.ArrowLeft)basket.x-=mv;if(keys.ArrowRight)basket.x+=mv;
-  basket.x=Math.max(basket.w/2,Math.min(W-basket.w/2,basket.x));
-  spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.35,1.1-score*.012);}
-  const by=H-46;
-  for(const it of items){it.y+=it.vy*dt;it.rot+=dt*2;
-    if(!it.done&&it.y+it.r>=by&&it.y-it.r<=by+20&&Math.abs(it.x-basket.x)<basket.w/2+it.r*.4){
-      it.done=true;
-      if(it.rotten){lives--;pops.push({x:it.x,y:by,t:0,txt:'yuck!',c:'#7b5a3a'});}
-      else{score+=it.pts;pops.push({x:it.x,y:by,t:0,txt:'+'+it.pts,c:it.c});}
-      hud();}
-    else if(!it.done&&it.y-it.r>H){it.done=true;if(!it.rotten){lives--;hud();}}
+  let items = [];
+  let pops = [];
+  let basket = { x: 0, w: 80 };
+
+  let spawnT = 0;
+  let speed = 1;
+  let last = 0;
+
+  const keys = {};
+
+  const FRUIT = [
+    { c: "#ff6b73", pts: 1, name: "apple" },
+    { c: "#e4cf57", pts: 2, name: "pear" },
+    { c: "#a77be5", pts: 3, name: "plum" }
+  ];
+
+  try {
+    best = Number(localStorage.getItem("orchardBest")) || 0;
+  } catch (e) {}
+
+  $("best").textContent = best;
+
+  function resize() {
+    const rect = stage.getBoundingClientRect();
+
+    W = rect.width;
+    H = rect.height;
+
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    basket.w = Math.max(70, W * .2);
+    basket.x = Math.max(basket.w / 2, Math.min(W - basket.w / 2, basket.x || W / 2));
+
+    draw();
   }
-  items=items.filter(i=>!i.done);
-  pops.forEach(p=>p.t+=dt);pops=pops.filter(p=>p.t<.8);
-  draw();
-  if(lives<=0){end();return;}
-  requestAnimationFrame(loop);
-}
 
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  // ground
-  ctx.fillStyle=css('--line');ctx.fillRect(0,H-18,W,18);
-  // fruit
-  for(const it of items){ctx.save();ctx.translate(it.x,it.y);ctx.rotate(Math.sin(it.rot)*.3);
-    ctx.fillStyle=it.c;ctx.beginPath();
-    if(it.name==='pear'){ctx.ellipse(0,it.r*.25,it.r*.85,it.r,0,0,7);ctx.fill();ctx.beginPath();ctx.arc(0,-it.r*.45,it.r*.55,0,7);}
-    else ctx.arc(0,0,it.r,0,7);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(resize).observe(stage);
+  } else {
+    window.addEventListener("resize", resize);
+  }
+
+  function reset() {
+    score = 0;
+    lives = 3;
+    items = [];
+    pops = [];
+    spawnT = 0;
+    speed = 1;
+
+    basket = {
+      x: W / 2,
+      w: Math.max(70, W * .2)
+    };
+
+    updateHUD();
+  }
+
+  function updateHUD() {
+    $("score").textContent = score;
+    $("lives").textContent =
+      "●".repeat(lives) + "○".repeat(3 - lives);
+  }
+
+  function spawn() {
+    const rotten = Math.random() < Math.min(.12 + score * .004, .3);
+
+    const fruit = rotten
+      ? { c: "#7b5a3a", pts: 0, name: "rotten" }
+      : FRUIT[
+          Math.random() < .6 ? 0 :
+          Math.random() < .7 ? 1 : 2
+        ];
+
+    const r = Math.max(12, W * .035);
+
+    items.push({
+      x: r + Math.random() * (W - 2 * r),
+      y: -r,
+      r,
+      vy: (110 + Math.random() * 60) * speed * (H / 600),
+      rot: Math.random() * 6,
+      ...fruit,
+      rotten
+    });
+  }
+
+  function start() {
+    reset();
+
+    state = "play";
+    overlay.hidden = true;
+
+    last = performance.now();
+    requestAnimationFrame(loop);
+  }
+
+  function end() {
+    state = "over";
+
+    const isNewBest = score > best;
+
+    if (isNewBest) {
+      best = score;
+
+      try {
+        localStorage.setItem("orchardBest", best);
+      } catch (e) {}
+
+      $("best").textContent = best;
+    }
+
+    overlayIcon.textContent = "🏆";
+    overlayTitle.textContent = "Day's Over!";
+
+    overlayText.textContent =
+      `You gathered ${score} point${score === 1 ? "" : "s"} of fruit.` +
+      (isNewBest ? " You achieved a new best score!" : "");
+
+    playButton.textContent = "Play Again";
+    overlay.hidden = false;
+    playButton.focus();
+  }
+
+  function pause() {
+    if (state === "play") {
+      state = "paused";
+
+      overlayIcon.textContent = "⏸️";
+      overlayTitle.textContent = "Game Paused";
+      overlayText.textContent = "Take a breather under the trees.";
+      playButton.textContent = "Resume Game";
+
+      overlay.hidden = false;
+    } else if (state === "paused") {
+      state = "play";
+      overlay.hidden = true;
+
+      last = performance.now();
+      requestAnimationFrame(loop);
+    }
+  }
+
+  playButton.addEventListener("click", () => {
+    if (state === "paused") {
+      pause();
+    } else {
+      start();
+    }
+  });
+
+  window.addEventListener("keydown", e => {
+    keys[e.key] = true;
+
+    if (e.key === "p" || e.key === "P") {
+      pause();
+    }
+
+    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      e.preventDefault();
+    }
+  });
+
+  window.addEventListener("keyup", e => {
+    keys[e.key] = false;
+  });
+
+  window.addEventListener("blur", () => {
+    if (state === "play") pause();
+  });
+
+  function pointer(e) {
+    if (state !== "play") return;
+
+    const rect = stage.getBoundingClientRect();
+
+    basket.x = e.clientX - rect.left;
+    basket.x = Math.max(
+      basket.w / 2,
+      Math.min(W - basket.w / 2, basket.x)
+    );
+  }
+
+  stage.addEventListener("pointermove", pointer);
+  stage.addEventListener("pointerdown", pointer);
+
+  function loop(t) {
+    if (state !== "play") return;
+
+    const dt = Math.min((t - last) / 1000, .05);
+    last = t;
+
+    speed = 1 + score * .025;
+
+    const movement = W * 1.1 * dt;
+
+    if (keys.ArrowLeft) basket.x -= movement;
+    if (keys.ArrowRight) basket.x += movement;
+
+    basket.x = Math.max(
+      basket.w / 2,
+      Math.min(W - basket.w / 2, basket.x)
+    );
+
+    spawnT -= dt;
+
+    if (spawnT <= 0) {
+      spawn();
+      spawnT = Math.max(.35, 1.1 - score * .012);
+    }
+
+    const basketY = H - 46;
+
+    for (const item of items) {
+      item.y += item.vy * dt;
+      item.rot += dt * 2;
+
+      if (
+        !item.done &&
+        item.y + item.r >= basketY &&
+        item.y - item.r <= basketY + 20 &&
+        Math.abs(item.x - basket.x) < basket.w / 2 + item.r * .4
+      ) {
+        item.done = true;
+
+        if (item.rotten) {
+          lives--;
+
+          pops.push({
+            x: item.x,
+            y: basketY,
+            t: 0,
+            txt: "Yuck!",
+            c: "#b38a68"
+          });
+        } else {
+          score += item.pts;
+
+          pops.push({
+            x: item.x,
+            y: basketY,
+            t: 0,
+            txt: "+" + item.pts,
+            c: item.c
+          });
+        }
+
+        updateHUD();
+
+      } else if (!item.done && item.y - item.r > H) {
+        item.done = true;
+
+        if (!item.rotten) {
+          lives--;
+          updateHUD();
+        }
+      }
+    }
+
+    items = items.filter(item => !item.done);
+
+    pops.forEach(p => p.t += dt);
+    pops = pops.filter(p => p.t < .8);
+
+    draw();
+
+    if (lives <= 0) {
+      end();
+      return;
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background details
+    ctx.fillStyle = "rgba(72,216,232,.035)";
+
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.arc(
+        (i * 97 + 40) % W,
+        (i * 137 + 50) % H,
+        2,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+    }
+
+    // Ground
+    ctx.fillStyle = "#263b4c";
+    ctx.fillRect(0, H - 18, W, 18);
+
+    // Fruits
+    for (const item of items) {
+      ctx.save();
+
+      ctx.translate(item.x, item.y);
+      ctx.rotate(Math.sin(item.rot) * .3);
+
+      ctx.fillStyle = item.c;
+      ctx.beginPath();
+
+      if (item.name === "pear") {
+        ctx.ellipse(0, item.r * .25, item.r * .85, item.r, 0, 0, 7);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, -item.r * .45, item.r * .55, 0, 7);
+      } else {
+        ctx.arc(0, 0, item.r, 0, 7);
+      }
+
+      ctx.fill();
+
+      if (item.rotten) {
+        ctx.fillStyle = "#4a3424";
+
+        for (const [a, b] of [
+          [-.3, -.2],
+          [.35, .25],
+          [-.1, .45]
+        ]) {
+          ctx.beginPath();
+          ctx.arc(a * item.r, b * item.r, item.r * .18, 0, 7);
+          ctx.fill();
+        }
+      } else {
+        ctx.fillStyle = "rgba(255,255,255,.35)";
+        ctx.beginPath();
+        ctx.arc(-item.r * .35, -item.r * .3, item.r * .25, 0, 7);
+        ctx.fill();
+      }
+
+      // Stem
+      ctx.strokeStyle = "#9b784c";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -item.r * .85);
+      ctx.lineTo(item.r * .1, -item.r * 1.3);
+      ctx.stroke();
+
+      // Leaf
+      ctx.fillStyle = "#42d69b";
+      ctx.beginPath();
+      ctx.ellipse(
+        item.r * .38,
+        -item.r * 1.15,
+        item.r * .32,
+        item.r * .15,
+        -.5,
+        0,
+        7
+      );
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Basket
+    const basketWidth = basket.w;
+    const basketX = basket.x - basketWidth / 2;
+    const basketY = H - 46;
+
+    ctx.fillStyle = "#a97849";
+    ctx.beginPath();
+    ctx.moveTo(basketX, basketY);
+    ctx.lineTo(basketX + basketWidth, basketY);
+    ctx.lineTo(basketX + basketWidth * .88, basketY + 30);
+    ctx.lineTo(basketX + basketWidth * .12, basketY + 30);
+    ctx.closePath();
     ctx.fill();
-    if(it.rotten){ctx.fillStyle='#4a3424';for(const[a,b]of[[-.3,-.2],[.35,.25],[-.1,.45]]){ctx.beginPath();ctx.arc(a*it.r,b*it.r,it.r*.18,0,7);ctx.fill();}}
-    else{ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(-it.r*.35,-it.r*.3,it.r*.25,0,7);ctx.fill();}
-    ctx.strokeStyle='#5b3b1e';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,-it.r*.85);ctx.lineTo(it.r*.1,-it.r*1.3);ctx.stroke();
-    ctx.fillStyle='#3f8a4a';ctx.beginPath();ctx.ellipse(it.r*.38,-it.r*1.15,it.r*.32,it.r*.15,-.5,0,7);ctx.fill();
-    ctx.restore();}
-  // basket
-  const bw=basket.w,bx=basket.x-bw/2,by=H-46;
-  ctx.fillStyle='#b9823f';ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+bw,by);ctx.lineTo(bx+bw*.88,by+30);ctx.lineTo(bx+bw*.12,by+30);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='#8a5c27';ctx.lineWidth=2;
-  for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(bx+bw*.04*i,by+10*i);ctx.lineTo(bx+bw-bw*.04*i,by+10*i);ctx.stroke();}
-  for(let i=1;i<6;i++){const x=bx+bw*i/6;ctx.beginPath();ctx.moveTo(x,by);ctx.lineTo(bx+bw*.12+(bw*.76)*i/6,by+30);ctx.stroke();}
-  ctx.fillStyle='#8a5c27';ctx.fillRect(bx-3,by-4,bw+6,6);
-  // pops
-  ctx.font=`700 ${Math.max(16,W*.045)}px Fredoka, sans-serif`;ctx.textAlign='center';
-  for(const p of pops){ctx.globalAlpha=1-p.t/.8;ctx.fillStyle=p.c;ctx.fillText(p.txt,p.x,p.y-20-p.t*50);}
-  ctx.globalAlpha=1;
-}
-// idle scene behind the start screen
-reset();items=[{x:W*.3,y:H*.3,r:16,vy:0,rot:0,...FRUIT[0]},{x:W*.6,y:H*.45,r:16,vy:0,rot:1,...FRUIT[2]},{x:W*.45,y:H*.18,r:16,vy:0,rot:2,...FRUIT[1]}];
-requestAnimationFrame(draw);
+
+    ctx.strokeStyle = "#d3a66e";
+    ctx.lineWidth = 2;
+
+    for (let i = 1; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(basketX + basketWidth * .04 * i, basketY + 10 * i);
+      ctx.lineTo(
+        basketX + basketWidth - basketWidth * .04 * i,
+        basketY + 10 * i
+      );
+      ctx.stroke();
+    }
+
+    for (let i = 1; i < 6; i++) {
+      const x = basketX + basketWidth * i / 6;
+
+      ctx.beginPath();
+      ctx.moveTo(x, basketY);
+      ctx.lineTo(
+        basketX + basketWidth * .12 + basketWidth * .76 * i / 6,
+        basketY + 30
+      );
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#d3a66e";
+    ctx.fillRect(basketX - 3, basketY - 4, basketWidth + 6, 6);
+
+    // Score pop-ups
+    ctx.font = `700 ${Math.max(16, W * .045)}px Fredoka, sans-serif`;
+    ctx.textAlign = "center";
+
+    for (const pop of pops) {
+      ctx.globalAlpha = 1 - pop.t / .8;
+      ctx.fillStyle = pop.c;
+      ctx.fillText(
+        pop.txt,
+        pop.x,
+        pop.y - 20 - pop.t * 50
+      );
+    }
+
+    ctx.globalAlpha = 1;
+  }
+
+  // Initial scene
+  resize();
+  reset();
+
+  items = [
+    { x: W * .3, y: H * .3, r: 16, vy: 0, rot: 0, ...FRUIT[0] },
+    { x: W * .6, y: H * .45, r: 16, vy: 0, rot: 1, ...FRUIT[2] },
+    { x: W * .45, y: H * .18, r: 16, vy: 0, rot: 2, ...FRUIT[1] }
+  ];
+
+  draw();
+
 })();
 </script>
 
 </body>
 </html>
+
