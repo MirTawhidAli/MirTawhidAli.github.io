@@ -1,5 +1,271 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080d19;
+  --panel: #101a2b;
+  --panel2: #152238;
+  --border: #24344d;
+  --text: #edf3ff;
+  --muted: #91a2bc;
+  --blue: #6c8cff;
+  --cyan: #50d6df;
+  --green: #65d6a0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  background: #0b1120;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 255px;
+  background: #0d1626;
+  border-right: 1px solid var(--border);
+  padding: 26px 18px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 5px 10px 35px;
+}
+
+.brand span {
+  color: var(--cyan);
+}
+
+.nav-label {
+  color: #71839f;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 2px;
+  margin: 25px 10px 12px;
+  text-transform: uppercase;
+}
+
+.nav-link {
+  display: block;
+  padding: 12px 13px;
+  color: var(--muted);
+  border-radius: 9px;
+  margin: 5px 0;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #1a2a43;
   color: white;
-  font-family: Arial, sans-serif;
+}
+
+.nav-link.active {
+  border-left: 3px solid var(--cyan);
+}
+
+.main {
+  width: calc(100% - 255px);
+  margin-left: 255px;
+  padding: 35px clamp(20px, 5vw, 65px);
+  max-width: 1600px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 55px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 14px 0;
+  letter-spacing: -2px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(120deg, #172c4b, #102b39);
+  border: 1px solid #294967;
+  padding: clamp(25px, 5vw, 55px);
+  border-radius: 20px;
+  margin-bottom: 40px;
+}
+
+.hero p {
+  max-width: 650px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--panel2);
+  color: white;
+}
+
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #071020;
+}
+
+.section {
+  margin: 40px 0;
+  scroll-margin-top: 30px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #5877b0;
+  background: var(--panel2);
+}
+
+.card-icon {
+  font-size: 25px;
+  margin-bottom: 17px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--cyan);
+  font: 10px 'DM Mono', monospace;
+  margin-top: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status {
+  display: inline-block;
+  background: #183b34;
+  color: var(--green);
+  border-radius: 30px;
+  padding: 6px 10px;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 65px;
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.menu-button {
+  display: none;
+  background: var(--panel2);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 13px;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    transform: translateX(-100%);
+    z-index: 10;
+    transition: .25s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    width: 100%;
+    margin-left: 0;
+    padding: 22px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .topbar {
+    margin-bottom: 35px;
+  }
 }
