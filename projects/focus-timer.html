@@ -1,91 +1,855 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Focus Timer</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="theme-color" content="#0b1120">
+<meta name="description" content="Focus Timer - A Pomodoro productivity timer and study task manager.">
+<title>Focus Timer | Mir Tawhid Ali</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-body{margin:0}[hidden]{display:none!important}
-/* Layout: mode tabs, big countdown ring with controls, then today's task list */
-:root{
-  --paper:#fbfaf5; --rule:#dfe6f0; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --rest:#1f8a5b; --card:#ffffff; --line:#d9dde8; --track:#e6e9f2;
-  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+:root {
+  --bg: #0b1120;
+  --card: #151f32;
+  --card2: #1b2940;
+  --line: #293750;
+  --text: #e8eefc;
+  --muted: #94a3b8;
+  --blue: #6385ff;
+  --cyan: #48d8e8;
+  --green: #42d69b;
+  --track: #293750;
+  --display: "Sora", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --rest:#4cc98d; --card:#181d36; --line:#2a3152; --track:#232a4a; color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --rest:#4cc98d; --card:#181d36; --line:#2a3152; --track:#232a4a; color-scheme:dark}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
-.page{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:22px}
-h1{font-family:var(--display);font-size:clamp(2rem,5vw,2.6rem);font-weight:800;margin:0;line-height:1.1}
-h2{font-family:var(--display);font-size:1.2rem;margin:0}
-.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
-.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;width:fit-content;max-width:100%;flex-wrap:wrap}
-.tabs button{border:0;background:transparent;color:var(--muted);font-family:var(--body);font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
-.tabs button.on{background:var(--mc);color:var(--card)}
-.clock{position:relative;width:min(100%,300px);aspect-ratio:1;max-width:100%;align-self:center}
-.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
-.clock circle{fill:none;stroke-width:10}
-.clock .t{stroke:var(--track)} .clock .p{stroke:var(--mc);stroke-linecap:round;transition:stroke-dashoffset .5s linear}
-.clock .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.clock .mid b{font-family:var(--mono);font-size:clamp(2.6rem,12vw,3.6rem);font-weight:600;font-variant-numeric:tabular-nums}
-.clock .mid span{color:var(--muted);font-size:.9rem}
-.ctrls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{border:0;border-radius:999px;padding:12px 26px;font-family:var(--display);font-weight:700;font-size:1.05rem;background:var(--mc);color:var(--card);cursor:pointer;min-width:120px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);min-width:0}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.sessions{text-align:center;font-family:var(--mono);font-size:.9rem;color:var(--muted)}
-.sessions i{font-style:normal;color:var(--blue);letter-spacing:4px}
-.tasks{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
-form{display:flex;gap:8px}
-form input{flex:1;min-width:0;font-family:var(--body);font-size:1rem;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-li{display:flex;align-items:center;gap:10px}
-li label{flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere}
-li.done label{text-decoration:line-through;color:var(--muted)}
-li input{width:18px;height:18px;accent-color:var(--blue)}
-li .x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1.1rem}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px 18px 55px;
+  color: var(--text);
+  font-family: var(--body);
+  background:
+    radial-gradient(ellipse at 50% 0%, #172b52 0%, transparent 48%),
+    var(--bg);
+}
+
+button, input { font: inherit; }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.page {
+  max-width: 720px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.back {
+  color: var(--muted);
+  font-size: .85rem;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.back:hover { color: var(--cyan); }
+
+header h1 {
+  margin: 8px 0;
+  font-family: var(--display);
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -.06em;
+  line-height: 1.15;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+.timer-panel {
+  padding: 24px;
+  background: linear-gradient(145deg, #17243a, #111b2e);
+  border: 1px solid #30415f;
+  border-radius: 20px;
+  box-shadow: 0 18px 55px #00000025;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  gap: 8px;
+}
+
+.tabs button {
+  padding: 12px 8px;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  font-weight: 600;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tabs button:hover {
+  border-color: var(--blue);
+  color: var(--text);
+}
+
+.tabs button.on {
+  color: white;
+  background: linear-gradient(135deg, #526ff0, #347de0);
+  border-color: transparent;
+  box-shadow: 0 5px 18px #4269e433;
+}
+
+.clock {
+  position: relative;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+}
+
+.clock svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.clock circle {
+  fill: none;
+  stroke-width: 8;
+}
+
+.clock .track { stroke: var(--track); }
+
+.clock .progress {
+  stroke: var(--blue);
+  stroke-linecap: round;
+  transition: stroke-dashoffset .4s linear, stroke .3s;
+  filter: drop-shadow(0 0 6px #6385ff55);
+}
+
+.clock.rest .progress {
+  stroke: var(--green);
+  filter: drop-shadow(0 0 6px #42d69b55);
+}
+
+.mid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.mid b {
+  font-family: var(--mono);
+  font-size: clamp(2.8rem, 12vw, 3.7rem);
+  font-weight: 600;
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mid span {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.status {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  min-width: 115px;
+  padding: 13px 22px;
+  color: white;
+  background: linear-gradient(135deg, #526ff0, #347de0);
+  border: 0;
+  border-radius: 11px;
+  font-family: var(--display);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, filter .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.btn:active { transform: scale(.97); }
+
+.btn.ghost {
+  min-width: auto;
+  color: var(--text);
+  background: var(--card2);
+  border: 1px solid var(--line);
+}
+
+.btn.cyan {
+  color: #071421;
+  background: linear-gradient(135deg, #48d8e8, #45b6d9);
+}
+
+.sessions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.sessions i {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-style: normal;
+  letter-spacing: 3px;
+}
+
+.session-count {
+  padding: 4px 10px;
+  color: var(--cyan);
+  background: #48d8e815;
+  border-radius: 20px;
+  font-family: var(--mono);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.2rem;
+}
+
+.task-count {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .75rem;
+}
+
+.tasks {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+form {
+  display: flex;
+  gap: 9px;
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 13px;
+  color: var(--text);
+  background: #0b1425;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: .9rem;
+}
+
+form input:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px #48d8e815;
+}
+
+form input::placeholder { color: #71809c; }
+
+form .btn { min-width: 75px; }
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  background: #101a2b;
+  border: 1px solid #243149;
+  border-radius: 10px;
+}
+
+li input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+li label {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: .88rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+li.done label {
+  color: #71809c;
+  text-decoration: line-through;
+}
+
+li .remove {
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+li .remove:hover {
+  color: #ff7e8b;
+  background: #ff7e8b15;
+}
+
+.empty {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: .85rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+.tip {
+  padding: 15px 17px;
+  color: var(--muted);
+  background: #111b2d;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+
+.tip strong { color: var(--text); }
+
+.footer {
+  text-align: center;
+  color: #71809c;
+  font-size: .75rem;
+}
+
+@media(max-width:520px) {
+  body { padding: 22px 13px 40px; }
+  .page { gap: 18px; }
+  .timer-panel { padding: 18px 13px; }
+  .tabs { gap: 5px; }
+  .tabs button { font-size: .72rem; padding: 11px 4px; }
+  .clock { width: min(100%, 245px); }
+  .controls { width: 100%; }
+  .controls .btn { flex: 1; min-width: 0; padding: 12px 10px; }
+  .tasks { padding: 15px; }
+}
 </style>
 </head>
-<body>
-<div class="page" id="pg" style="--mc:var(--blue)">
-  <header><div class="eyebrow">Pomodoro method</div><h1>Focus Timer</h1></header>
-  <div class="tabs" role="tablist"><button data-m="focus" class="on">Focus 25</button><button data-m="short">Short break 5</button><button data-m="long">Long break 15</button></div>
-  <div class="clock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="52"/><circle class="p" id="ring" cx="60" cy="60" r="52"/></svg>
-    <div class="mid"><b id="t">25:00</b><span id="lbl">Time to focus</span></div></div>
-  <div class="ctrls"><button class="btn" id="go">Start</button><button class="btn ghost" id="reset">Reset</button><button class="btn ghost" id="skip">Skip</button></div>
-  <div class="sessions">Sessions today: <i id="dots">○○○○</i> <span id="cnt">0</span></div>
-  <section class="tasks"><h2>Study list</h2>
-    <form id="f"><input id="task" placeholder="e.g. Physics ch. 4 numericals" aria-label="New task"><button class="btn ghost" type="submit">Add</button></form>
-    <ul id="list"></ul></section>
-</div>
-<script>
-const M={focus:{min:25,lbl:'Time to focus',c:'var(--blue)'},short:{min:5,lbl:'Short break — stretch!',c:'var(--rest)'},long:{min:15,lbl:'Long break — well earned',c:'var(--rest)'}};
-const $=id=>document.getElementById(id),C=2*Math.PI*52;$('ring').style.strokeDasharray=C;
-let mode='focus',left=1500,total=1500,run=null,count=0,end=0,ac=null;
-let tasks=[{t:'Java: write isPalindrome() from memory',d:true},{t:'Maths: quadratic equations exercise',d:false},{t:'History: revise chapter 3 notes',d:false}];
-try{const s=JSON.parse(localStorage.getItem('focusTasks'));if(Array.isArray(s))tasks=s;count=+(localStorage.getItem('focusCount_'+new Date().toDateString())||0)}catch(e){}
-function save(){try{localStorage.setItem('focusTasks',JSON.stringify(tasks));localStorage.setItem('focusCount_'+new Date().toDateString(),count)}catch(e){}}
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function draw(){$('t').textContent=fmt(left);$('ring').style.strokeDashoffset=C*(1-left/total);document.title=(run?fmt(left)+' · ':'')+'Focus Timer';
-  $('cnt').textContent=count;$('dots').textContent='●'.repeat(count%4)+'○'.repeat(4-count%4);$('go').textContent=run?'Pause':(left<total?'Resume':'Start');}
-function setMode(m){mode=m;stop();total=left=M[m].min*60;$('lbl').textContent=M[m].lbl;$('pg').style.setProperty('--mc',M[m].c);
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));draw();}
-function chime(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=[660,880,990][i];
-  g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.6);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.7);})}catch(e){}}
-function stop(){clearInterval(run);run=null;}
-function start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}end=Date.now()+left*1000;
-  run=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));if(left===0)complete();draw();},250);draw();}
-function complete(){stop();chime();if(mode==='focus'){count++;save();setMode(count%4===0?'long':'short');}else setMode('focus');}
-$('go').onclick=()=>{run?stop():start();draw();};
-$('reset').onclick=()=>setMode(mode);
-$('skip').onclick=()=>{stop();if(mode==='focus')setMode('short');else setMode('focus');};
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);};
-function list(){$('list').innerHTML=tasks.map((t,i)=>`<li class="${t.d?'done':''}"><input type="checkbox" id="t${i}" ${t.d?'checked':''} data-i="${i}"><label for="t${i}">${t.t.replace(/</g,'&lt;')}</label><button class="x" data-x="${i}" aria-label="Remove task">×</button></li>`).join('');}
-$('list').onchange=e=>{const i=e.target.dataset.i;if(i!=null){tasks[i].d=e.target.checked;save();list();}};
-$('list').onclick=e=>{const x=e.target.dataset.x;if(x!=null){tasks.splice(x,1);save();list();}};
-$('f').onsubmit=e=>{e.preventDefault();const v=$('task').value.trim();if(v){tasks.push({t:v,d:false});$('task').value='';save();list();}};
-list();setMode('focus');
-</script>
 
+<body>
+<main class="page">
+
+  <div class="topbar">
+    <span class="eyebrow">MIR'S PRODUCTIVITY SPACE</span>
+    <a class="back" href="../index.html">← Back to homepage</a>
+  </div>
+
+  <header>
+    <div class="eyebrow">POMODORO PRODUCTIVITY SYSTEM</div>
+    <h1>Focus Timer<span style="color:var(--cyan)">.</span></h1>
+    <p>Focus deeply. Take breaks. Make every session count.</p>
+  </header>
+
+  <section class="timer-panel" id="timerPanel">
+
+    <div class="tabs" role="tablist" aria-label="Timer mode">
+      <button data-m="focus" class="on" aria-pressed="true">Focus · 25 min</button>
+      <button data-m="short" aria-pressed="false">Short · 5 min</button>
+      <button data-m="long" aria-pressed="false">Long · 15 min</button>
+    </div>
+
+    <div class="clock" id="clock">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="52"/>
+        <circle class="progress" id="ring" cx="60" cy="60" r="52"/>
+      </svg>
+
+      <div class="mid">
+        <b id="t">25:00</b>
+        <span id="lbl">Time to focus</span>
+      </div>
+    </div>
+
+    <div class="status" id="status" aria-live="polite">READY TO BEGIN</div>
+
+    <div class="controls">
+      <button class="btn cyan" id="go">Start Focus</button>
+      <button class="btn ghost" id="reset">Reset</button>
+      <button class="btn ghost" id="skip">Skip →</button>
+    </div>
+
+    <div class="sessions">
+      <span>Sessions today</span>
+      <i id="dots">○○○○</i>
+      <span class="session-count" id="cnt">0</span>
+    </div>
+
+  </section>
+
+  <section class="tasks">
+    <div class="section-head">
+      <h2>My Study List</h2>
+      <span class="task-count" id="taskCount">0 tasks</span>
+    </div>
+
+    <form id="f">
+      <input id="task" maxlength="120" placeholder="Add a task, e.g. Physics chapter 4" aria-label="New study task">
+      <button class="btn cyan" type="submit">Add +</button>
+    </form>
+
+    <ul id="list"></ul>
+    <div id="empty" class="empty" hidden>No tasks yet. Add your first study task above.</div>
+  </section>
+
+  <div class="tip">
+    <strong>THE POMODORO METHOD</strong><br>
+    Work in focused 25-minute sessions, followed by a 5-minute break. After four completed focus sessions, take a longer 15-minute break.
+  </div>
+
+  <footer class="footer">
+    Focus Timer · A productivity tool by Mir Tawhid Ali
+  </footer>
+
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const MODES = {
+  focus: {
+    min: 25,
+    label: "Time to focus",
+    status: "FOCUS SESSION",
+    button: "Start Focus"
+  },
+  short: {
+    min: 5,
+    label: "Short break — stretch!",
+    status: "SHORT BREAK",
+    button: "Start Break"
+  },
+  long: {
+    min: 15,
+    label: "Long break — well earned",
+    status: "LONG BREAK",
+    button: "Start Break"
+  }
+};
+
+const RADIUS = 52;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+$("ring").style.strokeDasharray = CIRCUMFERENCE;
+
+let mode = "focus";
+let left = 1500;
+let total = 1500;
+let timer = null;
+let count = 0;
+let endTime = 0;
+let audioContext = null;
+
+let tasks = [
+  { t: "Java: practise palindrome program", d: false },
+  { t: "Maths: revise quadratic equations", d: false },
+  { t: "History: revise chapter notes", d: false }
+];
+
+const todayKey = () => new Date().toDateString();
+
+function loadData() {
+  try {
+    const savedTasks = JSON.parse(localStorage.getItem("focusTasks"));
+
+    if (Array.isArray(savedTasks)) {
+      tasks = savedTasks.filter(
+        item => item && typeof item.t === "string"
+      );
+    }
+
+    count = Number(
+      localStorage.getItem("focusCount_" + todayKey())
+    ) || 0;
+
+  } catch (error) {
+    count = 0;
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem("focusTasks", JSON.stringify(tasks));
+    localStorage.setItem(
+      "focusCount_" + todayKey(),
+      String(count)
+    );
+  } catch (error) {
+    // The timer remains functional without browser storage.
+  }
+}
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remaining = seconds % 60;
+
+  return String(minutes).padStart(2, "0") +
+    ":" +
+    String(remaining).padStart(2, "0");
+}
+
+function draw() {
+  $("t").textContent = formatTime(left);
+
+  const progress = total > 0 ? left / total : 0;
+
+  $("ring").style.strokeDashoffset =
+    CIRCUMFERENCE * (1 - progress);
+
+  $("clock").classList.toggle("rest", mode !== "focus");
+
+  $("cnt").textContent = count;
+
+  $("dots").textContent =
+    "●".repeat(count % 4) +
+    "○".repeat(4 - count % 4);
+
+  $("go").textContent = timer
+    ? "Pause"
+    : left < total
+      ? "Resume"
+      : MODES[mode].button;
+
+  $("status").textContent = timer
+    ? "SESSION IN PROGRESS"
+    : left < total
+      ? "SESSION PAUSED"
+      : "READY TO BEGIN";
+
+  document.title =
+    (timer ? formatTime(left) + " · " : "") +
+    "Focus Timer";
+}
+
+function stop() {
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+}
+
+function setMode(newMode) {
+  stop();
+
+  mode = newMode;
+  total = MODES[mode].min * 60;
+  left = total;
+
+  $("lbl").textContent = MODES[mode].label;
+
+  document.querySelectorAll(".tabs button").forEach(button => {
+    const active = button.dataset.m === mode;
+    button.classList.toggle("on", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  draw();
+}
+
+function start() {
+  if (timer !== null) return;
+
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (Audio) {
+      audioContext = audioContext || new Audio();
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+    }
+  } catch (error) {
+    // Sound is optional.
+  }
+
+  endTime = Date.now() + left * 1000;
+
+  timer = setInterval(() => {
+    left = Math.max(
+      0,
+      Math.ceil((endTime - Date.now()) / 1000)
+    );
+
+    draw();
+
+    if (left <= 0) {
+      complete();
+    }
+  }, 250);
+
+  draw();
+}
+
+function chime() {
+  try {
+    if (!audioContext) return;
+
+    [0, 0.25, 0.5].forEach((delay, index) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.frequency.value = [660, 880, 990][index];
+
+      gain.gain.setValueAtTime(
+        0.0001,
+        audioContext.currentTime + delay
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.18,
+        audioContext.currentTime + delay + 0.02
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + delay + 0.6
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(audioContext.currentTime + delay);
+      oscillator.stop(audioContext.currentTime + delay + 0.7);
+    });
+  } catch (error) {
+    // Sound may be blocked by browser settings.
+  }
+}
+
+function complete() {
+  stop();
+  left = 0;
+  draw();
+  chime();
+
+  if (mode === "focus") {
+    count++;
+    saveData();
+
+    alert(
+      count % 4 === 0
+        ? "Great work! Four focus sessions completed. Time for a 15-minute break!"
+        : "Focus session completed! Take a short break."
+    );
+
+    setMode(count % 4 === 0 ? "long" : "short");
+
+  } else {
+    alert("Break completed! Ready for another focus session?");
+    setMode("focus");
+  }
+}
+
+$("go").addEventListener("click", () => {
+  if (timer !== null) {
+    stop();
+    draw();
+  } else {
+    start();
+  }
+});
+
+$("reset").addEventListener("click", () => {
+  setMode(mode);
+});
+
+$("skip").addEventListener("click", () => {
+  if (mode === "focus") {
+    setMode("short");
+  } else {
+    setMode("focus");
+  }
+});
+
+document.querySelector(".tabs").addEventListener("click", event => {
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  setMode(button.dataset.m);
+});
+
+function renderTasks() {
+  $("list").replaceChildren();
+
+  tasks.forEach((task, index) => {
+    const item = document.createElement("li");
+
+    if (task.d) item.classList.add("done");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = Boolean(task.d);
+    checkbox.id = "task-" + index;
+    checkbox.dataset.index = index;
+    checkbox.setAttribute(
+      "aria-label",
+      "Complete " + task.t
+    );
+
+    const label = document.createElement("label");
+    label.htmlFor = checkbox.id;
+    label.textContent = task.t;
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "×";
+    remove.type = "button";
+    remove.dataset.remove = index;
+    remove.setAttribute("aria-label", "Remove " + task.t);
+
+    item.append(checkbox, label, remove);
+    $("list").append(item);
+  });
+
+  $("empty").hidden = tasks.length > 0;
+
+  const completed = tasks.filter(task => task.d).length;
+
+  $("taskCount").textContent =
+    `${completed}/${tasks.length} completed`;
+}
+
+$("list").addEventListener("change", event => {
+  const index = event.target.dataset.index;
+
+  if (index === undefined) return;
+
+  tasks[Number(index)].d = event.target.checked;
+
+  saveData();
+  renderTasks();
+});
+
+$("list").addEventListener("click", event => {
+  const index = event.target.dataset.remove;
+
+  if (index === undefined) return;
+
+  tasks.splice(Number(index), 1);
+
+  saveData();
+  renderTasks();
+});
+
+$("f").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const value = $("task").value.trim();
+
+  if (!value) return;
+
+  tasks.push({
+    t: value,
+    d: false
+  });
+
+  $("task").value = "";
+
+  saveData();
+  renderTasks();
+  $("task").focus();
+});
+
+loadData();
+renderTasks();
+setMode("focus");
+
+</script>
 </body>
 </html>
