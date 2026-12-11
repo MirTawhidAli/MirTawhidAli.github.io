@@ -1,97 +1,846 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sort Visualizer</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="theme-color" content="#0b1120">
+<title>Sort Visualizer | Mir Tawhid Ali</title>
+<meta name="description" content="Learn Bubble Sort and Selection Sort through interactive animations, comparisons and step-by-step visualizations.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
-body{margin:0}[hidden]{display:none!important}
-/* Layout: algorithm tabs, bar chart stage, step narration, controls and counters */
-:root{
-  --paper:#fbfaf5; --rule:#dfe6f0; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --card:#ffffff; --line:#d9dde8; --bar:#b9c4e6; --cmp:#e2a23b; --swap:#d0443e; --done:#1f8a5b;
-  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+:root {
+  --bg: #0b1120;
+  --panel: #151f32;
+  --panel2: #1b2940;
+  --ink: #e8eefc;
+  --muted: #94a3b8;
+  --line: #293750;
+  --blue: #6385ff;
+  --cyan: #48d8e8;
+  --green: #42d69b;
+  --orange: #f0b54e;
+  --red: #ff7b83;
+  --display: "Sora", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --bar:#3b4a85; --cmp:#f0b54e; --swap:#ff7a72; --done:#4cc98d; color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --bar:#3b4a85; --cmp:#f0b54e; --swap:#ff7a72; --done:#4cc98d; color-scheme:dark}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
-.page{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:18px}
-h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;margin:0;line-height:1.1}
-.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
-.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;width:fit-content;max-width:100%;flex-wrap:wrap}
-.tabs button{border:0;background:transparent;color:var(--muted);font-family:var(--body);font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer}
-.tabs button.on{background:var(--blue);color:var(--card)}
-.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 14px 12px;display:flex;align-items:flex-end;gap:6px;height:280px}
-.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
-.col .b{width:100%;border-radius:6px 6px 2px 2px;background:var(--bar);transition:height .25s,background .2s}
-.col b{font-family:var(--mono);font-size:clamp(.7rem,2.4vw,.9rem);font-variant-numeric:tabular-nums}
-.col small{font-family:var(--mono);font-size:.65rem;color:var(--muted)}
-.col.cmp .b{background:var(--cmp)} .col.swap .b{background:var(--swap)} .col.done .b{background:var(--done)} .col.min .b{background:var(--blue)}
-.say{background:var(--card);border-left:4px solid var(--blue);border-radius:8px;padding:12px 16px;min-height:3.2em;font-size:.98rem}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{border:0;border-radius:999px;padding:10px 20px;font-family:var(--display);font-weight:700;font-size:.98rem;background:var(--blue);color:var(--card);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.stats{display:flex;gap:24px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
-.stats div{display:flex;flex-direction:column}
-.stats small{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.stats b{font-family:var(--display);font-size:1.5rem}
-label.sp{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(99,133,255,.13), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.6;
+}
+
+button, input { font: inherit; }
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover { color: var(--blue); }
+
+.page {
+  width: min(100% - 32px, 1050px);
+  margin: auto;
+  padding: 25px 0 55px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 38px;
+}
+
+.brand {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.back {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back:hover { color: var(--cyan); }
+
+.hero { margin-bottom: 27px; }
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 11px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.18;
+  letter-spacing: -1.5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  max-width: 650px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 17px;
+}
+
+.card {
+  background: rgba(21,31,50,.94);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.card h2 {
+  font-family: var(--display);
+  font-size: 17px;
+}
+
+.card h3 {
+  font-family: var(--display);
+  font-size: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px;
+  background: #0d1729;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.tabs button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 15px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tabs button:hover { color: var(--ink); }
+
+.tabs button.on {
+  color: white;
+  background: var(--blue);
+  box-shadow: 0 3px 12px rgba(99,133,255,.2);
+}
+
+.stage-wrap {
+  background: #0c1526;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 15px 10px 10px;
+}
+
+.stage-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 7px 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.stage {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(4px, 1.4vw, 11px);
+  height: 280px;
+  padding: 10px 5px 0;
+}
+
+.col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.col .b {
+  width: 100%;
+  min-height: 3px;
+  border-radius: 7px 7px 2px 2px;
+  background: linear-gradient(180deg, #728fff, #435fc5);
+  box-shadow: 0 0 14px rgba(99,133,255,.08);
+  transition: height .28s ease, background .2s ease;
+}
+
+.col b {
+  font-family: var(--mono);
+  font-size: clamp(10px, 2vw, 13px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.col small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.col.cmp .b {
+  background: var(--orange);
+  box-shadow: 0 0 15px rgba(240,181,78,.18);
+}
+
+.col.swap .b {
+  background: var(--red);
+  box-shadow: 0 0 15px rgba(255,123,131,.18);
+}
+
+.col.done .b {
+  background: var(--green);
+  box-shadow: 0 0 15px rgba(66,214,155,.15);
+}
+
+.col.min .b {
+  background: var(--blue);
+  box-shadow: 0 0 15px rgba(99,133,255,.2);
+}
+
+.legend {
+  display: flex;
+  gap: 17px;
+  flex-wrap: wrap;
+  padding: 15px 3px 0;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.say {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  background: #101b2e;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 11px;
+  padding: 14px 16px;
+  color: #c9d8ed;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.controls {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 11px 17px;
+  background: var(--blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn.ghost {
+  color: var(--ink);
+  background: var(--panel2);
+  border-color: var(--line);
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.speed {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.speed input {
+  width: 105px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.speed-value {
+  min-width: 38px;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: #101b2e;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+.stat b {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.info-box {
+  padding: 17px;
+  background: #101b2e;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.info-box p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+  line-height: 1.8;
+}
+
+.info-box strong { color: var(--cyan); }
+
+footer {
+  text-align: center;
+  padding-top: 30px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+@media(max-width:650px) {
+  .page { width: min(100% - 22px, 1050px); }
+  .topbar { margin-bottom: 28px; }
+  .card { padding: 14px; }
+  .stage { height: 220px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .info-grid { grid-template-columns: 1fr; }
+  .speed { margin-left: 0; width: 100%; }
+  .speed input { flex: 1; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
 </style>
 </head>
+
 <body>
 <div class="page">
-  <header><div class="eyebrow">ICSE Class 10 · Arrays</div><h1>Sort Visualizer</h1></header>
-  <div class="tabs"><button data-a="bubble" class="on">Bubble sort</button><button data-a="selection">Selection sort</button></div>
-  <div class="stage" id="stage" aria-label="Array as bars"></div>
-  <div class="legend"><span><i style="background:var(--cmp)"></i>Comparing</span><span><i style="background:var(--swap)"></i>Swapping</span><span><i style="background:var(--blue)"></i>Smallest so far</span><span><i style="background:var(--done)"></i>In final place</span></div>
-  <div class="say" id="say" aria-live="polite"></div>
-  <div class="ctrl"><button class="btn" id="play">▶ Play</button><button class="btn ghost" id="step">Step →</button><button class="btn ghost" id="reset">Reset</button><button class="btn ghost" id="shuffle">New numbers</button>
-    <label class="sp" for="speed">Speed <input id="speed" type="range" min="1" max="5" value="3"></label></div>
-  <div class="stats"><div><small>Step</small><b id="sn">0</b></div><div><small>Comparisons</small><b id="cn">0</b></div><div><small>Swaps</small><b id="wn">0</b></div><div><small>Pass</small><b id="pn">–</b></div></div>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">Mir Tawhid Ali</a>
+  <a class="back" href="../index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">ICSE Class 10 · Computer Applications · Arrays</div>
+  <h1>Sort Visualizer</h1>
+  <p class="subtitle">
+    Understand sorting algorithms through interactive animations.
+    Watch every comparison, swap and pass as your array gets sorted.
+  </p>
+</section>
+
+<main class="workspace">
+
+<section class="card">
+  <div class="card-head">
+    <h2>01 / Choose algorithm</h2>
+    <div class="tabs" id="tabs">
+      <button data-a="bubble" class="on">Bubble Sort</button>
+      <button data-a="selection">Selection Sort</button>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage-top">
+      <span>Array visualization</span>
+      <span id="algorithmName">Bubble Sort</span>
+    </div>
+    <div class="stage" id="stage" aria-label="Array represented as animated bars"></div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:var(--orange)"></i>Comparing</span>
+    <span><i style="background:var(--red)"></i>Swapping</span>
+    <span><i style="background:var(--blue)"></i>Smallest so far</span>
+    <span><i style="background:var(--green)"></i>Final position</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>02 / Step explanation</h2>
+    <span class="eyebrow" id="progress">STEP 0</span>
+  </div>
+  <div class="say" id="say" aria-live="polite">
+    Press Play or Step to begin visualizing the algorithm.
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>03 / Controls</h2>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="play">▶ Play</button>
+    <button class="btn ghost" id="step">Step →</button>
+    <button class="btn ghost" id="reset">↺ Reset</button>
+    <button class="btn ghost" id="shuffle">⤨ New Numbers</button>
+
+    <label class="speed" for="speed">
+      Speed
+      <input id="speed" type="range" min="1" max="5" value="3">
+      <span class="speed-value" id="speedValue">Normal</span>
+    </label>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>04 / Performance statistics</h2>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Step</small>
+      <b id="sn">0</b>
+    </div>
+    <div class="stat">
+      <small>Comparisons</small>
+      <b id="cn">0</b>
+    </div>
+    <div class="stat">
+      <small>Swaps</small>
+      <b id="wn">0</b>
+    </div>
+    <div class="stat">
+      <small>Pass</small>
+      <b id="pn">–</b>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>05 / Algorithm notes</h2>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box">
+      <h3>Bubble Sort</h3>
+      <p>
+        Compares neighbouring elements and swaps them if they are in the
+        wrong order. After each pass, the largest remaining element
+        reaches its correct position.
+      </p>
+      <p><strong>Time complexity:</strong> O(n²) average and worst case.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Selection Sort</h3>
+      <p>
+        Finds the smallest element in the unsorted section and places it
+        at the beginning. It repeats this process until the array is sorted.
+      </p>
+      <p><strong>Time complexity:</strong> O(n²) average and worst case.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Mir Tawhid Ali · Interactive Learning Lab
+</footer>
+
 </div>
+
 <script>
-const $=id=>document.getElementById(id);let algo='bubble',base=[],steps=[],k=0,timer=null;
-function rnd(){base=Array.from({length:8},()=>5+Math.floor(Math.random()*95));}
-function build(){
-  const a=[...base],n=a.length,S=[],done=new Set();let c=0,w=0;
-  const push=(o)=>S.push({a:[...a],done:new Set(done),c,w,...o});
-  push({msg:`Starting ${algo} sort on ${n} numbers.`,pass:'–'});
-  if(algo==='bubble'){
-    for(let i=0;i<n-1;i++){let sw=false;
-      for(let j=0;j<n-1-i;j++){c++;push({cmp:[j,j+1],pass:i+1,msg:`Compare a[${j}] = ${a[j]} with a[${j+1}] = ${a[j+1]}.`});
-        if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];w++;sw=true;push({swap:[j,j+1],pass:i+1,msg:`${a[j+1]} > ${a[j]}, so swap them.`});}}
-      done.add(n-1-i);push({pass:i+1,msg:`End of pass ${i+1}: ${a[n-1-i]} has bubbled up to index ${n-1-i}.`});
-      if(!sw){for(let x=0;x<n;x++)done.add(x);push({pass:i+1,msg:'No swaps in this pass, so the array is already sorted. Stop early.'});break;}}
-  }else{
-    for(let i=0;i<n-1;i++){let m=i;push({min:m,pass:i+1,msg:`Pass ${i+1}: find the smallest number from index ${i} onwards. Start with a[${i}] = ${a[i]}.`});
-      for(let j=i+1;j<n;j++){c++;push({cmp:[m,j],min:m,pass:i+1,msg:`Compare smallest so far (${a[m]}) with a[${j}] = ${a[j]}.`});
-        if(a[j]<a[m]){m=j;push({min:m,pass:i+1,msg:`${a[m]} is smaller, so it becomes the new smallest.`});}}
-      if(m!==i){[a[i],a[m]]=[a[m],a[i]];w++;push({swap:[i,m],pass:i+1,msg:`Swap the smallest (${a[i]}) into index ${i}.`});}
-      else push({pass:i+1,msg:`a[${i}] = ${a[i]} is already the smallest. No swap needed.`});
-      done.add(i);}
-  }
-  for(let x=0;x<n;x++)done.add(x);push({pass:'✓',msg:`Sorted! ${c} comparisons and ${w} swaps.`});
-  steps=S;k=0;
+const $ = id => document.getElementById(id);
+
+let algo = 'bubble';
+let base = [52,17,88,34,9,61,26,73];
+let steps = [];
+let k = 0;
+let timer = null;
+
+const speedNames = {
+  1: 'Very slow',
+  2: 'Slow',
+  3: 'Normal',
+  4: 'Fast',
+  5: 'Very fast'
+};
+
+function rnd() {
+  base = Array.from({length:8}, () => 5 + Math.floor(Math.random()*95));
 }
-function draw(){const s=steps[k],mx=Math.max(...s.a);
-  $('stage').innerHTML=s.a.map((v,i)=>{let cl=s.done.has(i)?'done':'';if(s.min===i)cl='min';if(s.cmp&&s.cmp.includes(i))cl='cmp';if(s.swap&&s.swap.includes(i))cl='swap';
-    return `<div class="col ${cl}"><b>${v}</b><div class="b" style="height:${v/mx*78}%"></div><small>[${i}]</small></div>`}).join('');
-  $('say').textContent=s.msg;$('sn').textContent=`${k}/${steps.length-1}`;$('cn').textContent=s.c;$('wn').textContent=s.w;$('pn').textContent=s.pass;
-  $('step').disabled=k>=steps.length-1;}
-function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play';}
-function next(){if(k<steps.length-1){k++;draw();}if(k>=steps.length-1)stop();}
-$('play').onclick=()=>{if(timer){stop();return;}if(k>=steps.length-1){k=0;}$('play').textContent='❚❚ Pause';timer=setInterval(next,[1100,800,550,320,150][$('speed').value-1]);};
-$('speed').oninput=()=>{if(timer){stop();$('play').click();}};
-$('step').onclick=()=>{stop();next();};
-$('reset').onclick=()=>{stop();k=0;draw();};
-$('shuffle').onclick=()=>{stop();rnd();build();draw();};
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;algo=b.dataset.a;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));stop();build();draw();};
-base=[52,17,88,34,9,61,26,73];build();draw();
+
+function build() {
+  const a = [...base];
+  const n = a.length;
+  const S = [];
+  const done = new Set();
+  let c = 0;
+  let w = 0;
+
+  const push = o => S.push({
+    a:[...a],
+    done:[...done],
+    c,
+    w,
+    ...o
+  });
+
+  push({
+    msg:`Starting ${algo} sort on ${n} numbers.`,
+    pass:'–'
+  });
+
+  if (algo === 'bubble') {
+    for (let i=0; i<n-1; i++) {
+      let sw = false;
+
+      for (let j=0; j<n-1-i; j++) {
+        c++;
+
+        push({
+          cmp:[j,j+1],
+          pass:i+1,
+          msg:`Compare a[${j}] = ${a[j]} with a[${j+1}] = ${a[j+1]}.`
+        });
+
+        if (a[j] > a[j+1]) {
+          const left = a[j];
+          const right = a[j+1];
+
+          [a[j],a[j+1]] = [a[j+1],a[j]];
+          w++;
+          sw = true;
+
+          push({
+            swap:[j,j+1],
+            pass:i+1,
+            msg:`${left} is greater than ${right}, so swap them.`
+          });
+        }
+      }
+
+      done.add(n-1-i);
+
+      push({
+        pass:i+1,
+        msg:`End of pass ${i+1}: ${a[n-1-i]} has reached index ${n-1-i}.`
+      });
+
+      if (!sw) {
+        for (let x=0; x<n; x++) done.add(x);
+
+        push({
+          pass:i+1,
+          msg:'No swaps were needed in this pass. The array is already sorted, so stop early.'
+        });
+        break;
+      }
+    }
+  } else {
+    for (let i=0; i<n-1; i++) {
+      let m=i;
+
+      push({
+        min:m,
+        pass:i+1,
+        msg:`Pass ${i+1}: find the smallest number from index ${i} onwards. Start with ${a[i]}.`
+      });
+
+      for (let j=i+1; j<n; j++) {
+        c++;
+
+        push({
+          cmp:[m,j],
+          min:m,
+          pass:i+1,
+          msg:`Compare the current smallest (${a[m]}) with a[${j}] = ${a[j]}.`
+        });
+
+        if (a[j] < a[m]) {
+          m=j;
+
+          push({
+            min:m,
+            pass:i+1,
+            msg:`${a[m]} is smaller, so it becomes the new smallest.`
+          });
+        }
+      }
+
+      if (m !== i) {
+        const old = a[i];
+        const smallest = a[m];
+
+        [a[i],a[m]] = [a[m],a[i]];
+        w++;
+
+        push({
+          swap:[i,m],
+          pass:i+1,
+          msg:`Swap ${smallest} with ${old}. The smallest number is now at index ${i}.`
+        });
+      } else {
+        push({
+          pass:i+1,
+          msg:`${a[i]} is already the smallest. No swap is needed.`
+        });
+      }
+
+      done.add(i);
+    }
+  }
+
+  for (let x=0; x<n; x++) done.add(x);
+
+  push({
+    pass:'✓',
+    msg:`Sorting complete! ${c} comparisons and ${w} swaps were performed.`
+  });
+
+  steps = S;
+  k = 0;
+}
+
+function draw() {
+  const s = steps[k];
+  const mx = Math.max(...s.a);
+
+  $('stage').innerHTML = s.a.map((v,i) => {
+    let cl = s.done.includes(i) ? 'done' : '';
+
+    if (s.min === i) cl = 'min';
+    if (s.cmp && s.cmp.includes(i)) cl = 'cmp';
+    if (s.swap && s.swap.includes(i)) cl = 'swap';
+
+    return `
+      <div class="col ${cl}">
+        <b>${v}</b>
+        <div class="b" style="height:${v/mx*78}%"></div>
+        <small>[${i}]</small>
+      </div>
+    `;
+  }).join('');
+
+  $('say').textContent = s.msg;
+  $('sn').textContent = `${k}/${steps.length-1}`;
+  $('cn').textContent = s.c;
+  $('wn').textContent = s.w;
+  $('pn').textContent = s.pass;
+  $('progress').textContent = `STEP ${k} OF ${steps.length-1}`;
+  $('step').disabled = k >= steps.length-1;
+}
+
+function stop() {
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  $('play').textContent = '▶ Play';
+}
+
+function next() {
+  if (k < steps.length-1) {
+    k++;
+    draw();
+  }
+
+  if (k >= steps.length-1) stop();
+}
+
+function intervalTime() {
+  return [1100,800,550,320,150][Number($('speed').value)-1];
+}
+
+function play() {
+  if (timer !== null) {
+    stop();
+    return;
+  }
+
+  if (k >= steps.length-1) {
+    k = 0;
+    draw();
+  }
+
+  $('play').textContent = 'Ⅱ Pause';
+  timer = setInterval(next, intervalTime());
+}
+
+$('play').onclick = play;
+
+$('speed').oninput = () => {
+  $('speedValue').textContent = speedNames[$('speed').value];
+
+  if (timer !== null) {
+    stop();
+    play();
+  }
+};
+
+$('step').onclick = () => {
+  stop();
+  next();
+};
+
+$('reset').onclick = () => {
+  stop();
+  k = 0;
+  draw();
+};
+
+$('shuffle').onclick = () => {
+  stop();
+  rnd();
+  build();
+  draw();
+};
+
+$('tabs').onclick = e => {
+  const b = e.target.closest('button[data-a]');
+  if (!b) return;
+
+  algo = b.dataset.a;
+
+  document.querySelectorAll('.tabs button').forEach(x => {
+    x.classList.toggle('on',x === b);
+  });
+
+  $('algorithmName').textContent =
+    algo === 'bubble' ? 'Bubble Sort' : 'Selection Sort';
+
+  stop();
+  build();
+  draw();
+};
+
+$('speedValue').textContent = speedNames[$('speed').value];
+
+build();
+draw();
 </script>
 
 </body>
 </html>
+
