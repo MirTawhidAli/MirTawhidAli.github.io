@@ -1,154 +1,755 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Number Lab</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="theme-color" content="#0b1120">
+<meta name="description" content="Number Lab - Explore special number properties and learn Java programming.">
+<title>Number Lab | Mir Tawhid Ali</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-body{margin:0}[hidden]{display:none!important}
-/* Layout: input on top, grid of check chips, Java code panel for the chosen check */
-:root{
-  --paper:#fbfaf5; --rule:#dfe6f0; --margin:#e0605a; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --card:#ffffff; --line:#d9dde8; --code:#f1f3fa; --yes:#1f8a5b; --no:#9aa1b5;
-  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+:root {
+  --bg:#0b1120;
+  --panel:#151f32;
+  --panel2:#1b2940;
+  --ink:#e8eefc;
+  --muted:#94a3b8;
+  --line:#293750;
+  --blue:#6385ff;
+  --cyan:#48d8e8;
+  --green:#42d69b;
+  --red:#ff7b83;
+  --code:#0c1527;
+
+  --display:"Sora",sans-serif;
+  --body:"Inter",sans-serif;
+  --mono:"JetBrains Mono",monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --margin:#c8524d; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --code:#0d1124; --yes:#4cc98d; --no:#5c6488; color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --margin:#c8524d; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --code:#0d1124; --yes:#4cc98d; --no:#5c6488; color-scheme:dark}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
-.page{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:24px}
-h1,h2{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:800}
-.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
-.sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
-.inbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-input{font-family:var(--mono);font-size:2rem;font-weight:600;width:min(100%,260px);padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-input:focus{outline:none;border-color:var(--blue)}
-.try{display:flex;gap:6px;flex-wrap:wrap}
-.try button{font-family:var(--mono);font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer}
-.try button:hover{border-color:var(--blue)}
-.summary{font-family:var(--display);font-size:1.1rem;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
-.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-family:var(--body)}
-.chip b{font-family:var(--display);font-size:1rem}
-.chip span{font-family:var(--mono);font-size:.78rem;font-weight:600}
-.chip.yes{border-color:var(--yes)} .chip.yes span{color:var(--yes)} .chip.no span{color:var(--no)}
-.chip.sel{box-shadow:0 0 0 3px var(--blue)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.panel{background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.panel .bar{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.panel .bar b{font-family:var(--display)}
-.panel .bar small{color:var(--muted)}
-pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.85rem;line-height:1.7}
-.work{padding:0 16px 16px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,#172b52 0%,transparent 48%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:14px;
+  line-height:1.6;
+}
+
+button,input { font:inherit; }
+
+button:focus-visible,
+input:focus-visible {
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
+
+.page {
+  max-width:1000px;
+  margin:0 auto;
+  padding:24px 18px 55px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.brand {
+  color:var(--cyan);
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.back {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.83rem;
+}
+
+.back:hover { color:var(--cyan); }
+
+header {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.eyebrow {
+  font-family:var(--mono);
+  font-size:.72rem;
+  color:var(--cyan);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+h1,h2,h3 {
+  font-family:var(--display);
+  margin:0;
+  line-height:1.2;
+  text-wrap:balance;
+}
+
+h1 {
+  font-size:clamp(2rem,5vw,2.8rem);
+  font-weight:800;
+  letter-spacing:-.05em;
+}
+
+h1 span { color:var(--cyan); }
+
+.sub {
+  color:var(--muted);
+  margin:0;
+  max-width:65ch;
+  font-size:.9rem;
+}
+
+.section-label {
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+/* Number input */
+
+.input-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:19px;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.inbox {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+input {
+  font-family:var(--mono);
+  font-size:1.7rem;
+  font-weight:600;
+  width:min(100%,280px);
+  padding:12px 15px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--ink);
+  transition:border-color .2s;
+}
+
+input:focus {
+  outline:none;
+  border-color:var(--blue);
+}
+
+.try {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.try button {
+  font-family:var(--mono);
+  font-size:.8rem;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:var(--ink);
+  border-radius:7px;
+  padding:7px 12px;
+  cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+
+.try button:hover {
+  border-color:var(--cyan);
+  background:#243653;
+}
+
+/* Summary */
+
+.summary-card {
+  background:linear-gradient(135deg,#172b4c,#14243b);
+  border:1px solid #30476c;
+  border-radius:13px;
+  padding:16px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.summary {
+  font-family:var(--display);
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.6;
+}
+
+.summary-detail {
+  color:var(--muted);
+  font-size:.78rem;
+}
+
+/* Result grid */
+
+.grid-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));
+  gap:11px;
+}
+
+.chip {
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--ink);
+  border-radius:12px;
+  padding:14px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-family:var(--body);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+
+.chip:hover {
+  transform:translateY(-2px);
+  border-color:var(--blue);
+}
+
+.chip b {
+  font-family:var(--display);
+  font-size:.93rem;
+}
+
+.chip span {
+  font-family:var(--mono);
+  font-size:.75rem;
+  font-weight:600;
+}
+
+.chip.yes {
+  border-color:#287b61;
+  background:linear-gradient(145deg,#142e2d,#151f32);
+}
+
+.chip.yes span { color:var(--green); }
+
+.chip.no span { color:#8491a9; }
+
+.chip.sel {
+  box-shadow:0 0 0 2px var(--blue);
+  border-color:var(--blue);
+}
+
+.status-dot {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  margin-right:5px;
+  background:var(--red);
+}
+
+.chip.yes .status-dot { background:var(--green); }
+
+/* Java code panel */
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.panel-head {
+  padding:15px 17px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.panel-head h2 {
+  font-size:1rem;
+}
+
+.panel-head small {
+  color:var(--muted);
+  font-size:.72rem;
+}
+
+.panel-info {
+  padding:12px 17px;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:.8rem;
+  line-height:1.6;
+}
+
+.code-label {
+  padding:11px 17px 0;
+  color:var(--cyan);
+  font-family:var(--mono);
+  font-size:.68rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+pre {
+  margin:0;
+  padding:15px 17px;
+  overflow-x:auto;
+  font-family:var(--mono);
+  font-size:.8rem;
+  line-height:1.8;
+  color:#d5e2fa;
+  background:var(--code);
+}
+
+.work {
+  padding:14px 17px;
+  border-top:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:.78rem;
+  color:var(--cyan);
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.copy-btn {
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:7px 11px;
+  background:var(--panel2);
+  color:var(--ink);
+  cursor:pointer;
+  font-size:.72rem;
+  transition:border-color .2s;
+}
+
+.copy-btn:hover { border-color:var(--cyan); }
+
+.footer {
+  border-top:1px solid var(--line);
+  padding-top:17px;
+  color:#71809c;
+  text-align:center;
+  font-size:.72rem;
+}
+
+@media(max-width:550px) {
+  .page { padding:18px 12px 40px; }
+  .input-card { padding:14px; }
+  .inbox { align-items:stretch; }
+  input { width:100%; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .chip { padding:11px; }
+  .panel-head { align-items:flex-start; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * { transition:none!important; }
+}
 </style>
 </head>
+
 <body>
 <div class="page">
-  <header><div class="eyebrow">ICSE Computer Applications · Java practice</div><h1>Number Lab</h1>
-  <p class="sub">Type any whole number to see which special-number checks it passes. Tap a check to see the Java method that does it.</p></header>
-  <div class="inbox"><label for="n" class="eyebrow" style="width:100%">Your number</label><input id="n" type="number" min="0" max="99999999" value="153" inputmode="numeric">
-    <div class="try" aria-label="Try examples"><button>6</button><button>7</button><button>25</button><button>121</button><button>1124</button><button>9474</button></div></div>
-  <div class="summary" id="sum"></div>
+
+  <nav class="topbar">
+    <span class="brand">MIR'S CODING WORKSPACE</span>
+    <a class="back" href="../index.html">← Back to homepage</a>
+  </nav>
+
+  <header>
+    <div class="eyebrow">ICSE Computer Applications · Java Practice</div>
+    <h1>Number Lab<span>.</span></h1>
+    <p class="sub">
+      Explore special numbers, test mathematical properties and understand
+      how each check works through simple Java methods.
+    </p>
+  </header>
+
+  <section class="input-card">
+    <div class="section-label">01 / Enter a number</div>
+
+    <div class="inbox">
+      <input
+        id="n"
+        type="number"
+        min="0"
+        max="99999999"
+        value="153"
+        inputmode="numeric"
+        aria-label="Enter a whole number"
+      >
+    </div>
+
+    <div class="section-label">Try an example</div>
+
+    <div class="try" aria-label="Try examples">
+      <button type="button">6</button>
+      <button type="button">7</button>
+      <button type="button">25</button>
+      <button type="button">121</button>
+      <button type="button">1124</button>
+      <button type="button">9474</button>
+    </div>
+  </section>
+
+  <section class="summary-card">
+    <div class="section-label">02 / Analysis result</div>
+    <div class="summary" id="sum" aria-live="polite"></div>
+    <div class="summary-detail" id="sumDetail"></div>
+  </section>
+
+  <div class="grid-heading">
+    <span class="section-label">03 / Number properties</span>
+    <span class="section-label">Select any check to learn more</span>
+  </div>
+
   <div class="grid" id="grid"></div>
-  <div class="panel"><div class="bar"><b id="pt"></b><small id="pd"></small></div><pre id="code"></pre><div class="work" id="work"></div></div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <div class="section-label">04 / Java explanation</div>
+        <h2 id="pt">isArmstrong()</h2>
+      </div>
+      <button class="copy-btn" id="copy" type="button">Copy Java code</button>
+    </div>
+
+    <div class="panel-info" id="pd"></div>
+
+    <div class="code-label">Java method</div>
+    <pre><code id="code"></code></pre>
+
+    <div class="work" id="work"></div>
+  </section>
+
+  <footer class="footer">
+    Number Lab · Learn Java by experimenting · Mir Tawhid Ali
+  </footer>
+
 </div>
+
 <script>
+"use strict";
+
 const ds=n=>String(n).split('').map(Number);
+
 const C=[
- {k:'Prime',d:'Divisible only by 1 and itself',f:n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true},
+ {
+  k:'Prime',
+  d:'Divisible only by 1 and itself.',
+  f:n=>{
+    if(n<2)return false;
+    for(let i=2;i*i<=n;i++)if(n%i===0)return false;
+    return true;
+  },
   w:n=>n<2?`${n} is less than 2`:'Checked divisors from 2 up to √'+n,
   j:`static boolean isPrime(int n) {
     if (n < 2) return false;
     for (int i = 2; i * i <= n; i++)
         if (n % i == 0) return false;
     return true;
-}`},
- {k:'Armstrong',d:'Sum of digits raised to the number of digits equals the number',f:n=>{const a=ds(n);return a.reduce((s,x)=>s+x**a.length,0)===n},
-  w:n=>{const a=ds(n);return a.map(x=>`${x}^${a.length}`).join(' + ')+' = '+a.reduce((s,x)=>s+x**a.length,0)},
+}`
+ },
+ {
+  k:'Armstrong',
+  d:'Sum of digits raised to the number of digits equals the number.',
+  f:n=>{
+    const a=ds(n);
+    return a.reduce((s,x)=>s+x**a.length,0)===n;
+  },
+  w:n=>{
+    const a=ds(n);
+    return a.map(x=>`${x}^${a.length}`).join(' + ')+' = '+
+      a.reduce((s,x)=>s+x**a.length,0);
+  },
   j:`static boolean isArmstrong(int n) {
-    int d = String.valueOf(n).length(), sum = 0, t = n;
+    int d = String.valueOf(n).length();
+    int sum = 0, t = n;
+
     while (t > 0) {
         sum += (int) Math.pow(t % 10, d);
         t /= 10;
     }
     return sum == n;
-}`},
- {k:'Palindrome',d:'Reads the same backwards',f:n=>String(n)===[...String(n)].reverse().join(''),
+}`
+ },
+ {
+  k:'Palindrome',
+  d:'Reads the same forwards and backwards.',
+  f:n=>String(n)===[...String(n)].reverse().join(''),
   w:n=>`Reversed: ${[...String(n)].reverse().join('')}`,
   j:`static boolean isPalindrome(int n) {
     int rev = 0, t = n;
+
     while (t > 0) {
         rev = rev * 10 + t % 10;
         t /= 10;
     }
     return rev == n;
-}`},
- {k:'Perfect',d:'Sum of its proper factors equals the number',f:n=>{if(n<2)return false;let s=1;for(let i=2;i*i<=n;i++)if(n%i==0){s+=i;if(i!==n/i)s+=n/i}return s===n},
-  w:n=>{if(n<1)return 'No factors to add';const f=[];for(let i=1;i<n&&f.length<40;i++)if(n%i==0)f.push(i);return n>20000?'Factors summed (too many to list)':`Factors: ${f.join(' + ')} = ${f.reduce((a,b)=>a+b,0)}`},
+}`
+ },
+ {
+  k:'Perfect',
+  d:'Sum of its proper factors equals the number.',
+  f:n=>{
+    if(n<2)return false;
+    let s=1;
+    for(let i=2;i*i<=n;i++){
+      if(n%i===0){
+        s+=i;
+        if(i!==n/i)s+=n/i;
+      }
+    }
+    return s===n;
+  },
+  w:n=>{
+    if(n<1)return 'No factors to add';
+    const f=[];
+    for(let i=1;i<n&&f.length<40;i++){
+      if(n%i===0)f.push(i);
+    }
+    return n>20000?
+      'Factors summed (too many to list)':
+      `Factors: ${f.join(' + ')} = ${f.reduce((a,b)=>a+b,0)}`;
+  },
   j:`static boolean isPerfect(int n) {
     int sum = 0;
+
     for (int i = 1; i < n; i++)
-        if (n % i == 0) sum += i;
+        if (n % i == 0)
+            sum += i;
+
     return n > 0 && sum == n;
-}`},
- {k:'Niven',d:'Divisible by the sum of its digits (also called Harshad)',f:n=>{const s=ds(n).reduce((a,b)=>a+b,0);return n>0&&n%s===0},
-  w:n=>{const s=ds(n).reduce((a,b)=>a+b,0);return `Digit sum ${s}; ${n} ÷ ${s} = ${(n/s).toFixed(2).replace(/\.00$/,'')}`},
+}`
+ },
+ {
+  k:'Niven',
+  d:'Divisible by the sum of its digits. Also called Harshad.',
+  f:n=>{
+    const s=ds(n).reduce((a,b)=>a+b,0);
+    return n>0&&n%s===0;
+  },
+  w:n=>{
+    const s=ds(n).reduce((a,b)=>a+b,0);
+    return `Digit sum ${s}; ${n} ÷ ${s} = ${
+      (n/s).toFixed(2).replace(/\.00$/,'')
+    }`;
+  },
   j:`static boolean isNiven(int n) {
     int sum = 0, t = n;
-    while (t > 0) { sum += t % 10; t /= 10; }
+
+    while (t > 0) {
+        sum += t % 10;
+        t /= 10;
+    }
+
     return n > 0 && n % sum == 0;
-}`},
- {k:'Spy',d:'Sum of digits equals product of digits',f:n=>{const a=ds(n);return a.reduce((x,y)=>x+y,0)===a.reduce((x,y)=>x*y,1)},
-  w:n=>{const a=ds(n);return `Sum ${a.join('+')} = ${a.reduce((x,y)=>x+y,0)}, product ${a.join('×')} = ${a.reduce((x,y)=>x*y,1)}`},
+}`
+ },
+ {
+  k:'Spy',
+  d:'Sum of digits equals product of digits.',
+  f:n=>{
+    const a=ds(n);
+    return a.reduce((x,y)=>x+y,0)===
+      a.reduce((x,y)=>x*y,1);
+  },
+  w:n=>{
+    const a=ds(n);
+    return `Sum ${a.join('+')} = ${
+      a.reduce((x,y)=>x+y,0)
+    }, product ${a.join('×')} = ${
+      a.reduce((x,y)=>x*y,1)
+    }`;
+  },
   j:`static boolean isSpy(int n) {
     int sum = 0, prod = 1;
+
     while (n > 0) {
         int d = n % 10;
-        sum += d; prod *= d;
+        sum += d;
+        prod *= d;
         n /= 10;
     }
+
     return sum == prod;
-}`},
- {k:'Duck',d:'Contains a zero, but does not start with one',f:n=>String(n).slice(1).includes('0'),
-  w:n=>String(n).slice(1).includes('0')?'Has a 0 after the first digit':'No 0 after the first digit',
+}`
+ },
+ {
+  k:'Duck',
+  d:'Contains a zero, but does not start with zero.',
+  f:n=>String(n).slice(1).includes('0'),
+  w:n=>String(n).slice(1).includes('0')?
+    'Has a 0 after the first digit':
+    'No 0 after the first digit',
   j:`static boolean isDuck(String s) {
-    if (s.charAt(0) == '0') return false;
+    if (s.charAt(0) == '0')
+        return false;
+
     return s.indexOf('0') != -1;
-}`},
- {k:'Automorphic',d:'Its square ends in the number itself',f:n=>String(BigInt(n)*BigInt(n)).endsWith(String(n)),
+}`
+ },
+ {
+  k:'Automorphic',
+  d:'Its square ends in the number itself.',
+  f:n=>String(BigInt(n)*BigInt(n)).endsWith(String(n)),
   w:n=>`${n}² = ${BigInt(n)*BigInt(n)}`,
   j:`static boolean isAutomorphic(int n) {
     long sq = (long) n * n;
-    return String.valueOf(sq).endsWith(String.valueOf(n));
-}`},
- {k:'Neon',d:'Sum of the digits of its square equals the number',f:n=>ds(BigInt(n)*BigInt(n)).reduce((a,b)=>a+b,0)===n,
-  w:n=>{const s=String(BigInt(n)*BigInt(n));return `${n}² = ${s}; digit sum = ${ds(s).reduce((a,b)=>a+b,0)}`},
+
+    return String.valueOf(sq)
+        .endsWith(String.valueOf(n));
+}`
+ },
+ {
+  k:'Neon',
+  d:'Sum of the digits of its square equals the number.',
+  f:n=>ds(BigInt(n)*BigInt(n))
+    .reduce((a,b)=>a+b,0)===n,
+  w:n=>{
+    const s=String(BigInt(n)*BigInt(n));
+    return `${n}² = ${s}; digit sum = ${
+      ds(s).reduce((a,b)=>a+b,0)
+    }`;
+  },
   j:`static boolean isNeon(int n) {
     int sq = n * n, sum = 0;
-    while (sq > 0) { sum += sq % 10; sq /= 10; }
+
+    while (sq > 0) {
+        sum += sq % 10;
+        sq /= 10;
+    }
+
     return sum == n;
-}`},
- {k:'Buzz',d:'Divisible by 7, or ends in 7',f:n=>n%7===0||n%10===7,
+}`
+ },
+ {
+  k:'Buzz',
+  d:'Divisible by 7, or ends in 7.',
+  f:n=>n%7===0||n%10===7,
   w:n=>`${n} % 7 = ${n%7}, last digit ${n%10}`,
   j:`static boolean isBuzz(int n) {
     return n % 7 == 0 || n % 10 == 7;
-}`}
+}`
+ }
 ];
-const $=id=>document.getElementById(id);let sel='Armstrong';
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function hl(s){return esc(s).replace(/\b(static|boolean|int|long|return|if|for|while|String)\b/g,'<b style="color:var(--blue)">$1</b>')}
+
+const $=id=>document.getElementById(id);
+
+let sel='Armstrong';
+
 function run(){
-  let n=Math.floor(Math.abs(+$('n').value||0));if(n>99999999)n=99999999;
-  const res=C.map(c=>({...c,ok:c.f(n)})),hits=res.filter(r=>r.ok).map(r=>r.k);
-  $('sum').textContent=hits.length?`${n} is ${hits.length===1?'a '+hits[0]+' number':'a '+hits.slice(0,-1).join(', ')+' and '+hits.at(-1)+' number'}${hits.length>1?' (passes '+hits.length+' checks)':''}.`:`${n} passes none of these checks.`;
-  $('grid').innerHTML=res.map(r=>`<button class="chip ${r.ok?'yes':'no'} ${r.k===sel?'sel':''}" data-k="${r.k}"><b>${r.k}</b><span>${r.ok?'✓ yes':'✗ no'}</span></button>`).join('');
-  const c=res.find(r=>r.k===sel);$('pt').textContent=`is${c.k}()`;$('pd').textContent=c.d;$('code').innerHTML=hl(c.j);$('work').textContent='// for '+n+': '+c.w(n);
+  let raw=$('n').value;
+  let n=Math.floor(Math.abs(Number(raw)||0));
+
+  n=Math.min(n,99999999);
+  $('n').value=n;
+
+  const res=C.map(c=>({...c,ok:c.f(n)}));
+  const hits=res.filter(r=>r.ok).map(r=>r.k);
+
+  $('sum').textContent=hits.length?
+    `${n} passes ${hits.length} ${
+      hits.length===1?'number check':'number checks'
+    }: ${hits.join(', ')}.`:
+    `${n} passes none of these checks.`;
+
+  $('sumDetail').textContent=
+    'Results are updated automatically whenever you change the number.';
+
+  $('grid').innerHTML=res.map(r=>`
+    <button
+      type="button"
+      class="chip ${r.ok?'yes':'no'} ${r.k===sel?'sel':''}"
+      data-k="${r.k}"
+    >
+      <b>${r.k}</b>
+      <span>
+        <i class="status-dot"></i>
+        ${r.ok?'Yes, it passes':'No, it does not pass'}
+      </span>
+    </button>
+  `).join('');
+
+  const c=res.find(r=>r.k===sel);
+
+  $('pt').textContent=`is${c.k}()`;
+  $('pd').textContent=c.d;
+  $('code').textContent=c.j;
+  $('work').textContent='// For '+n+': '+c.w(n);
 }
+
 $('n').addEventListener('input',run);
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){sel=b.dataset.k;run();}});
-document.querySelector('.try').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('n').value=e.target.textContent;run();}});
+
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');
+
+  if(b){
+    sel=b.dataset.k;
+    run();
+  }
+});
+
+document.querySelector('.try').addEventListener('click',e=>{
+  if(e.target.tagName==='BUTTON'){
+    $('n').value=e.target.textContent;
+    run();
+  }
+});
+
+$('copy').addEventListener('click',async()=>{
+  try {
+    await navigator.clipboard.writeText($('code').textContent);
+    $('copy').textContent='Copied ✓';
+    setTimeout(()=>$('copy').textContent='Copy Java code',1500);
+  } catch {
+    $('copy').textContent='Copy unavailable';
+    setTimeout(()=>$('copy').textContent='Copy Java code',1500);
+  }
+});
+
 run();
 </script>
-
 </body>
 </html>
+
