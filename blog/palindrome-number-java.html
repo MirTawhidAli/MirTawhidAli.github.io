@@ -1,26 +1,338 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Palindrome Number Program in Java | Mir Tawhid Ali</title>
-<meta name="description" content="Check whether a number is a palindrome in Java by reversing its digits. Includes a BlueJ program, a dry run of 121, a String version and common mistakes.">
+<meta name="description" content="Check whether a number is a palindrome in Java by reversing its digits. Includes a BlueJ program, dry run, String version and common mistakes.">
 <link rel="canonical" href="https://mirtawhidali.github.io/blog/palindrome-number-java.html">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root {
+  --bg: #0b1120;
+  --panel: #151f32;
+  --panel2: #1b2940;
+  --ink: #e8eefc;
+  --muted: #94a3b8;
+  --line: #293750;
+  --blue: #6385ff;
+  --cyan: #48d8e8;
+  --green: #42d69b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover { color: var(--blue); }
+
+.page {
+  width: min(100% - 36px, 920px);
+  margin: auto;
+}
+
+.site {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+}
+
+.me {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--ink);
+  letter-spacing: -.5px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+nav a:hover { color: var(--cyan); }
+
+article { padding-bottom: 42px; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cyan);
+  background: rgba(72,216,232,.08);
+  border: 1px solid rgba(72,216,232,.18);
+  border-radius: 30px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Sora', sans-serif;
+  line-height: 1.3;
+  letter-spacing: -.7px;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  max-width: 780px;
+  margin-bottom: 15px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #c5d1e6;
+  padding: 22px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 14px 14px 0;
+  margin-bottom: 42px;
+}
+
+h2 {
+  font-size: 23px;
+  margin: 42px 0 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 18px;
+  margin: 26px 0 14px;
+}
+
+p {
+  color: #b8c5da;
+  margin: 13px 0;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .88em;
+  color: var(--cyan);
+  background: #101b2e;
+  border: 1px solid #263650;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+ol, ul {
+  padding-left: 25px;
+  margin: 18px 0;
+  color: #b8c5da;
+}
+
+li {
+  padding-left: 5px;
+  margin: 10px 0;
+}
+
+li::marker {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+pre {
+  background: #080e1a;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 23px;
+  margin: 20px 0;
+  overflow-x: auto;
+  line-height: 1.8;
+  tab-size: 4;
+}
+
+pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #c9d8f0;
+  font-size: 13px;
+  white-space: pre;
+}
+
+.out {
+  color: var(--green);
+  background: #0c1920;
+  border-color: rgba(66,214,155,.2);
+}
+
+.tbl {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 22px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 13px 15px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--cyan);
+  background: var(--panel2);
+  font-weight: 700;
+}
+
+td {
+  color: #c5d1e6;
+  background: var(--panel);
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+
+tbody tr:hover td { background: #1c2a42; }
+
+.try {
+  background: rgba(66,214,155,.07);
+  border: 1px solid rgba(66,214,155,.2);
+  border-radius: 14px;
+  padding: 19px 21px;
+  margin-top: 22px;
+}
+
+.try a {
+  font-weight: 700;
+  color: var(--green);
+  border-bottom: 1px solid rgba(66,214,155,.4);
+}
+
+.next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  margin: 20px 0 30px;
+}
+
+.next a {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+footer {
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+  padding: 25px 0 35px;
+}
+
+@media (max-width: 600px) {
+  .page { width: min(100% - 26px, 920px); }
+
+  .site {
+    margin-bottom: 32px;
+    min-height: 65px;
+  }
+
+  .me { font-size: 16px; }
+  nav { gap: 14px; }
+  nav a { font-size: 12px; }
+
+  .lead {
+    font-size: 15px;
+    padding: 17px;
+  }
+
+  h2 { font-size: 20px; }
+
+  pre { padding: 16px; }
+  pre code { font-size: 12px; }
+
+  .next {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
 </head>
+
 <body>
 <div class="page">
-<header class="site"><a class="me" href="../index.html">Mir Tawhid Ali</a>
-<nav><a href="../index.html#projects">projects</a><a href="../blog/index.html">blog</a></nav></header>
+
+<header class="site">
+  <a class="me" href="../index.html">Mir Tawhid Ali</a>
+  <nav>
+    <a href="../index.html#projects">Projects</a>
+    <a href="index.html">Blog</a>
+  </nav>
+</header>
+
 <article>
-<div class="eyebrow">Number programs · ICSE Java</div>
+
+<div class="eyebrow">Number Programs · ICSE Java</div>
+
 <h1>Palindrome Number Program in Java</h1>
+
 <div class="meta">10 December 2026 · 5 min read</div>
-<p class="lead">A palindrome reads the same forwards and backwards, like the word MADAM or the number 1221. Checking palindrome numbers is a classic ICSE program, and the digit-reversing trick it teaches is used in many other questions too.</p>
+
+<p class="lead">
+A palindrome reads the same forwards and backwards, like the word MADAM or the number 1221. Checking palindrome numbers is a classic ICSE program, and the digit-reversing trick it teaches is used in many other questions too.
+</p>
 
 <h2>What is a palindrome number?</h2>
+
 <p>A number is a palindrome if reversing its digits gives the same number.</p>
+
 <ul>
 <li><strong>121</strong> reversed is 121, so it is a palindrome.</li>
 <li><strong>4554</strong> reversed is 4554, so it is a palindrome.</li>
@@ -28,7 +340,9 @@
 </ul>
 
 <h2>How to reverse a number</h2>
+
 <p>We build the reversed number one digit at a time. Each time through the loop:</p>
+
 <ol>
 <li>Take the last digit with <code>temp % 10</code>.</li>
 <li>Shift <code>rev</code> one place left by multiplying by 10, then add the digit: <code>rev = rev * 10 + d</code>.</li>
@@ -36,6 +350,7 @@
 </ol>
 
 <h2>The Java program</h2>
+
 <pre><code>import java.util.Scanner;
 
 public class Palindrome {
@@ -59,21 +374,36 @@ public class Palindrome {
 }</code></pre>
 
 <h3>Sample output</h3>
+
 <pre class="out">Enter a number: 121
 121 is a palindrome number.</pre>
 
 <h2>Dry run for 121</h2>
-<div class="tbl"><table>
-<thead><tr><th>temp</th><th>d = temp % 10</th><th>rev = rev × 10 + d</th><th>temp / 10</th></tr></thead>
+
+<div class="tbl">
+<table>
+<thead>
+<tr>
+<th>temp</th>
+<th>d = temp % 10</th>
+<th>rev = rev × 10 + d</th>
+<th>temp / 10</th>
+</tr>
+</thead>
 <tbody>
 <tr><td>121</td><td>1</td><td>0 × 10 + 1 = 1</td><td>12</td></tr>
 <tr><td>12</td><td>2</td><td>1 × 10 + 2 = 12</td><td>1</td></tr>
 <tr><td>1</td><td>1</td><td>12 × 10 + 1 = 121</td><td>0</td></tr>
-</tbody></table></div>
+</tbody>
+</table>
+</div>
+
 <p><code>rev</code> ends as 121, the same as <code>n</code>, so 121 is a palindrome.</p>
 
 <h2>Bonus: checking a word</h2>
+
 <p>For a String, compare characters from both ends and move inwards. This version ignores capital letters:</p>
+
 <pre><code>String s = "Madam".toLowerCase();
 boolean isPal = true;
 int i = 0, j = s.length() - 1;
@@ -88,18 +418,35 @@ while (i &lt; j) {
 System.out.println(isPal ? "Palindrome" : "Not a palindrome");</code></pre>
 
 <h2>Common mistakes</h2>
+
 <ul>
 <li><strong>Reversing <code>n</code> directly.</strong> After the loop, <code>n</code> becomes 0, so <code>rev == n</code> is always false. Always work on a copy like <code>temp</code>.</li>
+
 <li><strong>Not starting <code>rev</code> at 0.</strong> In Java, a local variable must be given a value before use, or the program won't compile.</li>
+
 <li><strong>Using <code>==</code> for Strings.</strong> In the String version, compare whole Strings with <code>.equals()</code>, not <code>==</code>. Comparing single characters with <code>==</code> is fine, because <code>char</code> is a primitive type.</li>
 </ul>
 
 <h2>Practice question</h2>
-<p>Write a program that prints all palindrome numbers between 100 and 200. You should get 10 numbers: 101, 111, 121, … 191.</p>
-<p class="try">You can check palindromes instantly in my <a href="../projects/number-lab.html">Number Lab</a>.</p>
+
+<p>
+Write a program that prints all palindrome numbers between 100 and 200. You should get 10 numbers: 101, 111, 121, … 191.
+</p>
+
+<p class="try">
+You can check palindromes instantly in my
+<a href="../projects/number-lab.html">Number Lab</a>.
+</p>
+
 </article>
-<div class="next"><a href="armstrong-number-java.html">← Armstrong Number Program in Java</a><a href="bubble-sort-java.html">Bubble Sort in Java, Explained Pass by Pass →</a></div>
+
+<div class="next">
+<a href="armstrong-number-java.html">← Armstrong Number Program in Java</a>
+<a href="bubble-sort-java.html">Bubble Sort in Java, Explained Pass by Pass →</a>
+</div>
+
 <footer>© 2026 Mir Tawhid Ali · Java notes for ICSE students.</footer>
+
 </div>
 </body>
 </html>
