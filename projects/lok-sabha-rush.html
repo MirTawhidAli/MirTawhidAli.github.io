@@ -1,107 +1,630 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lok Sabha Rush</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#0b1120">
+<meta name="description" content="Lok Sabha Rush - A fictional election strategy game.">
+<title>Lok Sabha Rush | Mir Tawhid Ali</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-body{margin:0}[hidden]{display:none!important}
-/* Layout: tally strip on top, tile map of India beside a state panel, campaign log below */
-:root{
-  --bg:#f3f1ec; --panel:#ffffff; --tile:#e2ded4; --ink:#1d1f2b; --muted:#666a7a; --line:#d8d3c7; --accent:#1d1f2b;
-  --p0:#1f9e94; --p1:#c2378a; --p2:#4b55c9; --p3:#b8692e;
-  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,sans-serif;
+:root {
+  --bg:#0b1120;
+  --panel:#151f32;
+  --panel2:#1b2940;
+  --tile:#26344b;
+  --ink:#e8eefc;
+  --muted:#94a3b8;
+  --line:#293750;
+  --blue:#6385ff;
+  --cyan:#48d8e8;
+  --green:#42d69b;
+  --display:"Sora",sans-serif;
+  --body:"Inter",sans-serif;
+  --mono:"JetBrains Mono",monospace;
+
+  --p0:#48c7b4;
+  --p1:#e47bb6;
+  --p2:#8296ff;
+  --p3:#e5a45d;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#14151c; --panel:#1d1f29; --tile:#2a2c38; --ink:#ecebf2; --muted:#9a9db0; --line:#30333f; --accent:#ecebf2; color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14151c; --panel:#1d1f29; --tile:#2a2c38; --ink:#ecebf2; --muted:#9a9db0; --line:#30333f; --accent:#ecebf2; color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
-.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
-h1{font-size:2rem;font-weight:800}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.meta{display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
-.meta div{display:flex;flex-direction:column}
-.meta small,.lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
-.meta b{font-family:var(--display);font-size:1.35rem;font-weight:700}
-.dots{letter-spacing:3px}
-.tally{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.bar{position:relative;height:22px;border-radius:6px;overflow:hidden;display:flex;background:var(--tile)}
-.bar span{height:100%;transition:width .4s}
-.bar .mark{position:absolute;top:-2px;bottom:-2px;left:calc(272/543*100%);width:2px;background:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-variant-numeric:tabular-nums}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.legend .me{font-weight:700}
-.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
-@media (max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
-.map{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.tile{aspect-ratio:1;max-width:100%;border:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-family:var(--display);padding:0;transition:transform .15s, box-shadow .15s;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.tile b{font-size:clamp(.8rem,2.4vw,1.1rem);font-weight:800;line-height:1}
-.tile small{font-family:var(--body);font-size:clamp(.58rem,1.6vw,.7rem);opacity:.92;font-variant-numeric:tabular-nums}
-.tile:hover{transform:translateY(-2px)}
-.tile.sel{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--ink)}
-.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
-.supp{display:flex;flex-direction:column;gap:7px}
-.row{display:grid;grid-template-columns:44px minmax(0,1fr) 46px 34px;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.row .track{height:10px;border-radius:5px;background:var(--tile);overflow:hidden}
-.row .track span{display:block;height:100%;transition:width .3s}
-.row .num{text-align:right;font-size:.85rem}
-.row .seat{text-align:right;font-weight:700;font-size:.85rem}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.act{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 10px;text-align:left;cursor:pointer;font-family:var(--body);display:flex;flex-direction:column;gap:2px}
-.act b{font-family:var(--display);font-size:1rem}
-.act small{color:var(--muted);font-size:.74rem}
-.act:hover:not(:disabled){border-color:var(--ink)}
-.act:disabled{opacity:.45;cursor:not-allowed}
-.act:focus-visible,.btn:focus-visible,.pick:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.btn{border:0;border-radius:999px;padding:11px 22px;font-family:var(--display);font-size:1.05rem;font-weight:700;background:var(--accent);color:var(--bg);cursor:pointer}
-.btn:hover{opacity:.9}
-.log{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-height:200px;overflow:auto}
-.log ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
-.log li{line-height:1.45}
-.log li em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
-.ability{font-size:.82rem;color:var(--muted);line-height:1.45;border-left:3px solid var(--me,var(--ink));padding-left:10px}
-/* overlays */
-.ov{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;
-  padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:760px;width:100%;display:flex;flex-direction:column;gap:16px;margin:auto 0}
-.card p{margin:0;line-height:1.55;color:var(--muted);max-width:65ch}
-.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
-.pick{border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-family:var(--body)}
-.pick:hover{border-color:var(--c)}
-.pick .sw{width:100%;height:6px;border-radius:3px;background:var(--c)}
-.pick h3{font-size:1.2rem}
-.pick .party{font-size:.78rem;font-weight:600;color:var(--c)}
-.pick p{font-size:.8rem}
-.res{display:flex;flex-direction:column;gap:8px}
-.res .row{grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 50px}
-.big{font-family:var(--display);font-size:2.4rem;font-weight:800;line-height:1}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:24px 18px 45px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#172b52 0%,transparent 48%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:14px;
+}
+
+button { font:inherit; }
+button:focus-visible {
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
+
+.wrap {
+  max-width:1180px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.back {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.84rem;
+}
+.back:hover { color:var(--cyan); }
+
+h1,h2,h3 {
+  font-family:var(--display);
+  margin:0;
+  line-height:1.15;
+  text-wrap:balance;
+}
+
+h1 {
+  font-size:clamp(1.8rem,5vw,2.5rem);
+  font-weight:800;
+  letter-spacing:-.05em;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.top-title {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.meta {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.meta div {
+  min-width:80px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:10px 13px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:11px;
+}
+
+.meta small,.lbl {
+  font-size:.65rem;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.meta b {
+  font-family:var(--display);
+  font-size:1.2rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+
+.dots {
+  letter-spacing:3px;
+  color:var(--cyan);
+}
+
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:12px 20px;
+  font-family:var(--display);
+  font-size:.9rem;
+  font-weight:700;
+  background:linear-gradient(135deg,#526ff0,#347de0);
+  color:white;
+  cursor:pointer;
+  transition:transform .2s,filter .2s;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.12);
+}
+
+.btn:active { transform:scale(.97); }
+
+.btn.cyan {
+  color:#071421;
+  background:linear-gradient(135deg,#48d8e8,#45b6d9);
+}
+
+.tally {
+  background:linear-gradient(145deg,#17243a,#111b2e);
+  border:1px solid #30415f;
+  border-radius:15px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.tally-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.bar {
+  position:relative;
+  height:24px;
+  border-radius:7px;
+  overflow:hidden;
+  display:flex;
+  background:var(--tile);
+}
+
+.bar span {
+  height:100%;
+  transition:width .4s;
+}
+
+.bar .mark {
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:calc(272 / 543 * 100%);
+  width:2px;
+  background:white;
+  opacity:.9;
+}
+
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 17px;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+  font-size:.78rem;
+}
+
+.legend i {
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:3px;
+  margin-right:6px;
+  vertical-align:0;
+}
+
+.legend .me {
+  color:var(--ink);
+  font-weight:700;
+}
+
+.main {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:15px;
+  align-items:start;
+}
+
+.map {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+}
+
+.tile {
+  aspect-ratio:1;
+  max-width:100%;
+  min-width:0;
+  border:1px solid #ffffff12;
+  border-radius:9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:white;
+  font-family:var(--display);
+  padding:0;
+  transition:transform .15s,box-shadow .15s,filter .15s;
+  text-shadow:0 1px 3px #0008;
+}
+
+.tile b {
+  font-size:clamp(.72rem,2.4vw,1.1rem);
+  font-weight:800;
+  line-height:1.1;
+}
+
+.tile small {
+  font-family:var(--body);
+  font-size:clamp(.55rem,1.5vw,.7rem);
+  opacity:.95;
+  font-variant-numeric:tabular-nums;
+}
+
+.tile:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.15);
+}
+
+.tile.sel {
+  box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--cyan);
+}
+
+.side {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  min-width:0;
+}
+
+.side h2 {
+  font-size:1.25rem;
+  margin-top:5px;
+}
+
+.supp {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.row {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) 42px 30px;
+  align-items:center;
+  gap:7px;
+  font-variant-numeric:tabular-nums;
+}
+
+.row .track {
+  height:9px;
+  border-radius:5px;
+  background:var(--tile);
+  overflow:hidden;
+}
+
+.row .track span {
+  display:block;
+  height:100%;
+  border-radius:5px;
+  transition:width .3s;
+}
+
+.row .num {
+  text-align:right;
+  font-size:.77rem;
+  color:var(--muted);
+}
+
+.row .seat {
+  text-align:right;
+  font-weight:700;
+  font-size:.8rem;
+}
+
+.acts {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.act {
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  border-radius:10px;
+  padding:11px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  transition:border-color .2s,background .2s;
+}
+
+.act b {
+  font-family:var(--display);
+  font-size:.88rem;
+}
+
+.act small {
+  color:var(--muted);
+  font-size:.7rem;
+  line-height:1.4;
+}
+
+.act:hover:not(:disabled) {
+  border-color:var(--cyan);
+  background:#1b2940;
+}
+
+.act:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.act:focus-visible,.btn:focus-visible,.pick:focus-visible {
+  outline:3px solid var(--cyan);
+  outline-offset:2px;
+}
+
+.ability {
+  font-size:.8rem;
+  color:var(--muted);
+  line-height:1.6;
+  border-left:3px solid var(--me,var(--cyan));
+  padding:10px 12px;
+  background:var(--bg);
+  border-radius:0 8px 8px 0;
+}
+
+.ability b { color:var(--ink); }
+
+.log {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px 17px;
+  max-height:230px;
+  overflow:auto;
+}
+
+.log ol {
+  list-style:none;
+  margin:12px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.log li {
+  line-height:1.5;
+  color:var(--muted);
+  font-size:.82rem;
+  padding-bottom:8px;
+  border-bottom:1px solid #29375080;
+}
+
+.log li:last-child { border-bottom:0; }
+
+.log li em {
+  font-style:normal;
+  color:var(--cyan);
+  font-family:var(--mono);
+  font-size:.72rem;
+  margin-right:8px;
+}
+
+/* Selection and results overlays */
+
+.ov {
+  position:fixed;
+  inset:0;
+  background:#080e1cdd;
+  backdrop-filter:blur(8px);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  overflow:auto;
+  z-index:20;
+  padding:25px 16px;
+}
+
+.card {
+  background:linear-gradient(145deg,#17243a,#111b2e);
+  border:1px solid #30415f;
+  border-radius:18px;
+  padding:24px;
+  max-width:790px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:17px;
+  margin:auto 0;
+  box-shadow:0 20px 70px #0006;
+}
+
+.card p {
+  margin:0;
+  line-height:1.7;
+  color:var(--muted);
+  max-width:70ch;
+  font-size:.9rem;
+}
+
+.picks {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+  gap:11px;
+}
+
+.pick {
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  background:var(--bg);
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-family:var(--body);
+  transition:transform .2s,border-color .2s;
+}
+
+.pick:hover {
+  border-color:var(--c);
+  transform:translateY(-3px);
+}
+
+.pick .sw {
+  width:100%;
+  height:6px;
+  border-radius:4px;
+  background:var(--c);
+}
+
+.pick h3 { font-size:1.05rem; }
+
+.pick .party {
+  font-size:.76rem;
+  font-weight:700;
+  color:var(--c);
+}
+
+.pick p {
+  font-size:.76rem;
+  line-height:1.55;
+}
+
+.big {
+  font-family:var(--display);
+  font-size:clamp(1.8rem,6vw,2.7rem);
+  font-weight:800;
+  line-height:1.1;
+  color:var(--cyan);
+}
+
+.res {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.res .row {
+  grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 42px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px;
+  font-size:.8rem;
+}
+
+.footer {
+  color:#71809c;
+  text-align:center;
+  font-size:.72rem;
+  padding-top:4px;
+}
+
+@media(max-width:760px) {
+  body { padding:18px 12px 35px; }
+  .main { grid-template-columns:minmax(0,1fr); }
+  .map { max-width:100%; }
+  .meta { width:100%; }
+  .meta div { flex:1; min-width:65px; }
+  .meta .btn { flex:1; }
+}
+
+@media(max-width:420px) {
+  .map { gap:4px; padding:9px; }
+  .tile { border-radius:6px; }
+  .side { padding:13px; }
+  .card { padding:17px; }
+  .meta div { padding:8px; }
+  .meta small { font-size:.56rem; }
+  .meta b { font-size:1rem; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * { transition:none!important; }
+}
 </style>
 </head>
+
 <body>
 <div class="wrap" id="app">
+
+  <div class="topbar">
+    <span class="eyebrow">MIR'S STRATEGY ARCADE</span>
+    <a class="back" href="../index.html">← Back to homepage</a>
+  </div>
+
   <div class="top">
-    <div>
-      <div class="lbl" id="partyLbl">General election</div>
-      <h1>Lok Sabha Rush</h1>
+    <div class="top-title">
+      <div class="eyebrow" id="partyLbl">GENERAL ELECTION SIMULATOR</div>
+      <h1>Lok Sabha Rush<span style="color:var(--cyan)">.</span></h1>
     </div>
+
     <div class="meta">
-      <div><small>Campaign day</small><b id="day">1 / 10</b></div>
-      <div><small>Party funds</small><b id="money">₹40 cr</b></div>
-      <div><small>Actions left</small><b id="acts" class="dots">●●●</b></div>
+      <div>
+        <small>Campaign day</small>
+        <b id="day">1 / 10</b>
+      </div>
+      <div>
+        <small>Party funds</small>
+        <b id="money">₹40 cr</b>
+      </div>
+      <div>
+        <small>Actions left</small>
+        <b id="acts" class="dots">●●●</b>
+      </div>
       <button class="btn" id="endDay">End day →</button>
     </div>
   </div>
 
   <section class="tally" aria-label="Projected seats">
-    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="lbl">Projected seats if voting were today</span><span class="lbl">Majority mark: 272 of 543</span></div>
-    <div class="bar" id="bar"><div class="mark"></div></div>
+    <div class="tally-head">
+      <span class="lbl">Projected seats if voting were today</span>
+      <span class="lbl">Majority mark: 272 of 543</span>
+    </div>
+    <div class="bar" id="bar">
+      <div class="mark"></div>
+    </div>
     <div class="legend" id="legend"></div>
   </section>
 
@@ -110,37 +633,98 @@ h1{font-size:2rem;font-weight:800}
     <aside class="side" id="side"></aside>
   </div>
 
-  <section class="log"><span class="lbl">Campaign trail</span><ol id="log"></ol></section>
+  <section class="log">
+    <span class="lbl">Campaign trail</span>
+    <ol id="log"></ol>
+  </section>
+
+  <footer class="footer">
+    Lok Sabha Rush · A fictional strategy game by Mir Tawhid Ali
+  </footer>
 </div>
 
 <div class="ov" id="ov"></div>
 
 <script>
 (()=>{
+"use strict";
+
 const $=id=>document.getElementById(id);
+
 const PARTIES=[
-  {abbr:'NVP',name:'Navyug Party',leader:'Meera Kulkarni',role:'The Orator',home:['MH','GJ','GA','KA','MP'],
-   ability:'Crowds love her speeches. Rallies give 60% more support.'},
-  {abbr:'LED',name:'Lok Ekta Dal',leader:'Harish Chandran',role:'The Strategist',home:['TN','KL','AP','TG','IS'],
-   ability:'Knows every donor. Starts with ₹60 cr, and fundraising brings in ₹25 cr.'},
-  {abbr:'YBF',name:'Yuva Bharat Front',leader:'Zoya Siddiqui',role:'The Youth Icon',home:['DL','HR','PB','RJ','UK','HP'],
-   ability:'Owns social media. Ad blitzes hit harder and spill further into nearby states.'},
-  {abbr:'PJM',name:'Purvanchal Jan Manch',leader:'Bikash Mahato',role:'The Ground Commander',home:['WB','BR','JH','OD','NE','UP'],
-   ability:'Unmatched cadre. Ground teams give double support in home states.'}
+  {
+    abbr:'NVP',
+    name:'Navyug Party',
+    leader:'Meera Kulkarni',
+    role:'The Orator',
+    home:['MH','GJ','GA','KA','MP'],
+    ability:'Crowds love her speeches. Rallies give 60% more support.'
+  },
+  {
+    abbr:'LED',
+    name:'Lok Ekta Dal',
+    leader:'Harish Chandran',
+    role:'The Strategist',
+    home:['TN','KL','AP','TG','IS'],
+    ability:'Knows every donor. Starts with ₹60 cr, and fundraising brings in ₹25 cr.'
+  },
+  {
+    abbr:'YBF',
+    name:'Yuva Bharat Front',
+    leader:'Zoya Siddiqui',
+    role:'The Youth Icon',
+    home:['DL','HR','PB','RJ','UK','HP'],
+    ability:'Owns social media. Ad blitzes hit harder and spill further into nearby states.'
+  },
+  {
+    abbr:'PJM',
+    name:'Purvanchal Jan Manch',
+    leader:'Bikash Mahato',
+    role:'The Ground Commander',
+    home:['WB','BR','JH','OD','NE','UP'],
+    ability:'Unmatched cadre. Ground teams give double support in home states.'
+  }
 ];
+
 const COL=i=>`var(--p${i})`;
-// id, name, seats, col, row  (seat counts follow the 543 Lok Sabha constituencies; small states grouped)
+
 const R=[
  ['JK','Jammu, Kashmir & Ladakh',6,2,0],
- ['PB','Punjab & Chandigarh',14,1,1],['HP','Himachal Pradesh',4,2,1],['UK','Uttarakhand',5,3,1],
- ['RJ','Rajasthan',25,0,2],['HR','Haryana',10,1,2],['DL','Delhi',7,2,2],['UP','Uttar Pradesh',80,3,2],['BR','Bihar',40,4,2],['NE','Northeast & Sikkim',25,6,2],
- ['GJ','Gujarat',26,0,3],['MP','Madhya Pradesh',29,1,3],['CG','Chhattisgarh',11,2,3],['JH','Jharkhand',14,4,3],['WB','West Bengal',42,5,3],
- ['MH','Maharashtra',48,1,4],['TG','Telangana',17,2,4],['OD','Odisha',21,3,4],
- ['GA','Goa, Dadra & Daman',4,0,5],['KA','Karnataka',28,1,5],['AP','Andhra Pradesh',25,2,5],
- ['KL','Kerala',20,1,6],['TN','Tamil Nadu',39,2,6],['IS','Puducherry & Islands',3,3,6]
+ ['PB','Punjab & Chandigarh',14,1,1],
+ ['HP','Himachal Pradesh',4,2,1],
+ ['UK','Uttarakhand',5,3,1],
+ ['RJ','Rajasthan',25,0,2],
+ ['HR','Haryana',10,1,2],
+ ['DL','Delhi',7,2,2],
+ ['UP','Uttar Pradesh',80,3,2],
+ ['BR','Bihar',40,4,2],
+ ['NE','Northeast & Sikkim',25,6,2],
+ ['GJ','Gujarat',26,0,3],
+ ['MP','Madhya Pradesh',29,1,3],
+ ['CG','Chhattisgarh',11,2,3],
+ ['JH','Jharkhand',14,4,3],
+ ['WB','West Bengal',42,5,3],
+ ['MH','Maharashtra',48,1,4],
+ ['TG','Telangana',17,2,4],
+ ['OD','Odisha',21,3,4],
+ ['GA','Goa, Dadra & Daman',4,0,5],
+ ['KA','Karnataka',28,1,5],
+ ['AP','Andhra Pradesh',25,2,5],
+ ['KL','Kerala',20,1,6],
+ ['TN','Tamil Nadu',39,2,6],
+ ['IS','Puducherry & Islands',3,3,6]
 ].map(([id,name,seats,c,r])=>({id,name,seats,c,r}));
-R.forEach(a=>a.nb=R.filter(b=>b!==a&&Math.abs(a.c-b.c)<=1&&Math.abs(a.r-b.r)<=1));
-const DAYS=10, ACTS=3;
+
+R.forEach(a=>{
+  a.nb=R.filter(b=>
+    b!==a &&
+    Math.abs(a.c-b.c)<=1 &&
+    Math.abs(a.r-b.r)<=1
+  );
+});
+
+const DAYS=10;
+const ACTS=3;
 let G;
 
 const ACTIONS=[
@@ -151,119 +735,411 @@ const ACTIONS=[
 ];
 
 function push(reg,p,x){
-  const s=reg.sup; if(x>0)x=Math.min(x,78-s[p]); else x=Math.max(x,2-s[p]);
-  if(Math.abs(x)<.01)return; const o=100-s[p];
-  for(let q=0;q<4;q++) if(q!==p) s[q]-=x*s[q]/o;
+  const s=reg.sup;
+
+  if(x>0)x=Math.min(x,78-s[p]);
+  else x=Math.max(x,2-s[p]);
+
+  if(Math.abs(x)<.01)return;
+
+  const o=100-s[p];
+
+  for(let q=0;q<4;q++){
+    if(q!==p)s[q]-=x*s[q]/o;
+  }
+
   s[p]+=x;
 }
+
 function alloc(sh,seats){
-  const w=sh.map(v=>Math.pow(Math.max(v,0),3)),t=w.reduce((a,b)=>a+b,0);
-  const raw=w.map(v=>v/t*seats),fl=raw.map(Math.floor);let rem=seats-fl.reduce((a,b)=>a+b,0);
-  raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,rem).forEach(([,i])=>fl[i]++);
+  const w=sh.map(v=>Math.pow(Math.max(v,0),3));
+  const t=w.reduce((a,b)=>a+b,0);
+  const raw=w.map(v=>v/t*seats);
+  const fl=raw.map(Math.floor);
+
+  let rem=seats-fl.reduce((a,b)=>a+b,0);
+
+  raw.map((v,i)=>[v-fl[i],i])
+    .sort((a,b)=>b[0]-a[0])
+    .slice(0,rem)
+    .forEach(([,i])=>fl[i]++);
+
   return fl;
 }
-function totals(){const t=[0,0,0,0];R.forEach(r=>alloc(r.sup,r.seats).forEach((v,i)=>t[i]+=v));return t;}
-function lead(r){let m=0;r.sup.forEach((v,i)=>{if(v>r.sup[m])m=i});return m;}
+
+function totals(){
+  const t=[0,0,0,0];
+
+  R.forEach(r=>{
+    alloc(r.sup,r.seats).forEach((v,i)=>t[i]+=v);
+  });
+
+  return t;
+}
+
+function lead(r){
+  let m=0;
+
+  r.sup.forEach((v,i)=>{
+    if(v>r.sup[m])m=i;
+  });
+
+  return m;
+}
 
 function newGame(me){
-  G={me,day:1,acts:ACTS,money:me===1?60:40,sel:'UP',log:[]};
+  G={
+    me,
+    day:1,
+    acts:ACTS,
+    money:me===1?60:40,
+    sel:'UP',
+    log:[]
+  };
+
   R.forEach(r=>{
-    const s=PARTIES.map((p,i)=>22+(p.home.includes(r.id)?16:0)+Math.random()*9);
-    const t=s.reduce((a,b)=>a+b,0);r.sup=s.map(v=>v/t*100);
+    const s=PARTIES.map((p,i)=>
+      22+(p.home.includes(r.id)?16:0)+Math.random()*9
+    );
+
+    const t=s.reduce((a,b)=>a+b,0);
+    r.sup=s.map(v=>v/t*100);
   });
+
   document.documentElement.style.setProperty('--me',COL(me));
-  $('partyLbl').textContent=`${PARTIES[me].leader} · ${PARTIES[me].name}`;
+
+  $('partyLbl').textContent=
+    `${PARTIES[me].leader} · ${PARTIES[me].name}`;
+
   log(`${PARTIES[me].leader} launches the ${PARTIES[me].abbr} campaign. Ten days to polling.`);
-  $('ov').hidden=true; render();
+
+  $('ov').hidden=true;
+  render();
 }
-function log(t){G.log.unshift({d:G.day,t});}
+
+function log(t){
+  G.log.unshift({d:G.day,t});
+}
 
 function act(k){
-  const r=R.find(x=>x.id===G.sel),me=G.me,a=ACTIONS.find(x=>x.k===k);
+  const r=R.find(x=>x.id===G.sel);
+  const me=G.me;
+  const a=ACTIONS.find(x=>x.k===k);
+
   if(G.acts<=0||G.money<a.cost)return;
-  G.acts--;G.money-=a.cost;
-  if(k==='rally'){const x=me===0?8:5;push(r,me,x);log(`Rally in ${r.name} draws a huge crowd (+${x}%).`);}
-  if(k==='ground'){const x=me===3&&PARTIES[3].home.includes(r.id)?6:3;push(r,me,x);log(`Volunteers knock on doors across ${r.name} (+${x}%).`);}
-  if(k==='ad'){const x=me===2?6:4,n=me===2?2.5:1.5;push(r,me,x);r.nb.forEach(b=>push(b,me,n));log(`Ad blitz lands in ${r.name} (+${x}%) and nearby states (+${n}%).`);}
-  if(k==='fund'){const x=me===1?25:15;G.money+=x;log(`Donor dinner raises ₹${x} cr.`);}
+
+  G.acts--;
+  G.money-=a.cost;
+
+  if(k==='rally'){
+    const x=me===0?8:5;
+    push(r,me,x);
+    log(`Rally in ${r.name} draws a huge crowd (+${x}%).`);
+  }
+
+  if(k==='ground'){
+    const x=me===3&&PARTIES[3].home.includes(r.id)?6:3;
+    push(r,me,x);
+    log(`Volunteers knock on doors across ${r.name} (+${x}%).`);
+  }
+
+  if(k==='ad'){
+    const x=me===2?6:4;
+    const n=me===2?2.5:1.5;
+
+    push(r,me,x);
+    r.nb.forEach(b=>push(b,me,n));
+
+    log(`Ad blitz lands in ${r.name} (+${x}%) and nearby states (+${n}%).`);
+  }
+
+  if(k==='fund'){
+    const x=me===1?25:15;
+    G.money+=x;
+    log(`Donor dinner raises ₹${x} cr.`);
+  }
+
   render();
 }
 
 function aiTurn(){
-  for(let p=0;p<4;p++){ if(p===G.me)continue;
+  for(let p=0;p<4;p++){
+    if(p===G.me)continue;
+
     for(let i=0;i<ACTS;i++){
-      let best=null,bs=-1;
-      R.forEach(r=>{const top=Math.max(...r.sup.filter((_,q)=>q!==p));const gap=Math.abs(top-r.sup[p]);
-        const sc=r.seats*Math.exp(-gap/9)*(0.6+Math.random()*0.8);if(sc>bs){bs=sc;best=r;}});
+      let best=null;
+      let bs=-1;
+
+      R.forEach(r=>{
+        const top=Math.max(...r.sup.filter((_,q)=>q!==p));
+        const gap=Math.abs(top-r.sup[p]);
+        const sc=r.seats*Math.exp(-gap/9)*(0.6+Math.random()*0.8);
+
+        if(sc>bs){
+          bs=sc;
+          best=r;
+        }
+      });
+
       push(best,p,4.2);
-      if(i===0&&Math.random()<.5)log(`${PARTIES[p].leader} (${PARTIES[p].abbr}) campaigns hard in ${best.name}.`);
+
+      if(i===0&&Math.random()<.5){
+        log(`${PARTIES[p].leader} (${PARTIES[p].abbr}) campaigns hard in ${best.name}.`);
+      }
     }
   }
 }
+
 const EVENTS=[
   (r,p)=>[`A speech by ${PARTIES[p].leader} in ${r.name} goes viral.`,4],
   (r,p)=>[`Farmers' unions in ${r.name} endorse the ${PARTIES[p].abbr}.`,5],
   (r,p)=>[`A ${PARTIES[p].abbr} candidate in ${r.name} switches sides.`,-5],
   (r,p)=>[`Gaffe! A ${PARTIES[p].abbr} spokesperson's TV debate remark angers voters in ${r.name}.`,-4],
-  (r,p)=>[`Local caste and community leaders in ${r.name} rally behind the ${PARTIES[p].abbr}.`,4],
+  (r,p)=>[`Local community leaders in ${r.name} rally behind the ${PARTIES[p].abbr}.`,4]
 ];
+
 function event(){
-  if(Math.random()<.7){const r=R[Math.floor(Math.random()*R.length)],p=Math.floor(Math.random()*4);
-    const [t,x]=EVENTS[Math.floor(Math.random()*EVENTS.length)](r,p);push(r,p,x);log(`📰 ${t} (${x>0?'+':''}${x}%)`);}
+  if(Math.random()<.7){
+    const r=R[Math.floor(Math.random()*R.length)];
+    const p=Math.floor(Math.random()*4);
+
+    const [t,x]=EVENTS[Math.floor(Math.random()*EVENTS.length)](r,p);
+
+    push(r,p,x);
+    log(`📰 ${t} (${x>0?'+':''}${x}%)`);
+  }
 }
+
 function endDay(){
-  aiTurn();event();
-  if(G.day>=DAYS){count();return;}
-  G.day++;G.acts=ACTS;G.money+=8;
+  aiTurn();
+  event();
+
+  if(G.day>=DAYS){
+    count();
+    return;
+  }
+
+  G.day++;
+  G.acts=ACTS;
+  G.money+=8;
+
   log(`Day ${G.day} begins. ₹8 cr arrives from party offices.`);
+
   render();
 }
+
 function count(){
-  R.forEach(r=>{r.sup.forEach((_,p)=>push(r,p,(Math.random()-.5)*5));});
-  const t=totals(),me=G.me,order=[0,1,2,3].sort((a,b)=>t[b]-t[a]);
+  R.forEach(r=>{
+    r.sup.forEach((_,p)=>push(r,p,(Math.random()-.5)*5));
+  });
+
+  const t=totals();
+  const me=G.me;
+  const order=[0,1,2,3].sort((a,b)=>t[b]-t[a]);
+
   let head,msg;
-  if(t[me]>=272){head='Clear majority!';msg=`${PARTIES[me].leader} will be sworn in as Prime Minister. The ${PARTIES[me].abbr} crossed 272 on its own.`;}
-  else if(order[0]===me){head='Hung parliament';msg=`You're the single largest party but short of 272. Coalition talks begin, and you hold the strongest hand.`;}
-  else if(order[0]!==me&&t[order[0]]>=272){head='Defeat';msg=`The ${PARTIES[order[0]].abbr} won a majority. ${PARTIES[me].leader} will lead the opposition.`;}
-  else{head='Kingmaker?';msg=`No one crossed 272. Your ${t[me]} seats could decide who forms the government.`;}
-  const rows=order.map(p=>`<div class="row"><span style="font-weight:${p===me?700:500}">${PARTIES[p].name}</span><div class="track"><span style="width:${t[p]/543*100}%;background:${COL(p)}"></span></div><span class="seat">${t[p]}</span></div>`).join('');
-  $('ov').innerHTML=`<div class="card"><span class="lbl">Counting day · results declared</span><h2 class="big">${head}</h2><p>${msg}</p><div class="res">${rows}</div><div><button class="btn" id="again">Campaign again</button></div></div>`;
-  $('ov').hidden=false;$('again').onclick=menu;$('again').focus();
+
+  if(t[me]>=272){
+    head='Clear majority!';
+    msg=`${PARTIES[me].leader} will be sworn in as Prime Minister. The ${PARTIES[me].abbr} crossed 272 on its own.`;
+  } else if(order[0]===me){
+    head='Hung parliament';
+    msg=`You're the single largest party but short of 272. Coalition talks begin, and you hold the strongest hand.`;
+  } else if(t[order[0]]>=272){
+    head='Defeat';
+    msg=`The ${PARTIES[order[0]].abbr} won a majority. ${PARTIES[me].leader} will lead the opposition.`;
+  } else {
+    head='Kingmaker?';
+    msg=`No one crossed 272. Your ${t[me]} seats could decide who forms the government.`;
+  }
+
+  const rows=order.map(p=>`
+    <div class="row">
+      <span style="font-weight:${p===me?700:500}">${PARTIES[p].name}</span>
+      <div class="track">
+        <span style="width:${t[p]/543*100}%;background:${COL(p)}"></span>
+      </div>
+      <span class="seat">${t[p]}</span>
+    </div>
+  `).join('');
+
+  $('ov').innerHTML=`
+    <div class="card">
+      <span class="lbl">Counting day · results declared</span>
+      <h2 class="big">${head}</h2>
+      <p>${msg}</p>
+      <div class="res">${rows}</div>
+      <div>
+        <button class="btn cyan" id="again">Campaign again ↻</button>
+      </div>
+    </div>
+  `;
+
+  $('ov').hidden=false;
+  $('again').onclick=menu;
+  $('again').focus();
+
   render();
 }
 
 function render(){
-  const t=totals(),me=G.me;
-  $('day').textContent=`${G.day} / ${DAYS}`;$('money').textContent=`₹${Math.round(G.money)} cr`;
+  const t=totals();
+  const me=G.me;
+
+  $('day').textContent=`${G.day} / ${DAYS}`;
+  $('money').textContent=`₹${Math.round(G.money)} cr`;
   $('acts').textContent='●'.repeat(G.acts)+'○'.repeat(ACTS-G.acts);
-  $('endDay').textContent=G.day>=DAYS?'Go to polls →':'End day →';
-  $('bar').innerHTML=t.map((v,i)=>`<span style="width:${v/543*100}%;background:${COL(i)}"></span>`).join('')+'<div class="mark"></div>';
-  $('legend').innerHTML=t.map((v,i)=>`<span class="${i===me?'me':''}"><i style="background:${COL(i)}"></i>${PARTIES[i].abbr} ${v}</span>`).join('');
-  $('map').innerHTML=R.map(r=>{const l=lead(r),s=[...r.sup].sort((a,b)=>b-a),m=s[0]-s[1],pct=Math.min(100,55+m*3);
-    return `<button class="tile ${r.id===G.sel?'sel':''}" data-id="${r.id}" style="grid-column:${r.c+1};grid-row:${r.r+1};background:color-mix(in srgb,${COL(l)} ${pct}%,var(--tile))" aria-label="${r.name}, ${r.seats} seats, ${PARTIES[l].abbr} leading"><b>${r.id}</b><small>${r.seats}</small></button>`}).join('');
-  const r=R.find(x=>x.id===G.sel),seats=alloc(r.sup,r.seats);
-  $('side').innerHTML=`<div><span class="lbl">${r.seats} seats${PARTIES[me].home.includes(r.id)?' · your home turf':''}</span><h2>${r.name}</h2></div>
-    <div class="supp"><div class="row lbl"><span>Party</span><span>Vote share</span><span style="text-align:right">%</span><span style="text-align:right">Seats</span></div>
-    ${r.sup.map((v,i)=>`<div class="row"><span style="font-weight:${i===me?700:500}">${PARTIES[i].abbr}</span><div class="track"><span style="width:${v}%;background:${COL(i)}"></span></div><span class="num">${v.toFixed(1)}</span><span class="seat">${seats[i]}</span></div>`).join('')}</div>
-    <div class="acts">${ACTIONS.map(a=>`<button class="act" data-k="${a.k}" ${G.acts<=0||G.money<a.cost?'disabled':''}><b>${a.name}</b><small>${a.cost?'₹'+a.cost+' cr · ':''}${a.desc}</small></button>`).join('')}</div>
-    <div class="ability"><b>${PARTIES[me].role}:</b> ${PARTIES[me].ability}</div>`;
-  $('log').innerHTML=G.log.slice(0,40).map(l=>`<li><em>Day ${l.d}</em>${l.t}</li>`).join('');
+
+  $('endDay').textContent=
+    G.day>=DAYS?'Go to polls →':'End day →';
+
+  $('bar').innerHTML=
+    t.map((v,i)=>
+      `<span style="width:${v/543*100}%;background:${COL(i)}"></span>`
+    ).join('')+
+    '<div class="mark"></div>';
+
+  $('legend').innerHTML=t.map((v,i)=>
+    `<span class="${i===me?'me':''}">
+      <i style="background:${COL(i)}"></i>
+      ${PARTIES[i].abbr} ${v}
+    </span>`
+  ).join('');
+
+  $('map').innerHTML=R.map(r=>{
+    const l=lead(r);
+    const s=[...r.sup].sort((a,b)=>b-a);
+    const m=s[0]-s[1];
+    const pct=Math.min(100,55+m*3);
+
+    return `
+      <button
+        class="tile ${r.id===G.sel?'sel':''}"
+        data-id="${r.id}"
+        style="grid-column:${r.c+1};grid-row:${r.r+1};background:color-mix(in srgb,${COL(l)} ${pct}%,var(--tile))"
+        aria-label="${r.name}, ${r.seats} seats, ${PARTIES[l].abbr} leading"
+      >
+        <b>${r.id}</b>
+        <small>${r.seats}</small>
+      </button>
+    `;
+  }).join('');
+
+  const r=R.find(x=>x.id===G.sel);
+  const seats=alloc(r.sup,r.seats);
+
+  $('side').innerHTML=`
+    <div>
+      <span class="lbl">
+        ${r.seats} seats${PARTIES[me].home.includes(r.id)?' · your home turf':''}
+      </span>
+      <h2>${r.name}</h2>
+    </div>
+
+    <div class="supp">
+      <div class="row lbl">
+        <span>Party</span>
+        <span>Vote share</span>
+        <span style="text-align:right">%</span>
+        <span style="text-align:right">Seats</span>
+      </div>
+
+      ${r.sup.map((v,i)=>`
+        <div class="row">
+          <span style="font-weight:${i===me?700:500}">${PARTIES[i].abbr}</span>
+          <div class="track">
+            <span style="width:${v}%;background:${COL(i)}"></span>
+          </div>
+          <span class="num">${v.toFixed(1)}</span>
+          <span class="seat">${seats[i]}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="acts">
+      ${ACTIONS.map(a=>`
+        <button class="act" data-k="${a.k}"
+          ${G.acts<=0||G.money<a.cost?'disabled':''}>
+          <b>${a.name}</b>
+          <small>${a.cost?'₹'+a.cost+' cr · ':''}${a.desc}</small>
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="ability">
+      <b>${PARTIES[me].role}:</b>
+      ${PARTIES[me].ability}
+    </div>
+  `;
+
+  $('log').innerHTML=G.log.slice(0,40).map(l=>
+    `<li><em>DAY ${l.d}</em>${l.t}</li>`
+  ).join('');
 }
-$('map').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b){G.sel=b.dataset.id;render();$('map').querySelector(`[data-id="${G.sel}"]`).focus();}});
-$('side').addEventListener('click',e=>{const b=e.target.closest('.act');if(b&&!b.disabled)act(b.dataset.k);});
+
+$('map').addEventListener('click',e=>{
+  const b=e.target.closest('.tile');
+
+  if(b){
+    G.sel=b.dataset.id;
+    render();
+
+    $('map').querySelector(`[data-id="${G.sel}"]`).focus();
+  }
+});
+
+$('side').addEventListener('click',e=>{
+  const b=e.target.closest('.act');
+
+  if(b&&!b.disabled){
+    act(b.dataset.k);
+  }
+});
+
 $('endDay').addEventListener('click',endDay);
 
 function menu(){
-  $('ov').innerHTML=`<div class="card"><span class="lbl">Choose your leader</span><h2 class="big">Race to 272</h2>
-   <p>543 seats are up for grabs across India. You have ten campaign days and three actions a day to win over voters, state by state. Three rival parties are campaigning too. All leaders and parties are fictional.</p>
-   <div class="picks">${PARTIES.map((p,i)=>`<button class="pick" data-i="${i}" style="--c:${COL(i)}"><span class="sw"></span><span class="party">${p.name}</span><h3>${p.leader}</h3><span class="lbl">${p.role}</span><p>${p.ability}</p></button>`).join('')}</div></div>`;
+  $('ov').innerHTML=`
+    <div class="card">
+      <span class="lbl">WELCOME TO THE CAMPAIGN</span>
+      <h2 class="big">Race to 272<span style="color:var(--text)">.</span></h2>
+      <p>
+        543 seats are up for grabs across India. You have ten campaign days
+        and three actions a day to win over voters, state by state.
+        Three rival fictional parties are campaigning too.
+      </p>
+
+      <span class="lbl">CHOOSE YOUR LEADER</span>
+
+      <div class="picks">
+        ${PARTIES.map((p,i)=>`
+          <button class="pick" data-i="${i}" style="--c:${COL(i)}">
+            <span class="sw"></span>
+            <span class="party">${p.name}</span>
+            <h3>${p.leader}</h3>
+            <span class="lbl">${p.role}</span>
+            <p>${p.ability}</p>
+          </button>
+        `).join('')}
+      </div>
+
+      <span class="lbl">A FICTIONAL ELECTION STRATEGY GAME</span>
+    </div>
+  `;
+
   $('ov').hidden=false;
-  $('ov').querySelectorAll('.pick').forEach(b=>b.onclick=()=>newGame(+b.dataset.i));
+
+  $('ov').querySelectorAll('.pick').forEach(b=>{
+    b.onclick=()=>newGame(+b.dataset.i);
+  });
 }
-// sample state behind the menu
-newGame(0);G.log=[];menu();render();
+
+newGame(0);
+G.log=[];
+menu();
+render();
+
 })();
 </script>
-
 </body>
 </html>
