@@ -1,99 +1,693 @@
+
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ICSE Percentage Calculator</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="theme-color" content="#0b1120">
+<title>ICSE Percentage Calculator | Mir's Coding Workspace</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
-body{margin:0}[hidden]{display:none!important}
-/* Layout: result tiles on top, the marks sheet as a table of inputs, a short note on the rule */
-:root{
-  --paper:#fbfaf5; --rule:#dfe6f0; --ink:#1e2a4a; --muted:#5b6682; --blue:#2349c7; --card:#ffffff; --line:#d9dde8; --pick:#e6ecff; --warn:#d0443e;
-  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+:root {
+  --bg: #0b1120;
+  --panel: #151f32;
+  --panel2: #1b2940;
+  --ink: #e8eefc;
+  --muted: #94a3b8;
+  --line: #293750;
+  --blue: #6385ff;
+  --cyan: #48d8e8;
+  --green: #42d69b;
+  --red: #ff7b83;
+  --code: #0c1527;
+  --display: "Sora", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --pick:#222c5a; --warn:#ff7a72; color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#11152a; --rule:#1b2140; --ink:#e7eaf6; --muted:#a0a8c6; --blue:#8aa6ff; --card:#181d36; --line:#2a3152; --pick:#222c5a; --warn:#ff7a72; color-scheme:dark}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
-[hidden]{display:none!important}
-.page{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:22px}
-h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;margin:0;line-height:1.1;text-wrap:balance}
-.eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
-.sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.tile.main{border:2px solid var(--blue)}
-.tile small{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.tile b{font-family:var(--display);font-size:2rem;line-height:1.15;font-variant-numeric:tabular-nums}
-.tile span{font-size:.85rem;color:var(--muted)}
-.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 96px 64px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row.head{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--paper)}
-.row.in{background:var(--pick)}
-.row input{font-family:var(--body);font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
-.row input.mark{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
-.row input.bad{border-color:var(--warn)}
-.row .st{font-family:var(--mono);font-size:.75rem;color:var(--blue);font-weight:600;text-align:right}
-.row .fixed{font-weight:600;padding:8px 0}
-input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
-.err{color:var(--warn);font-size:.9rem;margin:0}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-family:var(--body);font-weight:600;cursor:pointer}
-.btn:hover{border-color:var(--blue)}
-.note{font-size:.9rem;color:var(--muted);border-left:3px solid var(--blue);padding-left:12px;max-width:62ch}
-.note p{margin:0 0 6px}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(99,133,255,.12), transparent 48%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 0 18px 45px;
+}
+
+.topbar {
+  max-width: 1050px;
+  min-height: 68px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(99,133,255,.15);
+  color: var(--cyan);
+  font-size: 19px;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.back:hover {
+  color: var(--cyan);
+}
+
+.page {
+  width: 100%;
+  max-width: 760px;
+  margin: 35px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--cyan);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 800;
+  margin: 8px 0 0;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+
+.sub {
+  color: var(--muted);
+  margin: 10px 0 0;
+  max-width: 65ch;
+  font-size: .92rem;
+}
+
+.res {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tile.main {
+  border: 1px solid rgba(99,133,255,.65);
+  background: linear-gradient(145deg, rgba(99,133,255,.13), var(--panel) 75%);
+}
+
+.tile small {
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+}
+
+.tile b {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tile.main b {
+  color: var(--cyan);
+}
+
+.tile span {
+  font-size: .78rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.15rem;
+}
+
+.section-head span {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.sheet {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 75px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 17px;
+  border-top: 1px solid var(--line);
+  transition: background .2s;
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row.head {
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  background: var(--panel2);
+}
+
+.row.in {
+  background: rgba(66,214,155,.08);
+}
+
+.row input {
+  font-family: var(--body);
+  font-size: .9rem;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--code);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.row input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(99,133,255,.12);
+}
+
+.row input.mark {
+  font-family: var(--mono);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.row input.bad {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(255,123,131,.1);
+}
+
+.row .st {
+  font-family: var(--mono);
+  font-size: .82rem;
+  color: var(--green);
+  font-weight: 700;
+  text-align: right;
+}
+
+.row .fixed {
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+.row .fixed small {
+  display: block;
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 500;
+}
+
+.err {
+  color: var(--red);
+  font-size: .85rem;
+  margin: -12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,123,131,.25);
+  border-radius: 10px;
+  background: rgba(255,123,131,.07);
+}
+
+.btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 17px;
+  font-family: var(--body);
+  font-size: .83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  border-color: var(--blue);
+  color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.btn.primary:hover {
+  background: #7894ff;
+  color: white;
+}
+
+.note {
+  font-size: .85rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.note p {
+  margin: 0 0 8px;
+}
+
+.note p:last-child {
+  margin-bottom: 0;
+}
+
+.note b {
+  color: var(--ink);
+}
+
+.footer {
+  text-align: center;
+  color: #64748b;
+  font-size: .72rem;
+  padding-top: 5px;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media(max-width:600px) {
+  body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .topbar {
+    min-height: 60px;
+  }
+
+  .brand {
+    font-size: .68rem;
+  }
+
+  .page {
+    margin-top: 25px;
+    gap: 18px;
+  }
+
+  .res {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tile.main {
+    grid-column: 1 / -1;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) 88px 52px;
+    gap: 8px;
+    padding: 11px 10px;
+  }
+
+  .row input {
+    font-size: .82rem;
+    padding: 8px 6px;
+  }
+
+  .row .fixed {
+    font-size: .8rem;
+  }
+
+  .row.head {
+    font-size: .6rem;
+  }
+}
+
+@media(max-width:360px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 75px 45px;
+    gap: 5px;
+    padding: 10px 7px;
+  }
+
+  .row .fixed {
+    font-size: .72rem;
+  }
+}
 </style>
 </head>
-<body>
-<div class="page">
-  <header><div class="eyebrow">ICSE Class 10 · marks sheet</div><h1>ICSE Percentage Calculator</h1>
-  <p class="sub">Type your marks out of 100. Your overall and best-five percentages update as you type. The marks below are an example, so replace them with your own.</p></header>
 
-  <div class="res">
-    <div class="tile main"><small>Best five</small><b id="best5">–</b><span id="b5t"></span></div>
-    <div class="tile"><small>All six subjects</small><b id="all">–</b><span id="allt"></span></div>
-    <div class="tile"><small>Highest subject</small><b id="top">–</b><span id="topn"></span></div>
+<body>
+
+<nav class="topbar">
+  <div class="brand">
+    <span class="brand-icon">✦</span>
+    MIR'S CODING WORKSPACE
   </div>
+  <a class="back" href="../index.html">← Back to Home</a>
+</nav>
+
+<main class="page">
+
+  <header>
+    <div class="eyebrow">ICSE Class 10 · Marks Sheet</div>
+    <h1>ICSE Percentage Calculator</h1>
+    <p class="sub">
+      Enter your marks out of 100. Your overall and best-five percentages
+      update automatically as you type. The initial marks are examples;
+      replace them with your own.
+    </p>
+  </header>
+
+  <section class="res">
+    <div class="tile main">
+      <small>Best Five</small>
+      <b id="best5">–</b>
+      <span id="b5t">Enter your marks below</span>
+    </div>
+
+    <div class="tile">
+      <small>All Six Subjects</small>
+      <b id="all">–</b>
+      <span id="allt">Percentage</span>
+    </div>
+
+    <div class="tile">
+      <small>Highest Subject</small>
+      <b id="top">–</b>
+      <span id="topn">Highest marks</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Enter Your Marks</h2>
+      <span>Maximum: 100 per subject</span>
+    </div>
+  </section>
 
   <div class="sheet" id="sheet"></div>
+
   <p class="err" id="err" hidden></p>
-  <div class="btns"><button class="btn" id="clear">Clear all marks</button><button class="btn" id="sample">Show example again</button></div>
+
+  <div class="btns">
+    <button class="btn" id="clear" type="button">Clear All Marks</button>
+    <button class="btn primary" id="sample" type="button">Restore Example</button>
+  </div>
 
   <div class="note">
-    <p><b>How best five works:</b> English is always counted. Then the four highest marks from your other subjects are added, and the total is divided by 5. Rows highlighted in the sheet are the ones being counted.</p>
-    <p>Many schools and colleges use best five for admissions, but rules differ. Check the exact rule with the place you're applying to.</p>
+    <p>
+      <b>How Best Five Works:</b> English is always counted.
+      Then the four highest marks from your other subjects are added,
+      and the total is divided by 5. The highlighted rows are the
+      subjects currently being counted.
+    </p>
+    <p>
+      Different schools, boards, and institutions may apply different
+      calculation rules. Check the exact eligibility or admission rule
+      with the institution concerned.
+    </p>
   </div>
-</div>
+
+  <footer class="footer">
+    Built for Mir's Coding Workspace · Study smarter.
+  </footer>
+
+</main>
+
 <script>
-const SUBJ=[['English',true],['Second Language',false],['History, Civics & Geography',false],['Mathematics',false],['Science',false],['Computer Applications',false]];
-const SAMPLE=[84,88,79,92,86,95];
-const $=id=>document.getElementById(id);
-$('sheet').innerHTML='<div class="row head"><span>Subject</span><span style="text-align:right">Marks / 100</span><span style="text-align:right">Counted</span></div>'+
-  SUBJ.map(([n,fix],i)=>`<div class="row" id="r${i}">${fix?`<span class="fixed">${n} <small style="color:var(--muted);font-weight:400">(compulsory)</small></span>`:`<input id="n${i}" value="${n}" aria-label="Subject ${i+1} name">`}<input class="mark" id="m${i}" type="number" inputmode="numeric" min="0" max="100" aria-label="Marks for ${n}"><span class="st" id="s${i}"></span></div>`).join('');
-function fill(v){v.forEach((x,i)=>$('m'+i).value=x);calc();}
-function name(i){return SUBJ[i][1]?SUBJ[i][0]:($('n'+i).value.trim()||'Subject '+(i+1));}
-function calc(){
-  const m=SUBJ.map((_,i)=>{const s=$('m'+i).value.trim();return s===''?null:+s;});
-  let bad=false;m.forEach((v,i)=>{const b=v!==null&&(isNaN(v)||v<0||v>100);$('m'+i).classList.toggle('bad',b);if(b)bad=true;});
-  $('err').hidden=!bad;$('err').textContent='Marks must be between 0 and 100. Fix the boxes outlined in red.';
-  SUBJ.forEach((_,i)=>{$('r'+i).classList.remove('in');$('s'+i).textContent='';});
-  const ok=m.map((v,i)=>({v,i})).filter(o=>o.v!==null&&!isNaN(o.v)&&o.v>=0&&o.v<=100);
-  if(bad||!ok.length){['best5','all','top'].forEach(k=>$(k).textContent='–');['b5t','allt','topn'].forEach(k=>$(k).textContent=ok.length?'':'Enter your marks below');return;}
-  const tot=ok.reduce((a,o)=>a+o.v,0);
-  $('all').textContent=(tot/ok.length).toFixed(2)+'%';$('allt').textContent=`${tot} out of ${ok.length*100}`+(ok.length<6?` (${ok.length} entered)`:'');
-  const t=ok.reduce((a,o)=>o.v>a.v?o:a);$('top').textContent=t.v;$('topn').textContent=name(t.i);
-  const eng=ok.find(o=>o.i===0),others=ok.filter(o=>o.i!==0).sort((a,b)=>b.v-a.v).slice(0,4);
-  if(eng&&others.length===4){const pick=[eng,...others],s=pick.reduce((a,o)=>a+o.v,0);
-    $('best5').textContent=(s/5).toFixed(2)+'%';$('b5t').textContent=`${s} out of 500`;
-    pick.forEach(o=>{$('r'+o.i).classList.add('in');$('s'+o.i).textContent='✓';});}
-  else{$('best5').textContent='–';$('b5t').textContent=eng?'Needs English and 4 other subjects':'Enter your English marks';}
+"use strict";
+
+const SUBJECTS = [
+  ["English", true],
+  ["Second Language", false],
+  ["History, Civics & Geography", false],
+  ["Mathematics", false],
+  ["Science", false],
+  ["Computer Applications", false]
+];
+
+const SAMPLE = [84, 88, 79, 92, 86, 95];
+
+const $ = id => document.getElementById(id);
+
+const sheet = $("sheet");
+
+sheet.innerHTML =
+  '<div class="row head">' +
+    '<span>Subject</span>' +
+    '<span style="text-align:right">Marks / 100</span>' +
+    '<span style="text-align:right">Counted</span>' +
+  '</div>' +
+
+  SUBJECTS.map(([subject, fixed], i) => `
+    <div class="row" id="r${i}">
+      ${
+        fixed
+          ? `<span class="fixed">${subject}<small>Compulsory</small></span>`
+          : `<input id="n${i}" value="${subject}" aria-label="Subject ${i + 1} name" maxlength="45">`
+      }
+      <input
+        class="mark"
+        id="m${i}"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        max="100"
+        step="any"
+        placeholder="0–100"
+        aria-label="Marks for ${subject}"
+      >
+      <span class="st" id="s${i}"></span>
+    </div>
+  `).join("");
+
+function subjectName(i) {
+  if (SUBJECTS[i][1]) return SUBJECTS[i][0];
+
+  return $("n" + i).value.trim() || "Subject " + (i + 1);
 }
-$('sheet').addEventListener('input',calc);
-$('clear').onclick=()=>{fill(SAMPLE.map(()=>''));$('m0').focus();};
-$('sample').onclick=()=>fill(SAMPLE);
+
+function fill(values) {
+  values.forEach((value, i) => {
+    $("m" + i).value = value;
+  });
+
+  calculate();
+}
+
+function calculate() {
+  const marks = SUBJECTS.map((_, i) => {
+    const raw = $("m" + i).value.trim();
+    return raw === "" ? null : Number(raw);
+  });
+
+  let invalid = false;
+
+  marks.forEach((value, i) => {
+    const bad =
+      value !== null &&
+      (!Number.isFinite(value) || value < 0 || value > 100);
+
+    $("m" + i).classList.toggle("bad", bad);
+
+    if (bad) invalid = true;
+  });
+
+  $("err").hidden = !invalid;
+
+  $("err").textContent =
+    "Marks must be valid numbers between 0 and 100. Please correct the highlighted fields.";
+
+  SUBJECTS.forEach((_, i) => {
+    $("r" + i).classList.remove("in");
+    $("s" + i).textContent = "";
+  });
+
+  if (invalid) {
+    $("best5").textContent = "–";
+    $("all").textContent = "–";
+    $("top").textContent = "–";
+    $("b5t").textContent = "Correct invalid marks";
+    $("allt").textContent = "";
+    $("topn").textContent = "";
+    return;
+  }
+
+  const entered = marks
+    .map((value, i) => ({ value, i }))
+    .filter(item => item.value !== null);
+
+  if (!entered.length) {
+    $("best5").textContent = "–";
+    $("all").textContent = "–";
+    $("top").textContent = "–";
+    $("b5t").textContent = "Enter your marks below";
+    $("allt").textContent = "";
+    $("topn").textContent = "";
+    return;
+  }
+
+  const total = entered.reduce(
+    (sum, item) => sum + item.value,
+    0
+  );
+
+  $("all").textContent =
+    (total / entered.length).toFixed(2) + "%";
+
+  $("allt").textContent =
+    `${total} out of ${entered.length * 100}` +
+    (entered.length < 6 ? ` · ${entered.length} entered` : "");
+
+  const highest = entered.reduce(
+    (a, b) => b.value > a.value ? b : a
+  );
+
+  $("top").textContent = highest.value;
+  $("topn").textContent = subjectName(highest.i);
+
+  const english = entered.find(item => item.i === 0);
+
+  const others = entered
+    .filter(item => item.i !== 0)
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 4);
+
+  if (english && others.length === 4) {
+    const selected = [english, ...others];
+
+    const bestTotal = selected.reduce(
+      (sum, item) => sum + item.value,
+      0
+    );
+
+    $("best5").textContent =
+      (bestTotal / 5).toFixed(2) + "%";
+
+    $("b5t").textContent =
+      `${bestTotal} out of 500`;
+
+    selected.forEach(item => {
+      $("r" + item.i).classList.add("in");
+      $("s" + item.i).textContent = "✓";
+    });
+
+  } else {
+    $("best5").textContent = "–";
+
+    $("b5t").textContent = english
+      ? "Enter marks in 4 more subjects"
+      : "Enter your English marks";
+  }
+}
+
+sheet.addEventListener("input", calculate);
+
+$("clear").addEventListener("click", () => {
+  SUBJECTS.forEach((_, i) => {
+    $("m" + i).value = "";
+  });
+
+  calculate();
+  $("m0").focus();
+});
+
+$("sample").addEventListener("click", () => {
+  fill(SAMPLE);
+});
+
 fill(SAMPLE);
+
 </script>
 
 </body>
 </html>
+
