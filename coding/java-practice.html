@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn Java programming with lessons, examples, quizzes and practice questions.">
+<title>Java Practice | Mir Tawhid Ali</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{
+  --bg:#0b1120;--panel:#151f32;--panel2:#1b2940;
+  --text:#e8eefc;--muted:#94a3b8;--line:#293750;
+  --blue:#6385ff;--cyan:#48d8e8;--green:#42d69b;
+  --red:#ff7b83;--yellow:#f6c66b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+.topbar{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#101a2b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-size:17px;font-weight:800}
+.brand span{color:var(--cyan)}
+a{color:inherit;text-decoration:none}
+.back{font-size:13px;color:var(--muted)}
+.back:hover{color:var(--cyan)}
+.container{max-width:1200px;margin:auto;padding:35px 5% 70px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,45px);margin:12px 0}
+.intro{color:var(--muted);font-size:14px;line-height:1.8;max-width:740px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat strong{font-size:25px;display:block;color:var(--cyan)}
+.stat span{font-size:11px;color:var(--muted)}
+.section-title{font-size:20px;margin:36px 0 15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 15px;border-radius:8px;font-size:12px;font-weight:700}
+.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}
+.lesson h3{font-size:15px;margin:0 0 8px}
+.lesson p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 14px}
+.tag{display:inline-block;background:#263957;color:var(--cyan);padding:5px 8px;border-radius:5px;font-size:10px;font-weight:700;margin-bottom:12px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:10px 14px;font-size:11px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.codebox{position:relative;background:#080f1c;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:15px 0}
+.codehead{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;background:var(--panel2);font-size:10px;color:var(--muted)}
+pre{margin:0;padding:18px;overflow-x:auto;color:#b9d4ff;font:12px/1.8 "JetBrains Mono",monospace;white-space:pre}
+.example{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:12px;margin-top:15px}
+.example h3{font-size:14px;margin-top:0}
+.example p{font-size:12px;line-height:1.8;color:var(--muted)}
+.quiz-card{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:13px;margin-top:15px}
+.question{font-size:15px;font-weight:700;line-height:1.6;margin-bottom:18px}
+.options{display:grid;gap:9px}
+.option{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:8px;text-align:left;font-size:12px;cursor:pointer}
+.option:hover{border-color:var(--cyan)}
+.option.correct{border-color:var(--green);background:#17382f}
+.option.wrong{border-color:var(--red);background:#3a2029}
+.feedback{font-size:12px;color:var(--muted);line-height:1.7;margin-top:14px;min-height:20px}
+.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.progress{height:6px;background:var(--panel2);border-radius:10px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;width:0;background:var(--green);transition:.3s}
+.practice-list{display:grid;gap:10px}
+.practice-item{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.practice-item input{accent-color:var(--green);margin-top:3px}
+.practice-item label{font-size:12px;line-height:1.7;cursor:pointer}
+.practice-item small{display:block;color:var(--muted);margin-top:4px}
+.note{padding:16px;background:#182a3b;border-left:3px solid var(--cyan);border-radius:7px;color:var(--muted);font-size:12px;line-height:1.8;margin-top:20px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+.hidden{display:none}
+@media(max-width:700px){.lesson-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MIR <span>TAWHID</span> ALI</div>
+  <a class="back" href="index.html">← Back to Coding Zone</a>
+</header>
+
+<main class="container">
+  <div class="eyebrow">Coding Zone / Java Academy</div>
+  <h1>Java Practice<span style="color:var(--cyan)">.</span></h1>
+  <p class="intro">Learn Java step by step. Explore programming concepts, understand example programs, test your knowledge and practise solving problems. Designed for beginners and school-level programmers.</p>
+
+  <div class="stats">
+    <div class="stat"><strong id="lessonCount">8</strong><span>Learning topics</span></div>
+    <div class="stat"><strong id="quizScore">0</strong><span>Quiz points</span></div>
+    <div class="stat"><strong id="completedCount">0</strong><span>Tasks completed</span></div>
+  </div>
+
+  <h2 class="section-title">01 / Learning topics</h2>
+  <div class="tabs" id="lessonTabs">
+    <button class="tab active" data-topic="basics">Basics</button>
+    <button class="tab" data-topic="conditions">Conditions</button>
+    <button class="tab" data-topic="loops">Loops</button>
+    <button class="tab" data-topic="numbers">Number programs</button>
+    <button class="tab" data-topic="arrays">Arrays</button>
+    <button class="tab" data-topic="strings">Strings</button>
+  </div>
+  <div class="lesson-grid" id="lessonGrid"></div>
+
+  <h2 class="section-title">02 / Understand a Java program</h2>
+  <div class="example">
+    <span class="tag">BEGINNER EXAMPLE</span>
+    <h3>Adding two numbers</h3>
+    <p>This program accepts two numbers from the user and displays their sum.</p>
+    <div class="codebox">
+      <div class="codehead"><span>Sum.java</span><button class="btn" id="copyExample">Copy code</button></div>
+      <pre id="exampleCode">import java.util.Scanner;
+
+class Sum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter first number: ");
+        int a = sc.nextInt();
+
+        System.out.print("Enter second number: ");
+        int b = sc.nextInt();
+
+        int sum = a + b;
+
+        System.out.println("Sum = " + sum);
+    }
+}</pre>
+    </div>
+    <p><strong style="color:var(--cyan)">How it works:</strong></p>
+    <p>1. Scanner accepts input from the keyboard.</p>
+    <p>2. The variables <code>a</code> and <code>b</code> store the entered numbers.</p>
+    <p>3. The addition operator calculates their sum.</p>
+    <p>4. System.out.println displays the result.</p>
+  </div>
+
+  <h2 class="section-title">03 / Java knowledge quiz</h2>
+  <p class="intro">Answer the questions and test your understanding. Each correct answer earns 10 points.</p>
+  <div class="quiz-card">
+    <div style="display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)">
+      <span id="questionNumber">Question 1 of 8</span>
+      <span id="currentScore">Score: 0</span>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="quiz-footer">
+      <button class="btn" id="restartQuiz">Restart quiz</button>
+      <button class="btn primary" id="nextQuestion" disabled>Next question →</button>
+    </div>
+  </div>
+
+  <h2 class="section-title">04 / Programming challenges</h2>
+  <p class="intro">Complete these exercises in BlueJ or your preferred Java editor. Mark each task as completed when you have solved it.</p>
+  <div class="practice-list" id="practiceList"></div>
+
+  <div class="note">
+    <strong style="color:var(--cyan)">Important:</strong> This learning page provides lessons, sample programs and quizzes. GitHub Pages cannot compile Java programs on its own. To execute Java code, use BlueJ or a Java development environment installed on your computer.
+  </div>
+</main>
+
+<footer>© <span id="year"></span> Mir Tawhid Ali · Java Academy</footer>
+
+<script>
+const lessons = {
+  basics: [
+    ["Introduction to Java","Understand Java, its purpose, class structure and the main method.","Beginner"],
+    ["Variables and data types","Learn int, double, char, boolean and String with examples.","Beginner"],
+    ["Input and output","Use Scanner, System.out.print and System.out.println.","Beginner"],
+    ["Operators","Explore arithmetic, relational, logical and assignment operators.","Beginner"]
+  ],
+  conditions: [
+    ["if statement","Execute a block of code when a condition is true.","Beginner"],
+    ["if-else statement","Choose between two possible paths in a program.","Beginner"],
+    ["Nested if","Place one conditional statement inside another.","Intermediate"],
+    ["switch statement","Select an action based on a matching case.","Intermediate"]
+  ],
+  loops: [
+    ["for loop","Repeat instructions a known number of times.","Beginner"],
+    ["while loop","Repeat instructions while a condition remains true.","Beginner"],
+    ["do-while loop","Execute a loop body at least once.","Beginner"],
+    ["Nested loops","Use loops inside other loops for patterns and tables.","Intermediate"]
+  ],
+  numbers: [
+    ["Prime number","Check whether a number has exactly two positive factors.","Beginner"],
+    ["Palindrome number","Check whether a number reads the same backwards.","Beginner"],
+    ["Armstrong number","Check whether the sum of powered digits equals the original number.","Intermediate"],
+    ["Perfect number","Check whether the sum of proper divisors equals the number.","Intermediate"]
+  ],
+  arrays: [
+    ["Array basics","Store multiple values of the same data type.","Beginner"],
+    ["Array traversal","Access array elements using loops.","Beginner"],
+    ["Linear search","Find a value by checking elements one by one.","Intermediate"],
+    ["Bubble sort","Arrange array elements by repeatedly comparing neighbours.","Intermediate"]
+  ],
+  strings: [
+    ["String basics","Understand String objects and common methods.","Beginner"],
+    ["length() and charAt()","Find string length and access individual characters.","Beginner"],
+    ["equals() and compareTo()","Compare strings correctly in Java.","Intermediate"],
+    ["String palindrome","Check whether a word reads the same backwards.","Intermediate"]
+  ]
+};
+
+const examples = {
+  basics: [
+    'class Hello {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n    }\n}',
+    'int age = 15;\ndouble price = 99.5;\nchar grade = \'A\';\nboolean passed = true;\nString name = "Tawhid";',
+    'import java.util.Scanner;\n\nScanner sc = new Scanner(System.in);\nint number = sc.nextInt();\nSystem.out.println(number);',
+    'int a = 10, b = 3;\nSystem.out.println(a + b);\nSystem.out.println(a % b);'
+  ],
+  conditions: [
+    'if (number > 0) {\n    System.out.println("Positive");\n}',
+    'if (number % 2 == 0) {\n    System.out.println("Even");\n} else {\n    System.out.println("Odd");\n}',
+    'if (number > 0) {\n    if (number % 2 == 0) {\n        System.out.println("Positive even");\n    }\n}',
+    'switch (day) {\n    case 1:\n        System.out.println("Monday");\n        break;\n    default:\n        System.out.println("Other day");\n}'
+  ],
+  loops: [
+    'for (int i = 1; i <= 5; i++) {\n    System.out.println(i);\n}',
+    'int i = 1;\nwhile (i <= 5) {\n    System.out.println(i);\n    i++;\n}',
+    'int i = 1;\ndo {\n    System.out.println(i);\n    i++;\n} while (i <= 5);',
+    'for (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        System.out.print("* ");\n    }\n    System.out.println();\n}'
+  ],
+  numbers: [
+    'int count = 0;\nfor (int i = 1; i <= n; i++) {\n    if (n % i == 0) count++;\n}\nSystem.out.println(count == 2 ? "Prime" : "Not prime");',
+    'int n = 121, rev = 0, temp = n;\nwhile (temp > 0) {\n    rev = rev * 10 + temp % 10;\n    temp /= 10;\n}\nSystem.out.println(n == rev);',
+    'int n = 153, temp = n, sum = 0;\nwhile (temp > 0) {\n    int d = temp % 10;\n    sum += d * d * d;\n    temp /= 10;\n}\nSystem.out.println(n == sum);',
+    'int n = 28, sum = 0;\nfor (int i = 1; i < n; i++) {\n    if (n % i == 0) sum += i;\n}\nSystem.out.println(sum == n);'
+  ],
+  arrays: [
+    'int[] marks = {80, 90, 75, 88};\nSystem.out.println(marks[0]);',
+    'int[] a = {10, 20, 30};\nfor (int i = 0; i < a.length; i++) {\n    System.out.println(a[i]);\n}',
+    'int[] a = {4, 8, 2, 9};\nint key = 2;\nfor (int i = 0; i < a.length; i++) {\n    if (a[i] == key) {\n        System.out.println("Found at " + i);\n    }\n}',
+    'int[] a = {5, 2, 4, 1};\nfor (int i = 0; i < a.length - 1; i++) {\n    for (int j = 0; j < a.length - 1 - i; j++) {\n        if (a[j] > a[j + 1]) {\n            int t = a[j];\n            a[j] = a[j + 1];\n            a[j + 1] = t;\n        }\n    }\n}'
+  ],
+  strings: [
+    'String name = "Java";\nSystem.out.println(name);',
+    'String word = "Computer";\nSystem.out.println(word.length());\nSystem.out.println(word.charAt(0));',
+    'String a = "Java";\nString b = "Java";\nSystem.out.println(a.equals(b));',
+    'String word = "level";\nString rev = "";\nfor (int i = word.length() - 1; i >= 0; i--) {\n    rev += word.charAt(i);\n}\nSystem.out.println(word.equals(rev));'
+  ]
+};
+
+const lessonGrid = document.getElementById("lessonGrid");
+let activeTopic = "basics";
+
+function showLessons(topic) {
+  activeTopic = topic;
+  lessonGrid.innerHTML = "";
+  lessons[topic].forEach((lesson, index) => {
+    const card = document.createElement("article");
+    card.className = "lesson";
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = lesson[2];
+    const title = document.createElement("h3");
+    title.textContent = lesson[0];
+    const description = document.createElement("p");
+    description.textContent = lesson[1];
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "View example →";
+    button.addEventListener("click", () => showExample(topic, index));
+    card.append(tag, title, description, button);
+    lessonGrid.appendChild(card);
+  });
+}
+
+function showExample(topic, index) {
+  document.querySelector(".example").scrollIntoView({behavior:"smooth"});
+  document.querySelector(".example h3").textContent = lessons[topic][index][0];
+  document.querySelector(".example p").textContent = lessons[topic][index][1];
+  document.getElementById("exampleCode").textContent = examples[topic][index];
+}
+
+document.getElementById("lessonTabs").addEventListener("click", event => {
+  const button = event.target.closest("[data-topic]");
+  if (!button) return;
+  document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+  button.classList.add("active");
+  showLessons(button.dataset.topic);
+});
+
+const questions = [
+  {q:"Which method is the entry point of a standard Java application?",o:["start()","main()","run()","execute()"],a:1,e:"The main() method is the standard entry point of a Java application."},
+  {q:"Which keyword is used to create an object?",o:["class","this","new","static"],a:2,e:"The new keyword creates an object."},
+  {q:"Which data type stores whole numbers?",o:["double","int","char","boolean"],a:1,e:"The int data type stores integer values."},
+  {q:"What is the result of 17 % 5?",o:["2","3","5","0"],a:0,e:"The modulus operator % returns the remainder. 17 divided by 5 leaves 2."},
+  {q:"Which loop executes its body at least once?",o:["for","while","do-while","enhanced for"],a:2,e:"A do-while loop checks its condition after executing the body."},
+  {q:"Which method compares String contents?",o:["==","equals()","compare()","same()"],a:1,e:"equals() compares the contents of String objects."},
+  {q:"What is the first valid array index in Java?",o:["1","-1","0","Depends on size"],a:2,e:"Java arrays use zero-based indexing."},
+  {q:"Which statement exits a loop immediately?",o:["skip","stop","break","next"],a:2,e:"The break statement exits the nearest enclosing loop or switch."}
+];
+
+let qIndex = 0, score = 0, answered = false;
+const questionText = document.getElementById("questionText");
+const optionsBox = document.getElementById("options");
+const feedback = document.getElementById("feedback");
+const nextButton = document.getElementById("nextQuestion");
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[qIndex];
+  document.getElementById("questionNumber").textContent = `Question ${qIndex+1} of ${questions.length}`;
+  document.getElementById("currentScore").textContent = `Score: ${score}`;
+  document.getElementById("progressBar").style.width = `${qIndex/questions.length*100}%`;
+  questionText.textContent = q.q;
+  feedback.textContent = "";
+  nextButton.disabled = true;
+  nextButton.textContent = qIndex === questions.length - 1 ? "See results →" : "Next question →";
+  optionsBox.innerHTML = "";
+  q.o.forEach((option,index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = `${String.fromCharCode(65+index)}. ${option}`;
+    button.addEventListener("click", () => selectAnswer(index,button));
+    optionsBox.appendChild(button);
+  });
+}
+
+function selectAnswer(index, selected) {
+  if (answered) return;
+  answered = true;
+  const q = questions[qIndex];
+  const buttons = [...optionsBox.children];
+  buttons.forEach((button,i) => {
+    button.disabled = true;
+    if (i === q.a) button.classList.add("correct");
+  });
+  if (index === q.a) {
+    score += 10;
+    feedback.textContent = "Correct! " + q.e;
+  } else {
+    selected.classList.add("wrong");
+    feedback.textContent = "Not quite. " + q.e;
+  }
+  document.getElementById("quizScore").textContent = score;
+  document.getElementById("currentScore").textContent = `Score: ${score}`;
+  nextButton.disabled = false;
+  document.getElementById("progressBar").style.width = `${(qIndex+1)/questions.length*100}%`;
+}
+
+nextButton.addEventListener("click", () => {
+  if (!answered) return;
+  if (qIndex < questions.length - 1) {
+    qIndex++;
+    renderQuestion();
+  } else {
+    questionText.textContent = `Quiz complete! You scored ${score} out of ${questions.length*10}.`;
+    optionsBox.innerHTML = "";
+    feedback.textContent = score >= 60 ? "Great work. Keep practising!" : "Good attempt. Review the lessons and try again!";
+    nextButton.disabled = true;
+    nextButton.textContent = "Completed";
+    document.getElementById("progressBar").style.width = "100%";
+  }
+});
+
+document.getElementById("restartQuiz").addEventListener("click", () => {
+  qIndex = 0;
+  score = 0;
+  document.getElementById("quizScore").textContent = "0";
+  renderQuestion();
+});
+
+const tasks = [
+  ["Print your name","Write a Java program that displays your name."],
+  ["Even or odd","Accept an integer and check whether it is even or odd."],
+  ["Largest of three","Input three numbers and display the largest."],
+  ["Multiplication table","Display the multiplication table of a given number."],
+  ["Factorial","Calculate the factorial of a positive integer."],
+  ["Reverse a number","Reverse the digits of an integer."],
+  ["Palindrome number","Check whether an integer is a palindrome."],
+  ["Armstrong number","Check whether a number is an Armstrong number."],
+  ["Prime numbers","Display all prime numbers between 1 and 100."],
+  ["Array sorting","Sort an array in ascending order."]
+];
+
+const taskList = document.getElementById("practiceList");
+let completed = JSON.parse(localStorage.getItem("javaPracticeCompleted") || "[]");
+
+function renderTasks() {
+  taskList.innerHTML = "";
+  tasks.forEach((task,index) => {
+    const item = document.createElement("div");
+    item.className = "practice-item";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = completed.includes(index);
+    checkbox.id = "task" + index;
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) completed.push(index);
+      else completed = completed.filter(n => n !== index);
+      localStorage.setItem("javaPracticeCompleted",JSON.stringify(completed));
+      document.getElementById("completedCount").textContent = completed.length;
+    });
+    const label = document.createElement("label");
+    label.htmlFor = checkbox.id;
+    label.textContent = task[0];
+    const small = document.createElement("small");
+    small.textContent = task[1];
+    label.appendChild(small);
+    item.append(checkbox,label);
+    taskList.appendChild(item);
+  });
+  document.getElementById("completedCount").textContent = completed.length;
+}
+
+document.getElementById("copyExample").addEventListener("click", async () => {
+  const button = document.getElementById("copyExample");
+  try {
+    await navigator.clipboard.writeText(document.getElementById("exampleCode").textContent);
+    button.textContent = "Copied!";
+  } catch {
+    button.textContent = "Select code to copy";
+  }
+  setTimeout(() => button.textContent = "Copy code",1600);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+showLessons("basics");
+renderQuestion();
+renderTasks();
+</script>
+</body>
+</html>
