@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive sorting and searching algorithm visualizer by Mir Tawhid Ali.">
+<title>Algorithms Visualizer | Mir Tawhid Ali</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+--bg:#0b1120;--panel:#151f32;--panel2:#1b2940;
+--text:#e8eefc;--muted:#94a3b8;--line:#293750;
+--blue:#6385ff;--cyan:#48d8e8;--green:#42d69b;
+--red:#ff7b83;--yellow:#f6c66b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+.topbar{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#101a2b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:17px}.brand span{color:var(--cyan)}
+.back{font-size:13px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--cyan)}
+.container{max-width:1250px;margin:auto;padding:35px 5% 70px}
+.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,44px);margin:12px 0}
+.intro{font-size:14px;line-height:1.8;color:var(--muted);max-width:760px}
+.section-title{font-size:18px;margin:30px 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panel-head{padding:15px 18px;background:var(--panel2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel-head strong{font-size:12px}
+.panel-head span{font-size:10px;color:var(--muted)}
+.controls{padding:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=number]{background:#0e1829;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font:12px Inter;outline:none}
+select:focus,input:focus{border-color:var(--blue)}
+.btn{padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-size:11px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.green{background:var(--green);border-color:var(--green);color:#071b17}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.speed-control{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:11px;color:var(--muted)}
+input[type=range]{accent-color:var(--cyan);width:110px}
+.visual-area{padding:25px 18px 20px}
+.bars{height:300px;display:flex;align-items:flex-end;justify-content:center;gap:5px;border-bottom:1px solid var(--line);padding:0 5px;overflow:hidden}
+.bar{flex:1;max-width:55px;min-width:5px;background:var(--blue);border-radius:5px 5px 0 0;position:relative;transition:height .18s,background .18s;display:flex;justify-content:center}
+.bar span{position:absolute;top:-20px;font:10px "JetBrains Mono",monospace;color:var(--muted)}
+.bar.compare{background:var(--yellow)}
+.bar.swap{background:var(--red)}
+.bar.pivot{background:#b58aff}
+.bar.sorted{background:var(--green)}
+.bar.found{background:var(--green)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.legend-item{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10px}
+.legend-dot{height:9px;width:9px;border-radius:3px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px 18px}
+.metric{padding:14px;background:#101a2b;border:1px solid var(--line);border-radius:9px}
+.metric strong{font-size:21px;color:var(--cyan);display:block}
+.metric span{font-size:10px;color:var(--muted)}
+.status{padding:13px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7;min-height:43px}
+.algorithm-info{padding:20px}
+.algorithm-info h3{font-size:15px;margin:0 0 8px}
+.algorithm-info p{font-size:12px;line-height:1.8;color:var(--muted)}
+.complexity{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.complexity span{font:11px "JetBrains Mono",monospace;background:#101a2b;padding:8px 10px;border:1px solid var(--line);border-radius:7px;color:var(--cyan)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.info-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px}
+.info-card h3{font-size:13px;margin:0 0 8px}
+.info-card p{font-size:11px;line-height:1.7;color:var(--muted)}
+.note{padding:16px;background:#182a3b;border-left:3px solid var(--cyan);border-radius:8px;color:var(--muted);font-size:11px;line-height:1.8;margin-top:20px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(max-width:700px){
+.metrics{grid-template-columns:repeat(2,1fr)}
+.info-grid{grid-template-columns:1fr}
+.bars{height:230px;gap:3px}
+.speed-control{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="brand">MIR <span>TAWHID</span> ALI</div>
+<a class="back" href="index.html">← Back to Coding Zone</a>
+</header>
+
+<main class="container">
+<div class="eyebrow">Developer Toolkit / Computer Science</div>
+<h1>Algorithms Visualizer<span style="color:var(--cyan)">.</span></h1>
+<p class="intro">Explore how sorting and searching algorithms work. Generate an array, select an algorithm and watch every comparison and operation through an interactive visualization.</p>
+
+<h2 class="section-title">01 / Visualization workspace</h2>
+<section class="panel">
+<div class="panel-head">
+<strong>ALGORITHM LAB</strong>
+<span id="algorithmType">BUBBLE SORT</span>
+</div>
+
+<div class="controls">
+<select id="algorithm">
+<optgroup label="Sorting algorithms">
+<option value="bubble">Bubble Sort</option>
+<option value="selection">Selection Sort</option>
+<option value="insertion">Insertion Sort</option>
+</optgroup>
+<optgroup label="Searching algorithms">
+<option value="linear">Linear Search</option>
+<option value="binary">Binary Search</option>
+</optgroup>
+</select>
+
+<button class="btn" id="generate">↻ New Array</button>
+<button class="btn primary" id="start">▶ Start</button>
+<button class="btn" id="step">Step →</button>
+<button class="btn" id="reset">Reset</button>
+
+<div class="speed-control">
+<label for="speed">Speed</label>
+<input id="speed" type="range" min="1" max="10" value="5">
+<span id="speedValue">5</span>
+</div>
+</div>
+
+<div class="visual-area">
+<div class="bars" id="bars" aria-label="Algorithm visualization"></div>
+<div class="legend">
+<div class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Unsorted</div>
+<div class="legend-item"><span class="legend-dot" style="background:var(--yellow)"></span>Comparing</div>
+<div class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>Swapping</div>
+<div class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Sorted / Found</div>
+<div class="legend-item"><span class="legend-dot" style="background:#b58aff"></span>Current item</div>
+</div>
+</div>
+
+<div class="metrics">
+<div class="metric"><strong id="comparisons">0</strong><span>Comparisons</span></div>
+<div class="metric"><strong id="operations">0</strong><span>Operations</span></div>
+<div class="metric"><strong id="arraySize">20</strong><span>Array size</span></div>
+<div class="metric"><strong id="elapsed">0</strong><span>Steps completed</span></div>
+</div>
+<div class="status" id="status" aria-live="polite">Ready. Select an algorithm and press Start or Step.</div>
+</section>
+
+<h2 class="section-title">02 / Algorithm information</h2>
+<section class="panel algorithm-info">
+<h3 id="infoTitle">Bubble Sort</h3>
+<p id="infoDescription">Bubble Sort repeatedly compares neighbouring elements and swaps them if they are in the wrong order. The largest unsorted element moves towards the end in each pass.</p>
+<div class="complexity">
+<span id="timeComplexity">Time: O(n²)</span>
+<span id="spaceComplexity">Space: O(1)</span>
+</div>
+</section>
+
+<h2 class="section-title">03 / Understand the algorithms</h2>
+<div class="info-grid">
+<article class="info-card">
+<h3>Bubble Sort</h3>
+<p>Compares adjacent elements and swaps them until the array is sorted. Easy to understand, but inefficient for large arrays.</p>
+</article>
+<article class="info-card">
+<h3>Selection Sort</h3>
+<p>Finds the smallest element in the unsorted section and places it at the next correct position.</p>
+</article>
+<article class="info-card">
+<h3>Insertion Sort</h3>
+<p>Builds a sorted section one element at a time by inserting each new element into its correct position.</p>
+</article>
+<article class="info-card">
+<h3>Linear Search</h3>
+<p>Checks elements one by one until the target is found or the array ends.</p>
+</article>
+<article class="info-card">
+<h3>Binary Search</h3>
+<p>Repeatedly divides a sorted array in half to locate a target efficiently.</p>
+</article>
+<article class="info-card">
+<h3>Why algorithms matter</h3>
+<p>Algorithms help solve problems efficiently. Choosing a suitable approach can reduce the time and memory required.</p>
+</article>
+</div>
+
+<div class="note">
+<strong style="color:var(--cyan)">Learning tip:</strong> Try the same array with different sorting algorithms. Compare their number of comparisons and operations. Binary Search requires a sorted array, so the visualizer sorts the array before searching.
+</div>
+</main>
+
+<footer>© <span id="year"></span> Mir Tawhid Ali · Algorithms Visualizer</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let original = [];
+let array = [];
+let steps = [];
+let position = 0;
+let comparisons = 0;
+let operations = 0;
+let timer = null;
+let running = false;
+let target = 0;
+let currentHighlights = {};
+let finished = false;
+
+const info = {
+bubble:{
+title:"Bubble Sort",
+description:"Bubble Sort repeatedly compares adjacent values and swaps them when they are in the wrong order. After each pass, the largest remaining value reaches its final position.",
+time:"O(n²)",space:"O(1)"
+},
+selection:{
+title:"Selection Sort",
+description:"Selection Sort searches the unsorted section for its smallest value and swaps it into the next sorted position.",
+time:"O(n²)",space:"O(1)"
+},
+insertion:{
+title:"Insertion Sort",
+description:"Insertion Sort takes one value at a time and inserts it into the correct position in the already sorted section.",
+time:"O(n²)",space:"O(1)"
+},
+linear:{
+title:"Linear Search",
+description:"Linear Search checks every element in order until it finds the target. It works with sorted and unsorted arrays.",
+time:"O(n)",space:"O(1)"
+},
+binary:{
+title:"Binary Search",
+description:"Binary Search checks the middle element and eliminates half the remaining search area. The array must be sorted.",
+time:"O(log n)",space:"O(1)"
+}
+};
+
+function randomArray(){
+  return Array.from({length:20},()=>Math.floor(Math.random()*90)+10);
+}
+
+function setStatus(message){
+  $("status").textContent=message;
+}
+
+function updateMetrics(){
+  $("comparisons").textContent=comparisons;
+  $("operations").textContent=operations;
+  $("arraySize").textContent=array.length;
+  $("elapsed").textContent=position;
+}
+
+function renderBars(highlights={}){
+  const container=$("bars");
+  container.innerHTML="";
+  const max=Math.max(...array,1);
+
+  array.forEach((value,index)=>{
+    const bar=document.createElement("div");
+    bar.className="bar";
+    bar.style.height=(value/max*88+4)+"%";
+
+    if(highlights.sorted?.includes(index)) bar.classList.add("sorted");
+    if(highlights.compare?.includes(index)) bar.classList.add("compare");
+    if(highlights.swap?.includes(index)) bar.classList.add("swap");
+    if(highlights.pivot===index) bar.classList.add("pivot");
+    if(highlights.found===index) bar.classList.add("found");
+
+    const label=document.createElement("span");
+    label.textContent=value;
+    bar.appendChild(label);
+    container.appendChild(bar);
+  });
+}
+
+function makeStep(type,indices,message,extra={}){
+  steps.push({
+    array:[...array],
+    type,
+    indices,
+    message,
+    comparisons,
+    operations,
+    ...extra
+  });
+}
+
+function buildSortingSteps(kind){
+  steps=[];
+  comparisons=0;
+  operations=0;
+  const a=[...original];
+  const n=a.length;
+
+  if(kind==="bubble"){
+    for(let i=0;i<n-1;i++){
+      let swapped=false;
+      for(let j=0;j<n-1-i;j++){
+        comparisons++;
+        makeStep("compare",[j,j+1],`Comparing ${a[j]} and ${a[j+1]}.`);
+        if(a[j]>a[j+1]){
+          [a[j],a[j+1]]=[a[j+1],a[j]];
+          operations++;
+          swapped=true;
+          makeStep("swap",[j,j+1],`Swapped ${a[j+1]} and ${a[j]}.`);
+        }
+      }
+      makeStep("pass",[],`Pass ${i+1} completed.`,{sorted:Array.from({length:i+1},(_,k)=>n-1-k)});
+      if(!swapped) break;
+    }
+  }
+
+  if(kind==="selection"){
+    for(let i=0;i<n-1;i++){
+      let min=i;
+      makeStep("pivot",[i],`Searching for the smallest value from position ${i+1}.`);
+      for(let j=i+1;j<n;j++){
+        comparisons++;
+        makeStep("compare",[min,j],`Comparing ${a[min]} and ${a[j]}.`);
+        if(a[j]<a[min]) min=j;
+      }
+      if(min!==i){
+        [a[i],a[min]]=[a[min],a[i]];
+        operations++;
+        makeStep("swap",[i,min],`Placed ${a[i]} into sorted position ${i+1}.`);
+      }
+      makeStep("pass",[],`Position ${i+1} is now sorted.`,{sorted:Array.from({length:i+1},(_,k)=>k)});
+    }
+  }
+
+  if(kind==="insertion"){
+    for(let i=1;i<n;i++){
+      const key=a[i];
+      let j=i-1;
+      makeStep("pivot",[i],`Taking ${key} to insert into the sorted section.`);
+      while(j>=0){
+        comparisons++;
+        makeStep("compare",[j,j+1],`Comparing ${a[j]} with ${key}.`);
+        if(a[j]>key){
+          a[j+1]=a[j];
+          operations++;
+          makeStep("move",[j,j+1],`Moving ${a[j]} one position to the right.`);
+          j--;
+        }else break;
+      }
+      a[j+1]=key;
+      operations++;
+      makeStep("insert",[j+1],`Inserted ${key} at position ${j+2}.`);
+      makeStep("pass",[],`Pass ${i} completed.`,{sorted:Array.from({length:i+1},(_,k)=>k)});
+    }
+  }
+
+  array=a;
+  makeStep("done",[],`${info[kind].title} completed successfully.`,{sorted:Array.from({length:n},(_,k)=>k)});
+}
+
+function buildSearchSteps(kind){
+  steps=[];
+  comparisons=0;
+  operations=0;
+  const a=[...original];
+  if(kind==="binary") a.sort((x,y)=>x-y);
+  array=a;
+
+  const targetInput=prompt("Enter a number to search for (10–99):",String(a[Math.floor(a.length/2)]));
+  if(targetInput===null) return false;
+  target=Number(targetInput);
+  if(!Number.isInteger(target)){
+    setStatus("Please enter a valid whole number.");
+    return false;
+  }
+
+  if(kind==="linear"){
+    let found=false;
+    for(let i=0;i<a.length;i++){
+      comparisons++;
+      makeStep("compare",[i],`Checking position ${i+1}: ${a[i]} against ${target}.`);
+      if(a[i]===target){
+        found=true;
+        makeStep("found",[i],`Target ${target} found at index ${i}.`,{found:i});
+        break;
+      }
+    }
+    if(!found) makeStep("notfound",[] ,`Target ${target} was not found.`);
+  }
+
+  if(kind==="binary"){
+    let left=0,right=a.length-1,found=false;
+    while(left<=right){
+      const mid=Math.floor((left+right)/2);
+      comparisons++;
+      makeStep("compare",[mid],`Checking middle value ${a[mid]} at index ${mid}.`);
+      if(a[mid]===target){
+        found=true;
+        makeStep("found",[mid],`Target ${target} found at index ${mid}.`,{found:mid});
+        break;
+      }else if(a[mid]<target){
+        left=mid+1;
+        makeStep("range",[],`Target is larger. Search the right half.`);
+      }else{
+        right=mid-1;
+        makeStep("range",[],`Target is smaller. Search the left half.`);
+      }
+    }
+    if(!found) makeStep("notfound",[],`Target ${target} was not found.`);
+  }
+  operations=0;
+  makeStep("done",[],`${info[kind].title} finished.`);
+  return true;
+}
+
+function displayStep(step){
+  array=[...step.array];
+  comparisons=step.comparisons;
+  operations=step.operations;
+  const highlights={};
+  if(step.type==="compare") highlights.compare=step.indices;
+  if(step.type==="swap"||step.type==="move") highlights.swap=step.indices;
+  if(step.type==="pivot") highlights.pivot=step.indices[0];
+  if(step.type==="found") highlights.found=step.found;
+  if(step.sorted) highlights.sorted=step.sorted;
+  if(step.type==="done"&&step.sorted) highlights.sorted=step.sorted;
+  renderBars(highlights);
+  updateMetrics();
+  setStatus(step.message);
+}
+
+function stopTimer(){
+  if(timer!==null){
+    clearInterval(timer);
+    timer=null;
+  }
+  running=false;
+  $("start").textContent="▶ Start";
+}
+
+function nextStep(){
+  if(position>=steps.length){
+    stopTimer();
+    finished=true;
+    return;
+  }
+  displayStep(steps[position]);
+  position++;
+  if(position>=steps.length){
+    stopTimer();
+    finished=true;
+  }
+}
+
+function start(){
+  if(running){
+    stopTimer();
+    setStatus("Animation paused.");
+    return;
+  }
+  if(position>=steps.length){
+    setStatus("Already completed. Press Reset or generate a new array.");
+    return;
+  }
+  running=true;
+  $("start").textContent="Ⅱ Pause";
+  const speed=Number($("speed").value);
+  const delay=1100-(speed*95);
+  timer=setInterval(nextStep,delay);
+}
+
+function reset(){
+  stopTimer();
+  position=0;
+  comparisons=0;
+  operations=0;
+  steps=[];
+  finished=false;
+  array=[...original];
+  renderBars();
+  updateMetrics();
+  setStatus("Reset complete. Press Start or Step.");
+}
+
+function prepare(){
+  stopTimer();
+  position=0;
+  comparisons=0;
+  operations=0;
+  finished=false;
+  const kind=$("algorithm").value;
+  $("algorithmType").textContent=info[kind].title.toUpperCase();
+  $("infoTitle").textContent=info[kind].title;
+  $("infoDescription").textContent=info[kind].description;
+  $("timeComplexity").textContent="Time: "+info[kind].time;
+  $("spaceComplexity").textContent="Space: "+info[kind].space;
+
+  array=[...original];
+  renderBars();
+  updateMetrics();
+
+  if(kind==="linear"||kind==="binary"){
+    if(!buildSearchSteps(kind)){
+      array=[...original];
+      renderBars();
+      return;
+    }
+  }else{
+    buildSortingSteps(kind);
+  }
+  position=0;
+  array=[...original];
+  if(kind==="binary") array=[...original].sort((a,b)=>a-b);
+  renderBars();
+  updateMetrics();
+  setStatus("Ready. Press Start to animate or Step to advance manually.");
+}
+
+$("start").addEventListener("click",start);
+$("step").addEventListener("click",()=>{
+  if(running) stopTimer();
+  if(position===0&&steps.length===0) prepare();
+  if(position<steps.length) nextStep();
+});
+$("reset").addEventListener("click",reset);
+$("generate").addEventListener("click",()=>{
+  original=randomArray();
+  prepare();
+});
+$("algorithm").addEventListener("change",prepare);
+$("speed").addEventListener("input",()=>{
+  $("speedValue").textContent=$("speed").value;
+  if(running){
+    stopTimer();
+    start();
+  }
+});
+
+$("year").textContent=new Date().getFullYear();
+$("speedValue").textContent=$("speed").value;
+original=randomArray();
+prepare();
+</script>
+</body>
+</html>
