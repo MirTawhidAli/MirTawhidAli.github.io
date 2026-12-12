@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding Challenges | Mir Tawhid Ali</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{--bg:#0b1120;--panel:#151f32;--panel2:#1b2940;--text:#e8eefc;--muted:#94a3b8;--line:#293750;--blue:#6385ff;--cyan:#48d8e8;--green:#42d69b;--red:#ff7b83;--yellow:#f6c66b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+.topbar{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#101a2b;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:17px}.brand span{color:var(--cyan)}
+.back{color:var(--muted);text-decoration:none;font-size:13px}.back:hover{color:var(--cyan)}
+.container{max-width:1250px;margin:auto;padding:35px 5% 70px}
+.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,44px);margin:12px 0}
+.intro{color:var(--muted);font-size:14px;line-height:1.8;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:27px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat strong{display:block;font-size:26px;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.filter{padding:10px 15px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.filter.active{background:var(--blue);border-color:var(--blue);color:white}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.list-panel,.detail-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panel-head{padding:16px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12px;font-weight:800;display:flex;justify-content:space-between}
+.challenge-list{max-height:650px;overflow:auto}
+.challenge-item{width:100%;display:block;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px;color:var(--text);cursor:pointer}
+.challenge-item:hover,.challenge-item.active{background:#20314b}
+.challenge-item strong{font-size:12px;display:block;margin-bottom:8px}
+.challenge-meta{display:flex;align-items:center;gap:9px;font-size:10px;color:var(--muted)}
+.difficulty{font-weight:800}.easy{color:var(--green)}.medium{color:var(--yellow)}.hard{color:var(--red)}
+.done-label{margin-left:auto;color:var(--green)}
+.detail{padding:24px}
+.detail h2{font-size:22px;margin:10px 0}
+.description{font-size:13px;color:var(--muted);line-height:1.8}
+.problem-box{background:#0e1829;border:1px solid var(--line);border-radius:10px;padding:16px;margin:18px 0}
+.problem-box h3{font-size:12px;margin:0 0 9px;color:var(--cyan)}
+.problem-box p{font-size:12px;line-height:1.7;color:var(--muted);margin:5px 0}
+.code-label{font-size:11px;color:var(--muted);margin:18px 0 8px}
+textarea{width:100%;min-height:240px;resize:vertical;background:#080f1c;border:1px solid var(--line);border-radius:10px;color:#c5dcff;padding:16px;font:12px/1.8 "JetBrains Mono",monospace;outline:none}
+textarea:focus{border-color:var(--blue)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}
+.btn{padding:10px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.success{background:var(--green);border-color:var(--green);color:#082019}
+.hint,.solution{display:none;background:#182a3b;border-left:3px solid var(--cyan);padding:15px;border-radius:7px;margin:13px 0;font-size:12px;line-height:1.8;color:var(--muted)}
+.solution{border-color:var(--green)}
+.hint.show,.solution.show{display:block}
+.solution pre{white-space:pre-wrap;overflow:auto;color:#b9d4ff;font:11px/1.8 "JetBrains Mono",monospace}
+.output{min-height:65px;background:#080f1c;border:1px solid var(--line);border-radius:9px;padding:13px;color:var(--muted);font:12px/1.7 "JetBrains Mono",monospace;white-space:pre-wrap}
+.output.good{color:var(--green)}.output.bad{color:var(--red)}
+.progress{height:7px;background:var(--panel2);border-radius:9px;overflow:hidden;margin:12px 0 20px}
+.progress div{height:100%;background:var(--green);width:0;transition:.3s}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.challenge-list{max-height:280px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MIR <span>TAWHID</span> ALI</div>
+  <a class="back" href="index.html">← Back to Coding Zone</a>
+</header>
+
+<main class="container">
+  <div class="eyebrow">Developer Toolkit / Practice Arena</div>
+  <h1>Coding Challenges<span style="color:var(--cyan)">.</span></h1>
+  <p class="intro">Sharpen your programming logic with practical problems. Start with beginner challenges, explore intermediate problems and gradually improve your problem-solving skills.</p>
+
+  <div class="stats">
+    <div class="stat"><strong id="totalCount">12</strong><span>Challenges available</span></div>
+    <div class="stat"><strong id="solvedCount">0</strong><span>Completed challenges</span></div>
+    <div class="stat"><strong id="percentCount">0%</strong><span>Overall progress</span></div>
+  </div>
+
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="all">All challenges</button>
+    <button class="filter" data-filter="Easy">Easy</button>
+    <button class="filter" data-filter="Medium">Medium</button>
+    <button class="filter" data-filter="Hard">Hard</button>
+    <button class="filter" data-filter="solved">Completed</button>
+  </div>
+
+  <section class="layout">
+    <aside class="list-panel">
+      <div class="panel-head"><span>PROBLEM LIBRARY</span><span id="visibleCount">12</span></div>
+      <div class="challenge-list" id="challengeList"></div>
+    </aside>
+
+    <section class="detail-panel">
+      <div class="panel-head"><span>CHALLENGE WORKSPACE</span><span id="challengeNumber">01 / 12</span></div>
+      <div class="detail">
+        <span class="difficulty easy" id="difficulty">EASY</span>
+        <h2 id="challengeTitle">Even or Odd</h2>
+        <p class="description" id="description"></p>
+
+        <div class="problem-box">
+          <h3>YOUR TASK</h3>
+          <p id="taskText"></p>
+          <h3 style="margin-top:16px">EXAMPLE</h3>
+          <p id="exampleText"></p>
+        </div>
+
+        <div class="code-label">YOUR SOLUTION — JavaScript</div>
+        <textarea id="codeEditor" spellcheck="false" placeholder="// Write your JavaScript solution here..."></textarea>
+
+        <div class="actions">
+          <button class="btn primary" id="runBtn">▶ Run & Check</button>
+          <button class="btn" id="hintBtn">Show hint</button>
+          <button class="btn" id="solutionBtn">View solution</button>
+          <button class="btn" id="resetBtn">Reset code</button>
+        </div>
+
+        <div class="hint" id="hintBox"></div>
+        <div class="solution" id="solutionBox"></div>
+
+        <div class="code-label">RESULT / FEEDBACK</div>
+        <div class="output" id="output" aria-live="polite">Your result will appear here after you run your solution.</div>
+
+        <div class="actions">
+          <button class="btn success" id="completeBtn">✓ Mark as completed</button>
+          <button class="btn" id="nextBtn">Next challenge →</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <p class="description" style="margin-top:22px">Note: This practice arena checks JavaScript solutions in your browser. The problems teach general programming logic, but they do not compile Java. Use BlueJ for Java solutions.</p>
+</main>
+
+<footer>© <span id="year"></span> Mir Tawhid Ali · Coding Challenges</footer>
+
+<script>
+const challenges = [
+{
+title:"Even or Odd",difficulty:"Easy",
+description:"Learn to use the modulus operator and conditional statements.",
+task:"Write a function named solve(n) that returns 'Even' if the number is even and 'Odd' otherwise.",
+example:"Input: 8\nOutput: Even",
+hint:"Use n % 2 to find the remainder after division by 2.",
+starter:"function solve(n) {\n  // Write your code here\n}\n\nconsole.log(solve(8));",
+solution:"function solve(n) {\n  return n % 2 === 0 ? 'Even' : 'Odd';\n}",
+tests:[{input:8,expected:"Even"},{input:7,expected:"Odd"},{input:0,expected:"Even"}]
+},
+{
+title:"Largest of Three",difficulty:"Easy",
+description:"Practise comparisons and conditional logic.",
+task:"Write solve(a, b, c) to return the largest of three numbers.",
+example:"Input: 12, 25, 9\nOutput: 25",
+hint:"You can use Math.max(a, b, c).",
+starter:"function solve(a, b, c) {\n  // Write your code here\n}\n\nconsole.log(solve(12, 25, 9));",
+solution:"function solve(a, b, c) {\n  return Math.max(a, b, c);\n}",
+tests:[{input:[12,25,9],expected:25},{input:[4,4,2],expected:4},{input:[-2,-5,-1],expected:-1}]
+},
+{
+title:"Factorial",difficulty:"Easy",
+description:"Use a loop to calculate a mathematical product.",
+task:"Return the factorial of a non-negative integer n. The factorial of 0 is 1.",
+example:"Input: 5\nOutput: 120",
+hint:"Start with result = 1 and multiply it by every integer from 1 to n.",
+starter:"function solve(n) {\n  // Write your code here\n}\n\nconsole.log(solve(5));",
+solution:"function solve(n) {\n  let result = 1;\n  for (let i = 1; i <= n; i++) result *= i;\n  return result;\n}",
+tests:[{input:5,expected:120},{input:0,expected:1},{input:4,expected:24}]
+},
+{
+title:"Reverse a Number",difficulty:"Easy",
+description:"Work with digits, remainders and loops.",
+task:"Return the reverse of a positive integer.",
+example:"Input: 1234\nOutput: 4321",
+hint:"Convert the number to a string, reverse it and convert it back to a number.",
+starter:"function solve(n) {\n  // Write your code here\n}\n\nconsole.log(solve(1234));",
+solution:"function solve(n) {\n  return Number(String(n).split('').reverse().join(''));\n}",
+tests:[{input:1234,expected:4321},{input:90,expected:9},{input:7,expected:7}]
+},
+{
+title:"Palindrome Word",difficulty:"Easy",
+description:"Practise strings and reverse operations.",
+task:"Return true if a word reads the same forwards and backwards. Ignore letter case.",
+example:"Input: Level\nOutput: true",
+hint:"Convert to lowercase, reverse the string and compare it with the original.",
+starter:"function solve(word) {\n  // Write your code here\n}\n\nconsole.log(solve('Level'));",
+solution:"function solve(word) {\n  const text = word.toLowerCase();\n  return text === text.split('').reverse().join('');\n}",
+tests:[{input:"Level",expected:true},{input:"Java",expected:false},{input:"Madam",expected:true}]
+},
+{
+title:"Prime Number",difficulty:"Medium",
+description:"Learn how to check divisibility efficiently.",
+task:"Return true if n is a prime number and false otherwise.",
+example:"Input: 17\nOutput: true",
+hint:"Check divisors from 2 up to the square root of n.",
+starter:"function solve(n) {\n  // Write your code here\n}\n\nconsole.log(solve(17));",
+solution:"function solve(n) {\n  if (n < 2) return false;\n  for (let i = 2; i * i <= n; i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}",
+tests:[{input:17,expected:true},{input:18,expected:false},{input:1,expected:false}]
+},
+{
+title:"Sum of Digits",difficulty:"Medium",
+description:"Use arithmetic operations to process individual digits.",
+task:"Return the sum of all digits of a positive integer.",
+example:"Input: 572\nOutput: 14",
+hint:"Use n % 10 to get the last digit, then use Math.floor(n / 10).",
+starter:"function solve(n) {\n  // Write your code here\n}\n\nconsole.log(solve(572));",
+solution:"function solve(n) {\n  let sum = 0;\n  while (n > 0) {\n    sum += n % 10;\n    n = Math.floor(n / 10);\n  }\n  return sum;\n}",
+tests:[{input:572,expected:14},{input:123,expected:6},{input:9,expected:9}]
+},
+{
+title:"Fibonacci Number",difficulty:"Medium",
+description:"Explore sequences and repeated calculations.",
+task:"Return the nth Fibonacci number using F(0) = 0 and F(1) = 1.",
+example:"Input: 7\nOutput: 13",
+hint:"Keep two variables for the previous two numbers and update them in a loop.",
+starter:"function solve(n) {\n  // Write your code here\n}\n\nconsole.log(solve(7));",
+solution:"function solve(n) {\n  let a = 0, b = 1;\n  for (let i = 0; i < n; i++) {\n    [a, b] = [b, a + b];\n  }\n  return a;\n}",
+tests:[{input:7,expected:13},{input:0,expected:0},{input:6,expected:8}]
+},
+{
+title:"Find the Largest Array Element",difficulty:"Medium",
+description:"Practise arrays and iteration.",
+task:"Return the largest number in a non-empty array.",
+example:"Input: [4, 12, 7, 2]\nOutput: 12",
+hint:"Start with the first array element and compare each remaining element.",
+starter:"function solve(arr) {\n  // Write your code here\n}\n\nconsole.log(solve([4, 12, 7, 2]));",
+solution:"function solve(arr) {\n  let largest = arr[0];\n  for (const value of arr) {\n    if (value > largest) largest = value;\n  }\n  return largest;\n}",
+tests:[{input:[4,12,7,2],expected:12},{input:[-4,-2,-9],expected:-2},{input:[5],expected:5}]
+},
+{
+title:"Remove Duplicate Values",difficulty:"Medium",
+description:"Work with arrays and unique values.",
+task:"Return a new array containing each value only once, keeping the original order.",
+example:"Input: [1, 2, 2, 3, 1]\nOutput: [1, 2, 3]",
+hint:"A Set stores unique values. Array.from() can turn it back into an array.",
+starter:"function solve(arr) {\n  // Write your code here\n}\n\nconsole.log(solve([1, 2, 2, 3, 1]));",
+solution:"function solve(arr) {\n  return [...new Set(arr)];\n}",
+tests:[{input:[1,2,2,3,1],expected:[1,2,3]},{input:[4,4,4],expected:[4]},{input:[1,2,3],expected:[1,2,3]}]
+},
+{
+title:"Binary Search",difficulty:"Hard",
+description:"Understand an efficient search algorithm for sorted arrays.",
+task:"Return the index of target in a sorted array. Return -1 if it is not present.",
+example:"Input: [2, 4, 6, 8, 10], target = 8\nOutput: 3",
+hint:"Use left and right pointers. Check the middle element and discard half the search area.",
+starter:"function solve(arr, target) {\n  // Write your code here\n}\n\nconsole.log(solve([2, 4, 6, 8, 10], 8));",
+solution:"function solve(arr, target) {\n  let left = 0, right = arr.length - 1;\n  while (left <= right) {\n    const mid = Math.floor((left + right) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) left = mid + 1;\n    else right = mid - 1;\n  }\n  return -1;\n}",
+tests:[{input:[[2,4,6,8,10],8],expected:3},{input:[[1,3,5,7],2],expected:-1},{input:[[5],5],expected:0}]
+},
+{
+title:"Bubble Sort",difficulty:"Hard",
+description:"Implement a classic sorting algorithm using nested loops.",
+task:"Return a new array sorted in ascending order using Bubble Sort.",
+example:"Input: [5, 1, 4, 2]\nOutput: [1, 2, 4, 5]",
+hint:"Compare adjacent elements. Swap them if they are in the wrong order.",
+starter:"function solve(arr) {\n  // Write your code here\n}\n\nconsole.log(solve([5, 1, 4, 2]));",
+solution:"function solve(arr) {\n  const a = [...arr];\n  for (let i = 0; i < a.length - 1; i++) {\n    for (let j = 0; j < a.length - 1 - i; j++) {\n      if (a[j] > a[j + 1]) {\n        [a[j], a[j + 1]] = [a[j + 1], a[j]];\n      }\n    }\n  }\n  return a;\n}",
+tests:[{input:[5,1,4,2],expected:[1,2,4,5]},{input:[3,2,1],expected:[1,2,3]},{input:[1,2,3],expected:[1,2,3]}]
+}
+];
+
+const list = document.getElementById("challengeList");
+const editor = document.getElementById("codeEditor");
+const output = document.getElementById("output");
+let activeIndex = 0;
+let filter = "all";
+let solved = JSON.parse(localStorage.getItem("codingChallengesSolved") || "[]");
+
+function updateStats(){
+  document.getElementById("solvedCount").textContent = solved.length;
+  const percent = Math.round(solved.length/challenges.length*100);
+  document.getElementById("percentCount").textContent = percent + "%";
+  document.getElementById("progressBar").style.width = percent + "%";
+}
+
+function renderList(){
+  list.innerHTML = "";
+  const shown = challenges.map((c,i)=>({...c,index:i})).filter(c=>{
+    if(filter==="all") return true;
+    if(filter==="solved") return solved.includes(c.index);
+    return c.difficulty===filter;
+  });
+  document.getElementById("visibleCount").textContent = shown.length;
+  shown.forEach(c=>{
+    const button = document.createElement("button");
+    button.className = "challenge-item" + (c.index===activeIndex?" active":"");
+    const title = document.createElement("strong");
+    title.textContent = String(c.index+1).padStart(2,"0") + "  " + c.title;
+    const meta = document.createElement("div");
+    meta.className = "challenge-meta";
+    const level = document.createElement("span");
+    level.className = "difficulty " + c.difficulty.toLowerCase();
+    level.textContent = c.difficulty;
+    meta.appendChild(level);
+    if(solved.includes(c.index)){
+      const done = document.createElement("span");
+      done.className = "done-label";
+      done.textContent = "✓ Completed";
+      meta.appendChild(done);
+    }
+    button.append(title,meta);
+    button.addEventListener("click",()=>selectChallenge(c.index));
+    list.appendChild(button);
+  });
+}
+
+function selectChallenge(index){
+  activeIndex = index;
+  const c = challenges[index];
+  document.getElementById("challengeNumber").textContent = String(index+1).padStart(2,"0") + " / " + challenges.length;
+  const level = document.getElementById("difficulty");
+  level.textContent = c.difficulty.toUpperCase();
+  level.className = "difficulty " + c.difficulty.toLowerCase();
+  document.getElementById("challengeTitle").textContent = c.title;
+  document.getElementById("description").textContent = c.description;
+  document.getElementById("taskText").textContent = c.task;
+  document.getElementById("exampleText").textContent = c.example;
+  editor.value = c.starter;
+  document.getElementById("hintBox").classList.remove("show");
+  document.getElementById("solutionBox").classList.remove("show");
+  output.className = "output";
+  output.textContent = "Your result will appear here after you run your solution.";
+  document.getElementById("completeBtn").textContent = solved.includes(index) ? "✓ Completed" : "✓ Mark as completed";
+  renderList();
+}
+
+function runTests(){
+  const c = challenges[activeIndex];
+  let solve;
+  try{
+    solve = new Function("return (" + editor.value + "\n; return typeof solve === 'function' ? solve : null;")();
+  }catch(e){
+    output.className = "output bad";
+    output.textContent = "Syntax error: " + e.message;
+    return;
+  }
+  if(typeof solve!=="function"){
+    output.className = "output bad";
+    output.textContent = "Please define a function named solve().";
+    return;
+  }
+  let passed = 0;
+  const lines = [];
+  try{
+    c.tests.forEach((test,i)=>{
+      const args = Array.isArray(test.input) && c.title==="Largest of Three" ? test.input :
+        Array.isArray(test.input) && ["Binary Search"].includes(c.title) ? test.input :
+        [test.input];
+      const result = solve(...args);
+      const success = JSON.stringify(result)===JSON.stringify(test.expected);
+      if(success) passed++;
+      lines.push("Test " + (i+1) + ": " + (success ? "PASS" : "FAIL") +
+        "\nExpected: " + JSON.stringify(test.expected) +
+        "\nReceived: " + JSON.stringify(result));
+    });
+    output.className = passed===c.tests.length ? "output good" : "output bad";
+    output.textContent = lines.join("\n\n") + "\n\nResult: " + passed + " / " + c.tests.length + " tests passed.";
+    if(passed===c.tests.length){
+      output.textContent += "\nAll test cases passed!";
+    }
+  }catch(e){
+    output.className = "output bad";
+    output.textContent = "Runtime error: " + e.message;
+  }
+}
+
+document.getElementById("filters").addEventListener("click",event=>{
+  const button = event.target.closest("[data-filter]");
+  if(!button) return;
+  filter = button.dataset.filter;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderList();
+});
+
+document.getElementById("runBtn").addEventListener("click",runTests);
+document.getElementById("hintBtn").addEventListener("click",()=>{
+  const box = document.getElementById("hintBox");
+  box.textContent = "Hint: " + challenges[activeIndex].hint;
+  box.classList.toggle("show");
+});
+document.getElementById("solutionBtn").addEventListener("click",()=>{
+  const box = document.getElementById("solutionBox");
+  if(!box.classList.contains("show")){
+    const heading = document.createElement("strong");
+    heading.textContent = "Example solution";
+    const pre = document.createElement("pre");
+    pre.textContent = challenges[activeIndex].solution;
+    box.replaceChildren(heading,pre);
+  }
+  box.classList.toggle("show");
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  editor.value = challenges[activeIndex].starter;
+  output.className = "output";
+  output.textContent = "Editor reset.";
+});
+document.getElementById("completeBtn").addEventListener("click",()=>{
+  if(!solved.includes(activeIndex)){
+    solved.push(activeIndex);
+    localStorage.setItem("codingChallengesSolved",JSON.stringify(solved));
+  }
+  updateStats();
+  renderList();
+  document.getElementById("completeBtn").textContent = "✓ Completed";
+});
+document.getElementById("nextBtn").addEventListener("click",()=>{
+  selectChallenge((activeIndex+1)%challenges.length);
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("totalCount").textContent = challenges.length;
+updateStats();
+renderList();
+selectChallenge(0);
+</script>
+</body>
+</html>
