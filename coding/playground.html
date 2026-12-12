@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HTML, CSS and JavaScript online playground by Mir Tawhid Ali.">
+<title>Web Playground | Mir Tawhid Ali</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg:#0b1120;
+  --panel:#151f32;
+  --panel2:#1b2940;
+  --text:#e8eefc;
+  --muted:#94a3b8;
+  --line:#293750;
+  --blue:#6385ff;
+  --cyan:#48d8e8;
+  --green:#42d69b;
+  --red:#ff7b83;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+.topbar{
+  height:68px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:#101a2b;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.brand span{color:var(--cyan)}
+.back{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+}
+.back:hover{color:var(--cyan)}
+.container{max-width:1500px;margin:auto;padding:32px 5% 60px}
+.eyebrow{
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+h1{font-size:clamp(28px,4vw,42px);margin:12px 0}
+.intro{color:var(--muted);line-height:1.7;max-width:700px;font-size:14px}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:25px 0 18px;
+}
+.btn{
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:9px;
+  padding:11px 16px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.run{background:var(--green);border-color:var(--green);color:#071b17}
+.btn.danger{color:var(--red)}
+.workspace{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.editors{display:grid;gap:14px}
+.editor{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+}
+.editor-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 16px;
+  background:var(--panel2);
+  border-bottom:1px solid var(--line);
+}
+.editor-title{font-size:12px;font-weight:800;display:flex;align-items:center;gap:9px}
+.dot{width:9px;height:9px;border-radius:50%}
+.html-dot{background:#f59e0b}
+.css-dot{background:#6385ff}
+.js-dot{background:#42d69b}
+.editor-head span:last-child{font-size:10px;color:var(--muted)}
+textarea{
+  width:100%;
+  min-height:190px;
+  resize:vertical;
+  display:block;
+  border:0;
+  outline:0;
+  background:#0d1728;
+  color:#d9e6ff;
+  padding:17px;
+  font:12px/1.7 "JetBrains Mono",monospace;
+  tab-size:2;
+}
+.preview-panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  min-height:650px;
+  display:flex;
+  flex-direction:column;
+}
+.preview-head{
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--panel2);
+  border-bottom:1px solid var(--line);
+}
+.preview-head strong{font-size:12px}
+.preview-status{font-size:10px;color:var(--green)}
+iframe{
+  width:100%;
+  flex:1;
+  min-height:580px;
+  border:0;
+  background:white;
+}
+.tip{
+  margin-top:18px;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--panel);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+.tip strong{color:var(--cyan)}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:25px 10px;
+}
+@media(max-width:850px){
+  .workspace{grid-template-columns:1fr}
+  .preview-panel{min-height:500px}
+  iframe{min-height:430px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">MIR <span>TAWHID</span> ALI</div>
+  <a class="back" href="index.html">← Back to Coding Zone</a>
+</header>
+
+<main class="container">
+  <div class="eyebrow">Developer Toolkit / Playground</div>
+  <h1>Web Playground<span style="color:var(--cyan)">.</span></h1>
+  <p class="intro">
+    Your personal web development workspace. Write HTML, style it with CSS,
+    add JavaScript and instantly preview your creation.
+  </p>
+
+  <div class="toolbar">
+    <button class="btn run" id="runBtn">▶ Run Code</button>
+    <button class="btn" id="downloadBtn">↓ Download HTML</button>
+    <button class="btn" id="resetBtn">↺ Reset Example</button>
+    <button class="btn danger" id="clearBtn">Clear All</button>
+  </div>
+
+  <section class="workspace">
+    <div class="editors">
+
+      <div class="editor">
+        <div class="editor-head">
+          <div class="editor-title"><span class="dot html-dot"></span> HTML</div>
+          <span>Structure</span>
+        </div>
+        <textarea id="htmlCode" spellcheck="false"><main class="card">
+  <div class="tag">MY FIRST WEBSITE</div>
+  <h1>Hello, Developer!</h1>
+  <p>Welcome to my first web playground project.</p>
+  <button id="helloBtn">Click Me</button>
+  <p id="message"></p>
+</main></textarea>
+      </div>
+
+      <div class="editor">
+        <div class="editor-head">
+          <div class="editor-title"><span class="dot css-dot"></span> CSS</div>
+          <span>Design</span>
+        </div>
+        <textarea id="cssCode" spellcheck="false">body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  color: white;
+}
+
+.card {
+  background: #1e293b;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 20px 50px #0005;
+}
+
+.tag {
+  color: #48d8e8;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+button {
+  background: #6385ff;
+  color: white;
+  border: 0;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+}</textarea>
+      </div>
+
+      <div class="editor">
+        <div class="editor-head">
+          <div class="editor-title"><span class="dot js-dot"></span> JavaScript</div>
+          <span>Behaviour</span>
+        </div>
+        <textarea id="jsCode" spellcheck="false">document.getElementById("helloBtn").addEventListener("click", () => {
+  document.getElementById("message").textContent =
+    "Great! Your JavaScript is working.";
+});</textarea>
+      </div>
+
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-head">
+        <strong>LIVE PREVIEW</strong>
+        <span class="preview-status" id="status">● Ready</span>
+      </div>
+      <iframe id="preview" title="Website preview" sandbox="allow-scripts"></iframe>
+    </div>
+  </section>
+
+  <div class="tip">
+    <strong>Developer tip:</strong> HTML creates the structure, CSS controls
+    the appearance and JavaScript makes your website interactive.
+    Press <strong>Run Code</strong> whenever you want to see your changes.
+  </div>
+</main>
+
+<footer>© <span id="year"></span> Mir Tawhid Ali · Web Playground</footer>
+
+<script>
+const htmlEditor = document.getElementById("htmlCode");
+const cssEditor = document.getElementById("cssCode");
+const jsEditor = document.getElementById("jsCode");
+const preview = document.getElementById("preview");
+const statusText = document.getElementById("status");
+
+const starter = {
+  html: htmlEditor.value,
+  css: cssEditor.value,
+  js: jsEditor.value
+};
+
+function safeJSON(value) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+function runCode() {
+  const html = safeJSON(htmlEditor.value);
+  const css = safeJSON(cssEditor.value);
+  const js = safeJSON(jsEditor.value);
+
+  const documentCode = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style id="user-style"></style>
+</head>
+<body>
+<div id="user-content"></div>
+<script>
+const userHTML = ${html};
+const userCSS = ${css};
+const userJS = ${js};
+
+document.getElementById("user-style").textContent = userCSS;
+document.getElementById("user-content").innerHTML = userHTML;
+
+try {
+  new Function(userJS)();
+} catch (error) {
+  document.body.insertAdjacentHTML(
+    "beforeend",
+    '<pre style="color:red;padding:12px;font:13px monospace"></pre>'
+  );
+  document.querySelector("pre").textContent = error.toString();
+}
+<\/script>
+</body>
+</html>`;
+
+  preview.srcdoc = documentCode;
+  statusText.textContent = "● Preview updated";
+}
+
+function resetCode() {
+  htmlEditor.value = starter.html;
+  cssEditor.value = starter.css;
+  jsEditor.value = starter.js;
+  runCode();
+}
+
+function clearAll() {
+  if (!confirm("Are you sure you want to clear all three editors?")) return;
+  htmlEditor.value = "";
+  cssEditor.value = "";
+  jsEditor.value = "";
+  runCode();
+}
+
+function downloadHTML() {
+  const html = htmlEditor.value;
+  const css = cssEditor.value;
+  const js = jsEditor.value;
+
+  const fullPage = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Playground Project</title>
+<style>
+${css}
+</style>
+</head>
+<body>
+${html}
+<script>
+${js.replace(/<\/script/gi, "<\\/script")}
+<\/script>
+</body>
+</html>`;
+
+  const blob = new Blob([fullPage], {type:"text/html"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "my-website.html";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("runBtn").addEventListener("click", runCode);
+document.getElementById("resetBtn").addEventListener("click", resetCode);
+document.getElementById("clearBtn").addEventListener("click", clearAll);
+document.getElementById("downloadBtn").addEventListener("click", downloadHTML);
+
+[htmlEditor, cssEditor, jsEditor].forEach(editor => {
+  editor.addEventListener("keydown", event => {
+    if (event.key === "Tab") {
+      event.preventDefault();
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      editor.setRangeText("  ", start, end, "end");
+    }
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+runCode();
+</script>
+</body>
+</html>
