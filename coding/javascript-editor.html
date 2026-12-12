@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Editor | Mir Tawhid Ali</title>
+<style>
+:root{--bg:#0b1120;--panel:#151f32;--panel2:#1b2940;--ink:#e8eefc;--muted:#94a3b8;--line:#293750;--blue:#6385ff;--cyan:#48d8e8;--green:#42d69b;--red:#ff7b83}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+header a{color:var(--cyan);text-decoration:none}
+main{max-width:1400px;margin:auto;padding:30px 20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px}
+p{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+button{background:var(--blue);border:0;padding:11px 17px;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}
+button:hover{filter:brightness(1.15)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panel-head{padding:14px 17px;border-bottom:1px solid var(--line);font-weight:bold;display:flex;justify-content:space-between}
+textarea{width:100%;height:430px;resize:vertical;background:#080e1a;color:#b9d7ff;border:0;outline:none;padding:18px;font:14px/1.7 monospace;tab-size:2}
+.output{height:430px;overflow:auto;padding:17px;background:#080e1a;font:13px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.log{color:#cbd5e1;margin:3px 0}
+.error{color:var(--red)}
+.success{color:var(--green)}
+.note{font-size:12px;margin-top:20px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}textarea,.output{height:350px}}
+</style>
+</head>
+<body>
+<header>
+<strong>MIR<span style="color:#48d8e8">.</span>DEV / JAVASCRIPT EDITOR</strong>
+<a href="index.html">← Back to Coding Zone</a>
+</header>
+<main>
+<h1>JavaScript Playground</h1>
+<p>Write JavaScript, run your code and inspect the output in the console.</p>
+
+<div class="toolbar">
+<button id="run">▶ Run Code</button>
+<button class="secondary" id="reset">↻ Reset</button>
+<button class="secondary" id="clear">Clear Editor</button>
+<button class="secondary" id="download">↓ Download JS</button>
+<button class="secondary" id="clearOutput">Clear Output</button>
+</div>
+
+<div class="workspace">
+<section class="panel">
+<div class="panel-head"><span>⚡ JAVASCRIPT CODE</span><span style="color:#48d8e8">EDITOR</span></div>
+<textarea id="code" spellcheck="false" aria-label="JavaScript code editor">const name = "Mir Tawhid Ali";
+const age = 15;
+
+console.log("Hello, " + name + "!");
+console.log("Welcome to JavaScript.");
+
+let a = 25;
+let b = 15;
+
+console.log("Addition:", a + b);
+console.log("Multiplication:", a * b);
+
+if (age >= 18) {
+  console.log("Adult");
+} else {
+  console.log("Keep learning!");
+}
+
+for (let i = 1; i <= 5; i++) {
+  console.log("Number:", i);
+}</textarea>
+</section>
+
+<section class="panel">
+<div class="panel-head"><span>▣ CONSOLE OUTPUT</span><span style="color:#42d69b">RESULT</span></div>
+<div class="output" id="output" aria-live="polite">Your output will appear here...</div>
+</section>
+</div>
+
+<p class="note">Code runs in an isolated browser frame. Do not enter passwords, private information or untrusted code.</p>
+</main>
+
+<script>
+const code=document.getElementById("code");
+const output=document.getElementById("output");
+
+const starter=code.value;
+
+function showOutput(message,type="log"){
+  const line=document.createElement("div");
+  line.className=type;
+  line.textContent=message;
+  output.appendChild(line);
+}
+
+function runCode(){
+  output.replaceChildren();
+
+  const frame=document.createElement("iframe");
+  frame.sandbox="allow-scripts";
+  frame.hidden=true;
+
+  const source=`
+    <script>
+    const send=(type,args)=>{
+      parent.postMessage({
+        source:"mir-js-editor",
+        type,
+        args:args.map(value=>{
+          if(typeof value==="string")return value;
+          if(typeof value==="undefined")return "undefined";
+          try{return JSON.stringify(value,null,2)??String(value)}
+          catch(e){return String(value)}
+        })
+      },"*");
+    };
+
+    console.log=(...args)=>send("log",args);
+    console.warn=(...args)=>send("warn",args);
+    console.error=(...args)=>send("error",args);
+    console.info=(...args)=>send("log",args);
+
+    window.onerror=(message)=>{
+      send("error",[message]);
+    };
+
+    try{
+      (new Function(${JSON.stringify(code.value)}))();
+      send("done",["Execution completed."]);
+    }catch(error){
+      send("error",[error.name+": "+error.message]);
+    }
+    <\/script>`;
+
+  frame.srcdoc=source;
+  document.body.appendChild(frame);
+
+  setTimeout(()=>frame.remove(),3000);
+}
+
+window.addEventListener("message",event=>{
+  if(event.data?.source!=="mir-js-editor")return;
+
+  const {type,args}=event.data;
+
+  if(type==="done"){
+    showOutput("✓ "+args[0],"success");
+  }else if(type==="error"){
+    showOutput("✕ "+args.join(" "),"error");
+  }else{
+    showOutput(args.join(" "));
+  }
+});
+
+document.getElementById("run").addEventListener("click",runCode);
+
+document.getElementById("reset").addEventListener("click",()=>{
+  code.value=starter;
+  output.textContent="Editor reset. Ready to run.";
+});
+
+document.getElementById("clear").addEventListener("click",()=>{
+  code.value="";
+  code.focus();
+});
+
+document.getElementById("clearOutput").addEventListener("click",()=>{
+  output.textContent="Output cleared.";
+});
+
+document.getElementById("download").addEventListener("click",()=>{
+  const blob=new Blob([code.value],{type:"text/javascript"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="script.js";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+code.addEventListener("keydown",e=>{
+  if(e.key==="Tab"){
+    e.preventDefault();
+    const start=code.selectionStart;
+    const end=code.selectionEnd;
+    code.setRangeText("  ",start,end,"end");
+  }
+});
+</script>
+</body>
+</html>
