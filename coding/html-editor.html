@@ -1,1 +1,146 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Editor | Mir Tawhid Ali</title>
+<style>
+:root{
+  --bg:#0b1120;--panel:#151f32;--panel2:#1b2940;
+  --ink:#e8eefc;--muted:#94a3b8;--line:#293750;
+  --blue:#6385ff;--cyan:#48d8e8;--green:#42d69b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+header a{color:var(--cyan);text-decoration:none}
+main{max-width:1400px;margin:auto;padding:30px 20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px}
+p{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+button{background:var(--blue);border:0;padding:11px 17px;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}
+button:hover{filter:brightness(1.15)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panel-head{padding:14px 17px;border-bottom:1px solid var(--line);font-weight:bold;display:flex;justify-content:space-between}
+textarea{width:100%;height:520px;resize:vertical;background:#080e1a;color:#b9d7ff;border:0;outline:none;padding:18px;font:14px/1.7 monospace;tab-size:2}
+iframe{width:100%;height:520px;background:white;border:0;display:block}
+.note{font-size:12px;margin-top:20px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}textarea,iframe{height:400px}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+  <strong>MIR<span style="color:#48d8e8">.</span>DEV / HTML EDITOR</strong>
+  <a href="index.html">← Back to Coding Zone</a>
+</header>
+
+<main>
+  <h1>HTML Playground</h1>
+  <p>Write HTML code, run it and instantly see the result.</p>
+
+  <div class="toolbar">
+    <button id="run">▶ Run Code</button>
+    <button class="secondary" id="reset">↻ Reset</button>
+    <button class="secondary" id="download">↓ Download HTML</button>
+    <button class="secondary" id="clear">Clear Editor</button>
+  </div>
+
+  <div class="workspace">
+    <section class="panel">
+      <div class="panel-head">
+        <span>⌨ HTML CODE</span>
+        <span style="color:#48d8e8">EDITOR</span>
+      </div>
+      <textarea id="code" spellcheck="false" aria-label="HTML code editor"><!DOCTYPE html>
+<html>
+<head>
+  <title>My First Website</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 50px;
+      background: #eef4ff;
+    }
+    h1 { color: #315de8; }
+    button {
+      padding: 12px 20px;
+      background: #315de8;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello, World!</h1>
+  <p>Welcome to my first website.</p>
+  <button onclick="alert('It works!')">Click Me</button>
+</body>
+</html></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span>◉ LIVE PREVIEW</span>
+        <span style="color:#42d69b">OUTPUT</span>
+      </div>
+      <iframe id="preview" title="HTML preview" sandbox="allow-scripts allow-modals"></iframe>
+    </section>
+  </div>
+
+  <p class="note">Your code runs locally in your browser. It is not automatically published to your website.</p>
+</main>
+
+<script>
+const code=document.getElementById("code");
+const preview=document.getElementById("preview");
+
+const starter=code.value;
+
+function runCode(){
+  preview.srcdoc=code.value;
+}
+
+document.getElementById("run").addEventListener("click",runCode);
+
+document.getElementById("reset").addEventListener("click",()=>{
+  code.value=starter;
+  runCode();
+});
+
+document.getElementById("clear").addEventListener("click",()=>{
+  code.value="";
+  runCode();
+  code.focus();
+});
+
+document.getElementById("download").addEventListener("click",()=>{
+  const blob=new Blob([code.value],{type:"text/html"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="my-website.html";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+code.addEventListener("keydown",e=>{
+  if(e.key==="Tab"){
+    e.preventDefault();
+    const start=code.selectionStart;
+    const end=code.selectionEnd;
+    code.setRangeText("  ",start,end,"end");
+  }
+});
+
+runCode();
+</script>
+</body>
+</html>
+
