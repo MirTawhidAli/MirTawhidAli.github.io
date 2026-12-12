@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Editor | Mir Tawhid Ali</title>
+<style>
+:root{--bg:#0b1120;--panel:#151f32;--panel2:#1b2940;--ink:#e8eefc;--muted:#94a3b8;--line:#293750;--blue:#6385ff;--cyan:#48d8e8;--green:#42d69b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+header a{color:var(--cyan);text-decoration:none}
+main{max-width:1400px;margin:auto;padding:30px 20px}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px}
+p{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+button{background:var(--blue);border:0;padding:11px 17px;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}
+button:hover{filter:brightness(1.15)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.panel-head{padding:14px 17px;border-bottom:1px solid var(--line);font-weight:bold;display:flex;justify-content:space-between}
+textarea{width:100%;height:520px;resize:vertical;background:#080e1a;color:#b9d7ff;border:0;outline:none;padding:18px;font:14px/1.7 monospace;tab-size:2}
+.preview-wrap{padding:12px;background:#080e1a}
+iframe{width:100%;height:496px;background:white;border:0;display:block;border-radius:5px}
+.note{font-size:12px;margin-top:20px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}textarea{height:400px}iframe{height:400px}}
+</style>
+</head>
+<body>
+<header>
+<strong>MIR<span style="color:#48d8e8">.</span>DEV / CSS EDITOR</strong>
+<a href="index.html">← Back to Coding Zone</a>
+</header>
+<main>
+<h1>CSS Playground</h1>
+<p>Experiment with CSS properties and instantly see how they change a webpage.</p>
+
+<div class="toolbar">
+<button id="run">▶ Run CSS</button>
+<button class="secondary" id="reset">↻ Reset</button>
+<button class="secondary" id="download">↓ Download CSS</button>
+<button class="secondary" id="clear">Clear Editor</button>
+</div>
+
+<div class="workspace">
+<section class="panel">
+<div class="panel-head"><span>🎨 CSS CODE</span><span style="color:#48d8e8">EDITOR</span></div>
+<textarea id="code" spellcheck="false" aria-label="CSS code editor">body {
+  font-family: Arial, sans-serif;
+  background: #eef4ff;
+  text-align: center;
+  padding: 40px;
+}
+
+h1 {
+  color: #315de8;
+  font-size: 40px;
+}
+
+p {
+  color: #52617a;
+  font-size: 18px;
+}
+
+.card {
+  background: white;
+  max-width: 350px;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px #0002;
+}
+
+button {
+  background: #315de8;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}</textarea>
+</section>
+
+<section class="panel">
+<div class="panel-head"><span>◉ LIVE PREVIEW</span><span style="color:#42d69b">OUTPUT</span></div>
+<div class="preview-wrap">
+<iframe id="preview" title="CSS live preview" sandbox="allow-scripts"></iframe>
+</div>
+</section>
+</div>
+<p class="note">The preview runs inside your browser. Your CSS is not automatically published online.</p>
+</main>
+
+<script>
+const code=document.getElementById("code");
+const preview=document.getElementById("preview");
+const starter=code.value;
+
+function runCode(){
+  const css=code.value.replace(/<\/style/gi,"<\\/style");
+  preview.srcdoc=`<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>${css}</style></head>
+<body>
+<h1>Welcome to CSS Playground</h1>
+<p>Change the CSS and see your design transform.</p>
+<div class="card">
+<h2>My Design Card</h2>
+<p>This is a sample card. Style it using your CSS editor.</p>
+<button onclick="this.textContent='Button clicked!'">Click Me</button>
+</div>
+</body></html>`;
+}
+
+document.getElementById("run").addEventListener("click",runCode);
+
+document.getElementById("reset").addEventListener("click",()=>{
+  code.value=starter;
+  runCode();
+});
+
+document.getElementById("clear").addEventListener("click",()=>{
+  code.value="";
+  runCode();
+  code.focus();
+});
+
+document.getElementById("download").addEventListener("click",()=>{
+  const blob=new Blob([code.value],{type:"text/css"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="style.css";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+code.addEventListener("keydown",e=>{
+  if(e.key==="Tab"){
+    e.preventDefault();
+    const start=code.selectionStart;
+    const end=code.selectionEnd;
+    code.setRangeText("  ",start,end,"end");
+  }
+});
+
+runCode();
+</script>
+</body>
+</html>
