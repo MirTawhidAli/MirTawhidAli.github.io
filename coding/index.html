@@ -2,189 +2,310 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore coding tools, editors, Java practice and programming challenges.">
-  <title>Coding Zone | Mir Tawhid Ali</title>
-  <link rel="stylesheet" href="../assets/coding.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the Coding Zone by Mir Tawhid Ali: code editors, Java learning, programming challenges and algorithm visualizations.">
+<title>Coding Zone | Mir Tawhid Ali</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --bg:#0b1120;
+  --panel:#151f32;
+  --panel2:#1b2940;
+  --text:#e8eefc;
+  --muted:#94a3b8;
+  --line:#293750;
+  --blue:#6385ff;
+  --cyan:#48d8e8;
+  --green:#42d69b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.topbar{
+  height:70px;padding:0 6%;display:flex;align-items:center;
+  justify-content:space-between;background:#101a2b;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10
+}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.brand span{color:var(--cyan)}
+.top-links{display:flex;gap:22px;align-items:center}
+.top-links a{font-size:12px;color:var(--muted)}
+.top-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:transparent;border:0;color:white;font-size:22px}
+.container{max-width:1250px;margin:auto;padding:45px 6% 70px}
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(125deg,#17294a,#122239 58%,#102d3c);
+  border:1px solid #304565;border-radius:20px;padding:45px;
+}
+.hero:after{
+  content:"</>";position:absolute;right:7%;top:18%;
+  font-size:clamp(90px,15vw,175px);font-weight:800;
+  color:#ffffff09;pointer-events:none
+}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:800}
+h1{font-size:clamp(34px,5vw,53px);line-height:1.12;letter-spacing:-2px;margin:15px 0}
+.hero p{max-width:610px;color:#b2c3db;font-size:14px;line-height:1.9}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 17px;border:1px solid var(--line);
+  border-radius:9px;background:var(--panel2);color:var(--text);
+  font-size:12px;font-weight:700;cursor:pointer;transition:.2s
+}
+.btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:42px 0 17px}
+.section-head h2{font-size:21px;margin:0}
+.section-head p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.count{font-size:11px;color:var(--cyan)}
+.search-wrap{margin:22px 0;display:flex;gap:10px}
+.search{
+  width:100%;padding:14px 16px;border:1px solid var(--line);
+  border-radius:10px;background:var(--panel);color:var(--text);
+  outline:none;font-size:12px
+}
+.search:focus{border-color:var(--blue)}
+.category-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.category{
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);border-radius:8px;padding:9px 13px;
+  font-size:11px;font-weight:700;cursor:pointer
+}
+.category.active{background:var(--blue);color:white;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;padding:20px;transition:.22s;
+  display:flex;flex-direction:column;min-height:205px
+}
+.card:hover{transform:translateY(-4px);border-color:#526fa8;background:#18253a}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-icon{
+  width:42px;height:42px;border-radius:11px;
+  display:grid;place-items:center;font-size:20px;
+  background:#233653
+}
+.card-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--cyan);font-weight:800}
+.card h3{font-size:15px;margin:0 0 9px}
+.card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 18px}
+.card-link{margin-top:auto;color:var(--cyan);font-size:11px;font-weight:800}
+.card-link span{margin-left:5px}
+.card[hidden]{display:none}
+.no-results{display:none;padding:25px;text-align:center;color:var(--muted);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick{
+  padding:18px;border:1px solid var(--line);border-radius:11px;background:var(--panel)
+}
+.quick strong{display:block;font-size:13px;margin-bottom:7px}
+.quick p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.tip{
+  margin-top:30px;padding:20px;border-radius:12px;
+  background:#17283a;border:1px solid #29455a;
+  display:flex;gap:14px;align-items:flex-start
+}
+.tip-icon{font-size:22px}
+.tip strong{font-size:12px;color:var(--cyan)}
+.tip p{font-size:11px;color:var(--muted);line-height:1.8;margin:6px 0 0}
+footer{
+  border-top:1px solid var(--line);padding:26px 6%;
+  text-align:center;color:var(--muted);font-size:11px
+}
+footer a{color:var(--cyan)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .top-links{display:none;position:absolute;top:69px;left:0;right:0;background:#101a2b;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+  .top-links.open{display:flex}
+  .menu-btn{display:block}
+  .hero{padding:30px 22px}
+  .grid{grid-template-columns:1fr}
+  .container{padding-top:28px}
+  .section-head{align-items:flex-start;flex-direction:column}
+}
+</style>
 </head>
 <body>
 
-<div class="app">
+<header class="topbar">
+  <a href="index.html" class="brand">MIR <span>TAWHID</span> ALI</a>
+  <nav class="top-links" id="navigation">
+    <a href="../index.html">Home</a>
+    <a href="#workspace">Workspace</a>
+    <a href="#resources">Resources</a>
+    <a href="#about">About</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+</header>
 
-  <aside class="sidebar">
-    <div class="brand">MIR<span>.</span>DEV</div>
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">Personal Developer Workspace</div>
+    <h1>Welcome to your<br> Coding Zone<span style="color:var(--cyan)">.</span></h1>
+    <p>
+      A dedicated environment to write code, experiment with web technologies,
+      practise Java, solve programming challenges and understand algorithms.
+      Learn by building, testing and exploring.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="playground.html">Open Web Playground →</a>
+      <a class="btn" href="challenges.html">Explore Challenges</a>
+    </div>
+  </section>
 
-    <div class="nav-label">Workspace</div>
-    <a class="nav-link active" href="#home">⌂ Dashboard</a>
-    <a class="nav-link" href="#editors">⌘ Code Editors</a>
-    <a class="nav-link" href="#playground">▣ Playground</a>
+  <div class="section-head" id="workspace">
+    <div>
+      <h2>Your Development Workspace</h2>
+      <p>Choose a tool and start creating.</p>
+    </div>
+    <span class="count">07 TOOLS</span>
+  </div>
 
-    <div class="nav-label">Learn</div>
-    <a class="nav-link" href="#java">☕ Java Practice</a>
-    <a class="nav-link" href="#challenges">⚡ Challenges</a>
-    <a class="nav-link" href="#algorithms">◈ Algorithms</a>
+  <div class="search-wrap">
+    <input class="search" id="searchInput" type="search" placeholder="⌕  Search editors, Java, challenges, algorithms..." aria-label="Search coding tools">
+  </div>
 
-    <div class="nav-label">Website</div>
-    <a class="nav-link" href="../index.html">← Main Website</a>
-  </aside>
+  <div class="category-tabs" id="categoryTabs">
+    <button class="category active" data-category="all">All tools</button>
+    <button class="category" data-category="editor">Code editors</button>
+    <button class="category" data-category="learning">Learning</button>
+    <button class="category" data-category="practice">Practice</button>
+  </div>
 
-  <main class="main" id="home">
+  <section class="grid" id="toolGrid">
+    <a class="card" data-category="editor" data-search="html editor web structure code" href="html-editor.html">
+      <div class="card-top"><div class="card-icon">🌐</div><span class="card-label">Editor 01</span></div>
+      <h3>HTML Editor</h3>
+      <p>Create web page structures, write HTML and preview your work instantly.</p>
+      <div class="card-link">Open HTML Editor <span>→</span></div>
+    </a>
 
-    <header class="topbar">
-      <div>
-        <div class="eyebrow">MIR TAW H ID ALI / DEVELOPER SPACE</div>
-      </div>
-      <button class="menu-button" data-menu>☰ Menu</button>
-    </header>
+    <a class="card" data-category="editor" data-search="css editor design styling colors" href="css-editor.html">
+      <div class="card-top"><div class="card-icon">🎨</div><span class="card-label">Editor 02</span></div>
+      <h3>CSS Editor</h3>
+      <p>Experiment with layouts, colours, typography, spacing and responsive design.</p>
+      <div class="card-link">Open CSS Editor <span>→</span></div>
+    </a>
 
-    <section class="hero">
-      <div class="eyebrow">YOUR PERSONAL DEVELOPMENT WORKSPACE</div>
-      <h1>Build. Experiment.<br>Keep Learning.</h1>
-      <p>
-        Welcome to your Coding Zone. Explore programming tools,
-        experiment with web technologies, practise Java and
-        improve your problem-solving skills.
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#editors">Explore Editors →</a>
-        <a class="btn" href="#challenges">Try Challenges</a>
-      </div>
-    </section>
+    <a class="card" data-category="editor" data-search="javascript editor js programming console" href="javascript-editor.html">
+      <div class="card-top"><div class="card-icon">⚡</div><span class="card-label">Editor 03</span></div>
+      <h3>JavaScript Editor</h3>
+      <p>Write JavaScript, execute experiments and inspect your output.</p>
+      <div class="card-link">Open JavaScript Editor <span>→</span></div>
+    </a>
 
-    <section class="section">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">OVERVIEW</div>
-          <h2>Your Developer Workspace</h2>
-        </div>
-      </div>
+    <a class="card" data-category="editor" data-search="web playground html css javascript live preview" href="playground.html">
+      <div class="card-top"><div class="card-icon">🧪</div><span class="card-label">Workspace 04</span></div>
+      <h3>Web Playground</h3>
+      <p>Combine HTML, CSS and JavaScript in one live development workspace.</p>
+      <div class="card-link">Launch Playground <span>→</span></div>
+    </a>
 
-      <div class="grid">
-        <div class="card">
-          <div class="card-icon">⌨️</div>
-          <h3>Code Editors</h3>
-          <p>Write and experiment with HTML, CSS and JavaScript.</p>
-          <span class="tag">03 EDITORS</span>
-        </div>
+    <a class="card" data-category="learning" data-search="java academy practice lessons scanner bluej quiz" href="java-practice.html">
+      <div class="card-top"><div class="card-icon">☕</div><span class="card-label">Academy 05</span></div>
+      <h3>Java Practice</h3>
+      <p>Study Java concepts, explore example programs and practise programming questions.</p>
+      <div class="card-link">Enter Java Academy <span>→</span></div>
+    </a>
 
-        <div class="card">
-          <div class="card-icon">🚀</div>
-          <h3>Live Playground</h3>
-          <p>Build small web projects and see your results.</p>
-          <span class="tag">WEB DEVELOPMENT</span>
-        </div>
+    <a class="card" data-category="practice" data-search="coding challenges problems solutions hints tests" href="challenges.html">
+      <div class="card-top"><div class="card-icon">🧩</div><span class="card-label">Practice 06</span></div>
+      <h3>Coding Challenges</h3>
+      <p>Build problem-solving skills with interactive questions, hints and test cases.</p>
+      <div class="card-link">Solve Challenges <span>→</span></div>
+    </a>
 
-        <div class="card">
-          <div class="card-icon">☕</div>
-          <h3>Java Practice</h3>
-          <p>Explore Java concepts and practise programming.</p>
-          <span class="tag">PROGRAMMING</span>
-        </div>
+    <a class="card" data-category="learning" data-search="algorithms visualizer sorting searching bubble selection insertion binary" href="algorithms.html">
+      <div class="card-top"><div class="card-icon">📊</div><span class="card-label">Visualizer 07</span></div>
+      <h3>Algorithms Visualizer</h3>
+      <p>Watch sorting and searching algorithms operate through step-by-step animations.</p>
+      <div class="card-link">Explore Algorithms <span>→</span></div>
+    </a>
+  </section>
 
-        <div class="card">
-          <div class="card-icon">🧠</div>
-          <h3>Challenges</h3>
-          <p>Test your logic with interactive coding exercises.</p>
-          <span class="tag">PROBLEM SOLVING</span>
-        </div>
-      </div>
-    </section>
+  <div class="no-results" id="noResults">No matching tools found. Try another search.</div>
 
-    <section class="section" id="editors">
-      <div class="eyebrow">01 / DEVELOPMENT</div>
-      <h2>Code Editors</h2>
-      <p>Choose your technology and start experimenting.</p>
+  <div class="section-head" id="resources">
+    <div>
+      <h2>Workspace Guide</h2>
+      <p>Make the most of your development environment.</p>
+    </div>
+  </div>
 
-      <div class="grid" style="margin-top:20px">
-        <a class="card" href="html-editor.html">
-          <div class="card-icon">🌐</div>
-          <h3>HTML Editor</h3>
-          <p>Create the structure of your web pages.</p>
-          <span class="tag">OPEN EDITOR →</span>
-        </a>
+  <section class="quick-grid">
+    <div class="quick">
+      <strong>01. Build websites</strong>
+      <p>Start with HTML, improve the design with CSS and add interactivity using JavaScript.</p>
+    </div>
+    <div class="quick">
+      <strong>02. Learn programming</strong>
+      <p>Use Java Practice to understand programming fundamentals and work through examples in BlueJ.</p>
+    </div>
+    <div class="quick">
+      <strong>03. Improve your logic</strong>
+      <p>Solve challenges and use algorithm animations to understand how different approaches work.</p>
+    </div>
+  </section>
 
-        <a class="card" href="css-editor.html">
-          <div class="card-icon">🎨</div>
-          <h3>CSS Editor</h3>
-          <p>Experiment with layouts, colours and styles.</p>
-          <span class="tag">OPEN EDITOR →</span>
-        </a>
+  <div class="tip" id="about">
+    <div class="tip-icon">💡</div>
+    <div>
+      <strong>Keep experimenting.</strong>
+      <p>This is your personal learning and development space. Save your projects, test new ideas and gradually build more complex applications. Your progress comes from understanding what you create.</p>
+    </div>
+  </div>
+</main>
 
-        <a class="card" href="javascript-editor.html">
-          <div class="card-icon">⚡</div>
-          <h3>JavaScript Editor</h3>
-          <p>Write interactive browser-based code.</p>
-          <span class="tag">OPEN EDITOR →</span>
-        </a>
-      </div>
-    </section>
+<footer>
+  © <span id="year"></span> Mir Tawhid Ali ·
+  <a href="../index.html">Main Website</a>
+</footer>
 
-    <section class="section" id="playground">
-      <div class="eyebrow">02 / EXPERIMENT</div>
-      <h2>Development Playground</h2>
+<script>
+const searchInput=document.getElementById("searchInput");
+const cards=[...document.querySelectorAll(".card")];
+const categoryButtons=[...document.querySelectorAll(".category")];
+const noResults=document.getElementById("noResults");
+let activeCategory="all";
 
-      <div class="grid">
-        <a class="card" href="playground.html">
-          <div class="card-icon">🧪</div>
-          <h3>Live Code Playground</h3>
-          <p>Combine HTML, CSS and JavaScript in one workspace.</p>
-          <span class="tag">LAUNCH PLAYGROUND →</span>
-        </a>
-      </div>
-    </section>
+function filterTools(){
+  const query=searchInput.value.trim().toLowerCase();
+  let visible=0;
+  cards.forEach(card=>{
+    const matchesCategory=activeCategory==="all"||card.dataset.category===activeCategory;
+    const searchable=(card.dataset.search+" "+card.textContent).toLowerCase();
+    const matchesSearch=searchable.includes(query);
+    const show=matchesCategory&&matchesSearch;
+    card.hidden=!show;
+    if(show)visible++;
+  });
+  noResults.style.display=visible===0?"block":"none";
+}
+searchInput.addEventListener("input",filterTools);
 
-    <section class="section" id="java">
-      <div class="eyebrow">03 / PROGRAMMING</div>
-      <h2>Java Learning Centre</h2>
+categoryButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    categoryButtons.forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    activeCategory=button.dataset.category;
+    filterTools();
+  });
+});
 
-      <div class="grid">
-        <a class="card" href="java-practice.html">
-          <div class="card-icon">☕</div>
-          <h3>Java Practice</h3>
-          <p>Learn syntax, understand examples and practise Java.</p>
-          <span class="tag">START LEARNING →</span>
-        </a>
-      </div>
-    </section>
+document.getElementById("menuBtn").addEventListener("click",()=>{
+  document.getElementById("navigation").classList.toggle("open");
+});
 
-    <section class="section" id="challenges">
-      <div class="eyebrow">04 / LOGIC</div>
-      <h2>Coding Challenges</h2>
+document.querySelectorAll(".top-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navigation").classList.remove("open");
+  });
+});
 
-      <div class="grid">
-        <a class="card" href="challenges.html">
-          <div class="card-icon">🏆</div>
-          <h3>Challenge Arena</h3>
-          <p>Solve beginner-friendly programming problems.</p>
-          <span class="tag">COMING NEXT</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="section" id="algorithms">
-      <div class="eyebrow">05 / VISUAL LEARNING</div>
-      <h2>Algorithm Visualizer</h2>
-
-      <div class="grid">
-        <a class="card" href="algorithms.html">
-          <div class="card-icon">📊</div>
-          <h3>Algorithm Lab</h3>
-          <p>Explore sorting and searching concepts visually.</p>
-          <span class="tag">COMING NEXT</span>
-        </a>
-      </div>
-    </section>
-
-    <footer class="footer">
-      © <span id="year"></span> Mir Tawhid Ali · Coding Zone
-      <br><br>
-      Built for learning, creativity and experimentation.
-    </footer>
-
-  </main>
-</div>
-
-<script src="../assets/coding.js"></script>
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
+
